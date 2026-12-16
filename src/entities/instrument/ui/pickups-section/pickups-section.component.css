@@ -1,0 +1,25 @@
+:host {
+    display: block;
+}
+
+.pickup {
+    display: block;
+    width: 100%;
+    max-width: 9rem;
+    height: auto;
+}
+
+.pickup__cover {
+    fill: var(--bg-base);
+    stroke: var(--color-text-muted);
+    stroke-width: 1.5;
+}
+
+.pickup__pole {
+    fill: var(--color-text-subtle);
+}
+
+.pickup__split {
+    stroke: var(--color-border-medium);
+    stroke-width: 1;
+}

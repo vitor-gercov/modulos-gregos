@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+.info-list__item {
+    grid-template-columns: minmax(8rem, 10rem) 1fr;
+}
+
+.tuning-by-ear__note {
+    margin-top: 0.85rem;
+}

@@ -1,0 +1,16 @@
+.beginners {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0.5rem 0 1rem;
+}
+
+.beginners__header {
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+
+.beginners__subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}

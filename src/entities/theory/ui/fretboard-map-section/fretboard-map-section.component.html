@@ -1,0 +1,40 @@
+<section>
+    <h3 class="modal-section-label">Mapa do braço</h3>
+    <p class="modal-intro-small">
+        Referência das notas nos primeiros 12 trastes em afinação padrão.
+        <strong class="text--accent">Notas naturais</strong> estão destacadas. Use
+        este mapa para localizar a tônica antes de aplicar o shape.
+    </p>
+
+    <app-hand-toggle [(hand)]="dominantHand" />
+
+    <div class="fretboard-map">
+        <table class="fretboard-map__table">
+            <thead>
+                <tr>
+                    <th class="fretboard-map__cell fretboard-map__cell--header"></th>
+                    @for (label of fretLabels(); track $index) {
+                    <th class="fretboard-map__cell fretboard-map__cell--fret-num">{{ label }}</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @for (guitarString of fretboard(); track $index) {
+                <tr>
+                    <td class="fretboard-map__cell fretboard-map__cell--string-label">
+                        <span class="fretboard-map__string-num">{{ guitarString.number }}</span>
+                        <span class="fretboard-map__string-letter">{{ guitarString.label }}</span>
+                    </td>
+                    @for (note of guitarString.frets; track $index) {
+                    <td class="fretboard-map__cell"
+                        [class.fretboard-map__cell--natural]="isNatural(note)"
+                        [class.fretboard-map__cell--sharp]="!isNatural(note)">
+                        {{ note }}
+                    </td>
+                    }
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

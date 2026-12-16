@@ -1,0 +1,7 @@
+:host {
+    display: block;
+}
+
+.info-card__tag {
+    margin-bottom: 0.15rem;
+}

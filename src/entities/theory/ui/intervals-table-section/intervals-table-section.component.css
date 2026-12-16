@@ -1,0 +1,68 @@
+:host {
+    display: block;
+}
+
+.intervals-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.intervals-table__row {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 3rem 4.5rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 0.5rem;
+}
+
+.intervals-table__row--header {
+    font-size: 0.62rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-subtle);
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--color-border-subtle);
+    margin-bottom: 0.1rem;
+}
+
+.intervals-table__row:not(.intervals-table__row--header) {
+    background: var(--color-surface-tint);
+    transition: background 0.15s ease;
+}
+
+.intervals-table__row--tonic {
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent) !important;
+    border: 1px solid var(--color-accent-border-faint);
+}
+
+.intervals-table__symbol {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-accent-light);
+    font-family: 'Roboto Mono', monospace;
+}
+
+.intervals-table__row--tonic .intervals-table__symbol {
+    color: var(--color-accent);
+}
+
+.intervals-table__name {
+    font-size: 0.8rem;
+    color: var(--color-text);
+}
+
+.intervals-table__semitones {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+}
+
+.intervals-table__example {
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    font-family: 'Roboto Mono', monospace;
+}

@@ -1,0 +1,60 @@
+:host {
+    display: block;
+}
+
+.neck {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.neck__board {
+    fill: var(--bg-surface-2);
+    stroke: var(--color-border-medium);
+    stroke-width: 1;
+}
+
+.neck__casa {
+    fill: var(--color-accent-glow);
+}
+
+.neck__fret {
+    stroke: var(--color-text-subtle);
+    stroke-width: 1.6;
+}
+
+.neck__fret--hl {
+    stroke: var(--color-accent-light);
+    stroke-width: 2.8;
+}
+
+.neck__nut {
+    fill: var(--color-text-muted);
+}
+
+.neck__string {
+    stroke: var(--color-text-subtle);
+    stroke-width: 1;
+    opacity: 0.8;
+}
+
+.neck__dot {
+    fill: var(--color-accent-border-strong);
+}
+
+.neck__number {
+    fill: var(--color-text-muted);
+    font-family: 'Roboto Mono', monospace;
+    font-size: 9px;
+    text-anchor: middle;
+}
+
+.neck__label {
+    fill: var(--color-text-subtle);
+    font-size: 8px;
+    letter-spacing: 0.06em;
+}
+
+.fret-markers__list {
+    margin-top: 0.85rem;
+}

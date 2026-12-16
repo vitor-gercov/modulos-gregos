@@ -1,0 +1,39 @@
+@if (lesson(); as lesson) {
+<article class="lesson-page">
+  <header class="lesson-page__header">
+    <a class="lesson-page__back" [routerLink]="trailPath" aria-label="Voltar para a trilha de iniciantes">
+      <svg class="lesson-page__back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
+    </a>
+    <div class="lesson-page__heading">
+      <span class="lesson-page__step">Lição {{ number() }} de {{ total }}</span>
+      <h2 appSectionTitle>{{ lesson.title }}</h2>
+    </div>
+  </header>
+
+  <div class="modal-intro-section">
+    <p class="modal-intro">{{ lesson.intro }}</p>
+  </div>
+
+  <div class="lesson-page__content">
+    @for (section of lesson.sections; track section) {
+    <ng-container *ngComponentOutlet="section" />
+    }
+  </div>
+
+  <footer class="lesson-page__footer">
+    <div class="lesson-page__actions">
+      @if (next(); as next) {
+      <a class="lesson-page__button lesson-page__button--ghost" [routerLink]="trailPath">Voltar à trilha</a>
+      <a class="lesson-page__button lesson-page__button--primary" [routerLink]="pathOf(next.slug)">
+        Próxima lição
+      </a>
+      } @else {
+      <a class="lesson-page__button lesson-page__button--primary" [routerLink]="trailPath">Voltar à trilha</a>
+      }
+    </div>
+  </footer>
+</article>
+}

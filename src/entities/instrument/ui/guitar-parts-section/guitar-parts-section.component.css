@@ -1,0 +1,98 @@
+:host {
+    display: block;
+}
+
+.parts {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+}
+
+@media screen and (min-width: 560px) {
+    .parts {
+        grid-template-columns: 15rem 1fr;
+    }
+}
+
+.parts__figure {
+    align-self: start;
+}
+
+.parts__list .info-list__item {
+    grid-template-columns: 6.5rem 1fr;
+}
+
+.guitar {
+    display: block;
+    width: 100%;
+    max-width: 14rem;
+    height: auto;
+    margin: 0 auto;
+}
+
+.guitar__body,
+.guitar__headstock {
+    fill: var(--color-accent-tint);
+    stroke: var(--color-accent-border);
+    stroke-width: 1.5;
+}
+
+.guitar__tuners circle {
+    fill: var(--bg-surface-2);
+    stroke: var(--color-text-subtle);
+    stroke-width: 1;
+}
+
+.guitar__neck {
+    fill: var(--bg-surface-2);
+    stroke: var(--color-border-medium);
+    stroke-width: 1;
+}
+
+.guitar__fret {
+    stroke: var(--color-text-subtle);
+    stroke-width: 0.8;
+}
+
+.guitar__nut {
+    fill: var(--color-text-muted);
+}
+
+.guitar__pickup {
+    fill: var(--bg-base);
+    stroke: var(--color-text-muted);
+    stroke-width: 1.2;
+}
+
+.guitar__bridge {
+    fill: var(--color-text-muted);
+}
+
+.guitar__string {
+    stroke: var(--color-text-secondary);
+    stroke-width: 0.6;
+    opacity: 0.7;
+}
+
+.guitar__knob {
+    fill: var(--bg-surface-2);
+    stroke: var(--color-text-muted);
+    stroke-width: 1.2;
+}
+
+.guitar__leader {
+    stroke: var(--color-accent-border-strong);
+    stroke-width: 1;
+}
+
+.guitar__marker {
+    fill: var(--color-accent);
+}
+
+.guitar__marker-text {
+    fill: white;
+    font-family: Roboto, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-anchor: middle;
+}

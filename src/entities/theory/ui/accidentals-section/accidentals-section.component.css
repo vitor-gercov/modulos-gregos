@@ -1,0 +1,53 @@
+:host {
+    display: block;
+}
+
+.symbols-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.symbol-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: var(--color-surface-tint);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0.65rem;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.symbol-card__glyph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    flex-shrink: 0;
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-border-subtle);
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent-hover);
+    font-family: 'Roboto Mono', monospace;
+}
+
+.symbol-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.symbol-card__name {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+}
+
+.symbol-card__desc {
+    font-size: 0.72rem;
+    color: var(--color-text-subtle);
+}

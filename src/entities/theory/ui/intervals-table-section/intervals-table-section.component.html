@@ -1,0 +1,19 @@
+<section>
+    <h3 class="modal-section-label">Tabela de intervalos</h3>
+    <div class="intervals-table">
+        <div class="intervals-table__row intervals-table__row--header">
+            <span>Símbolo</span>
+            <span>Nome</span>
+            <span>½ Tons</span>
+            <span>Exemplo</span>
+        </div>
+        @for (item of intervalsList; track item.symbol) {
+        <div class="intervals-table__row" [class.intervals-table__row--tonic]="item.symbol === 'T'">
+            <span class="intervals-table__symbol">{{ item.symbol }}</span>
+            <span class="intervals-table__name">{{ item.name }}</span>
+            <span class="intervals-table__semitones">{{ item.semitones }}</span>
+            <span class="intervals-table__example">{{ item.example }}</span>
+        </div>
+        }
+    </div>
+</section>

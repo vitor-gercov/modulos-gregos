@@ -1,0 +1,16 @@
+<section>
+    <h3 class="modal-section-label">Cordas abertas — afinação padrão</h3>
+    <p class="modal-intro-small">
+        Na afinação padrão, cada corda solta produz uma nota de referência. A partir
+        dela, cada traste adicional sobe <strong class="text--accent">1 semitom</strong>.
+    </p>
+    <div class="open-strings">
+        @for (s of openStrings; track s.number) {
+        <div class="open-string">
+            <span class="open-string__number">{{ s.number }}</span>
+            <span class="open-string__note">{{ s.note }}</span>
+            <span class="open-string__label">{{ s.label }}</span>
+        </div>
+        }
+    </div>
+</section>
