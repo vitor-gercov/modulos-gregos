@@ -235,11 +235,6 @@
   font-weight: 600;
 }
 
-.option__solfege {
-  font-size: 0.68rem;
-  color: var(--color-text-muted);
-}
-
 .option[data-state='correct'] {
   border-color: var(--quiz-correct);
   background: color-mix(in srgb, var(--quiz-correct) 18%, transparent);

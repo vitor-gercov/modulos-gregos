@@ -42,14 +42,14 @@ Fluxo: `ScaleStateService` (signals `key`, `scaleSelected`) + `PreferencesServic
 - **RN-SHP-07** — `GuitarString = { guitarString: string; notes: string[] }`; `notes` é posicional por casa e `''` significa casa sem nota. Deve ter o mesmo tamanho de `Shape.frets`.
 - **RN-SHP-08** — `scaleNotes`: conjunto **único** das notas de todos os shapes, ordenado pela distância em semitons a partir da tônica, cada uma com o nome do intervalo (`T 2m 2M 3m 3M 4J TT 5J 6m 6M 7m 7M`; `?` se desconhecido). A tônica (`T`) é destacada. `ShapeComponent` também destaca a nota (bolinha preenchida) igual à tônica (`tonic`).
 - **RN-SHP-09** — Os números de casa (`shape.frets`) sobem junto com as notas: `TranspositionService.transposeFrets` soma os semitons da tonalidade e, se a menor casa passar da 12, volta uma oitava (menor casa entre 1 e 12). `ShapeComponent` exibe os números sob o braço (ordem decrescente no modo canhoto) e as marcações do espelho (3, 5, 7, 9, 12 duplo, 15…) pela casa já transposta.
-- **RN-SHP-10** — Notação interna: cifra americana (`C`, `Db`, `F#`). A notação latina (Dó, Ré…) existe em `NOTE_TYPE_RELATIONS` e nos textos, mas **não** é alternável na UI.
+- **RN-SHP-10** — Notação interna: cifra americana (`C`, `Db`, `F#`). Em toda a UI as notas aparecem só como letras (A–G). A notação latina (Dó, Ré…) só é citada na lição "Notas naturais" e no modal de ajuda de notas; `NOTE_TYPE_RELATIONS` guarda os dados, mas **não** é alternável na UI.
 
 ## Preferências do usuário (RN-PRF)
 
 - **RN-PRF-01** — Preferências globais: `dominantHand` (`right_handed` padrão | `left_handed`) e `stringCount` (6 padrão | 5 | 4). Valem para todas as páginas (Shapes e quiz).
 - **RN-PRF-02** — Persistem em `localStorage`, chave `preferences`, como JSON `{ dominantHand, stringCount }`. Valores inválidos são ignorados (mantém o padrão); falha de armazenamento é silenciosa (vale só até recarregar).
 - **RN-PRF-03** — A leitura do `localStorage` ocorre em `afterNextRender` (evita mismatch de hidratação); só depois de restaurar é que passa a gravar (não sobrescreve o salvo com o padrão).
-- **RN-PRF-05** — A lição "Intervalos nas escalas" (`interval-shapes-section`) não tem toggle próprio: espelha o shape conforme `dominantHand` da preferência. Outras seções ainda têm toggle local (ver known-issues).
+- **RN-PRF-05** — A lição "Intervalos nas escalas" (`interval-shapes-section`, em `entities/scale/ui`) não tem toggle próprio e desenha os shapes maior/menor com `app-shape` (sem numeração de casas): espelha o shape conforme `dominantHand` da preferência. Outras seções ainda têm toggle local (ver known-issues).
 - **RN-PRF-04** — Controle único: sidebar `<dialog>` aberta pelo botão do header ("Sou destro"/"Sou canhoto"; 6/5/4 cordas).
 
 ## Tema (RN-THM)
@@ -65,7 +65,7 @@ Detalhes de UX e roteiro em [notas-no-braco.md](notas-no-braco.md). Regras em `N
 - **RN-QZ-02** — Cordas disponíveis = as da preferência `stringCount` (`GUITAR_STRINGS.slice(-N)`), renumeradas da mais aguda (1ª) à mais grave. Cada corda tem `id` fixo (numeração original de 6 cordas) para a seleção sobreviver à mudança da preferência. Inicialmente todas vêm selecionadas; só inicia com **≥ 1** corda escolhida.
 - **RN-QZ-03** — Cordas soltas (índice em `ALL_NOTES`): 1ª e = E, 2ª B = B, 3ª G = G, 4ª D = D, 5ª A = A, 6ª E = E. Nota na casa `f` = `ALL_NOTES[(startNote + f) % 12]` (cromática com sustenidos).
 - **RN-QZ-04** — Uma sessão tem **10** perguntas (`questionsPerSession`), casas **0–12** (0 = corda solta), sorteadas sem repetir a mesma posição (corda + casa). O total é limitado pelo nº de posições possíveis.
-- **RN-QZ-05** — 12 opções de resposta; enarmônicos na mesma opção (`C#/Db`), exibindo também o solfejo (`Dó#/Réb`). O acerto compara a nota em sustenido (`chosen === answer`).
+- **RN-QZ-05** — 12 opções de resposta; enarmônicos na mesma opção (`C#/Db`), sem solfejo na opção. O acerto compara a nota em sustenido (`chosen === answer`).
 - **RN-QZ-06** — Resposta: registra acerto e o tempo (segundos, `performance.now()`) desde a exibição da pergunta até o clique. Feedback imediato (certo/errado + resposta correta), **sem mostrar o tempo**; novo clique na mesma pergunta é ignorado; "Continuar" avança.
 - **RN-QZ-07** — Resultado: acertos (ex.: 8/10), tempo médio em segundos (0 se não há respostas; exibido com uma casa e vírgula) e lista de erros. O botão X durante as perguntas encerra e volta à seleção de cordas; o título da página some durante as perguntas.
 - **RN-QZ-08** — **Nada é persistido:** não há histórico, recorde nem progresso.
@@ -90,6 +90,8 @@ Catálogo em `LessonsService` (`features/beginner-lessons/model/lessons.service.
 - **RN-LES-04** — O texto didático existe **uma vez só**, em seções reutilizáveis (`entities/theory/ui`, `entities/instrument/ui`, `features/beginner-lessons/ui/sections`), consumidas pelas lições e pelos dialogs de ajuda. Nunca copie texto de dialog para lição.
 - **RN-LES-06** — Rodapé da lição: na **primeira** lição, "Voltar à trilha" + "Próxima lição"; da **segunda** em diante, "Lição anterior" (no lugar de "Voltar à trilha") + "Próxima lição"; na **última**, "Lição anterior" + "Voltar à trilha". A seta do cabeçalho leva sempre à trilha. Ordem vem de `LessonsService` (`previous`/`next`).
 - **RN-LES-05** — Dialogs de ajuda mantêm só a introdução contextual e o link "Ver lição completa" (`app-help-modal-link`), que fecha o dialog antes de navegar.
+- **RN-LES-07** — Nas lições 6 (Postura e mãos) e 8 (Lendo os diagramas) não há aviso para canhotos: texto e diagramas se adaptam à preferência `dominantHand` (mão do braço/da palheta, coxa de apoio, braço espelhado no desenho dos dedos, shape de exemplo e sentido das colunas).
+- **RN-LES-08** — O Mapa do braço (lição 12 e modal de ajuda de Shapes) não tem controle próprio: usa `dominantHand` da preferência global e o mesmo visual de braço dos shapes (casas 0–12, nome das cordas junto à pestana, naturais em destaque, sustenidos discretos, marcações do espelho). Canhoto espelha o braço.
 
 Catálogo atual:
 

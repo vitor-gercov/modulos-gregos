@@ -21,7 +21,7 @@ last_verified: 2026-12-16
 | Bemol / sustenido (acidentes) | ♭ abaixa / ♯ sobe a nota um semitom | `Db`, `F#` |
 | Enarmonia | Mesma altura com nomes diferentes (C# = Db) | `ENHARMONIC_CORRECTIONS`, `FLAT_KEYS` |
 | Cifra americana | Notas por letra: C D E F G A B | notação interna |
-| Solfejo / notação latina | Dó Ré Mi Fá Sol Lá Si | `NOTE_TYPE_RELATIONS`, `NoteOption.solfege` |
+| Solfejo / notação latina | Dó Ré Mi Fá Sol Lá Si | `NOTE_TYPE_RELATIONS` (só citado na lição "Notas naturais" e no modal de ajuda) |
 | Traste | Barra metálica no braço | — (lição "O braço: trastes e casas") |
 | Casa | Espaço entre dois trastes (e por onde se conta a posição no braço) | `fret`, `frets` |
 | Corda solta | Corda tocada sem pisar em casa nenhuma (casa 0) | `minFret = 0` |

@@ -12,7 +12,7 @@ Ao implementar ou descartar um item, remova-o daqui (e registre a regra nova em 
 ## Decisões adiadas
 
 - **Metrônomo tocando em outras telas / mini-player:** adiado pelo dono. O `MetronomeService` já é singleton, então a decisão é só de UX (hoje para ao sair da página: RN-NAV-04).
-- **Unificar toggles de mão locais restantes** (`fretboard-map-section`, `scale-notes-help-modal`) com a preferência global — ver known-issues.
+- **Unificar toggles de mão locais restantes** (`scale-notes-help-modal`) com a preferência global — ver known-issues.
 
 ## Ideias
 

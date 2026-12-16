@@ -18,9 +18,9 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 ## Código legado / morto
 
 - `CicleOfFourths` (`cicle-of-fourths.model.ts`), `IntervalsModel` (`intervals.model.ts`), `INTERVALS`, `INTERVALS_STEPS` (`shared/config`) e os tipos `Intervals` **não são usados pela UI atual**. O ciclo das quartas é a base provável de uma futura sessão: não apague nem tome como referência de padrão sem confirmar com o dono.
-- `NOTE_TYPE_RELATIONS` só é usado pelos modelos legados e pelos textos; a alternância cifra ↔ solfejo ainda não existe na UI.
+- `NOTE_TYPE_RELATIONS` só é usado pelos modelos legados (sempre com `abc`); a alternância cifra ↔ solfejo ainda não existe na UI.
 - **Seção comentada no dialog de Intervalos** ("Guia no instrumento"): mantida no template; o estado que ela usa (`dominantHand`, `fretboard`, `fretLabels`, constantes de cordas) e o CSS `fretboard-guide` continuam em `scale-notes-help-modal`. Se descartada, remova tudo junto; se reativada, considere extrair para uma seção em `entities/theory`.
-- **Toggles de mão locais nas lições:** `fretboard-map-section` e `scale-notes-help-modal` ainda têm (`interval-shapes-section` já usa a preferência global) um `dominantHand` próprio (signal local + `app-hand-toggle`), independente da preferência global. Unificar é decisão pendente.
+- **Toggles de mão locais nas lições:** `scale-notes-help-modal` ainda tem (`interval-shapes-section` e `fretboard-map-section` já usam a preferência global) um `dominantHand` próprio (signal local + `app-hand-toggle`), independente da preferência global. Unificar é decisão pendente.
 
 ## Build, tema e configuração
 

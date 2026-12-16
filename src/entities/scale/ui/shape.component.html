@@ -23,11 +23,13 @@
             }
         </div>
 
+        @if(showFretNumbers) {
         <div class="neck__numbers" aria-hidden="true">
             @for(fret of shape.frets; track $index) {
             <span class="neck__number">{{ fret }}</span>
             }
         </div>
+        }
     </div>
 </app-card>
 }

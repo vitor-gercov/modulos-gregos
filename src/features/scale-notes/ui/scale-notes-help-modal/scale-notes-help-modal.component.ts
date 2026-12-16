@@ -2,11 +2,11 @@ import { Component, computed, signal } from '@angular/core';
 import { HelpModalComponent } from 'shared/ui/help-modal/help-modal.component';
 import { HelpModalLinkComponent } from 'shared/ui/help-modal-link/help-modal-link.component';
 import {
-  IntervalShapesSectionComponent,
   IntervalsTableSectionComponent,
   ScaleIntervalsSectionComponent,
   TonesSemitonesSectionComponent
 } from 'entities/theory/ui';
+import { IntervalShapesSectionComponent } from 'entities/scale/ui/interval-shapes-section/interval-shapes-section.component';
 import { LESSON_SLUGS, lessonPath } from 'shared/config';
 
 const INTERVAL_SYMBOLS = ['T', '2m', '2M', '3m', '3M', '4J', 'TT', '5J', '6m', '6M', '7m', '7M'] as const;

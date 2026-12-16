@@ -77,10 +77,6 @@
     margin-top: 0.85rem;
 }
 
-.hands__note {
-    margin-top: 0.85rem;
-}
-
 .info-list__item {
     grid-template-columns: minmax(6.5rem, 8rem) 1fr;
 }

@@ -1,18 +1,17 @@
 <section>
     <h3 class="modal-section-label">Como ler um diagrama</h3>
     <p class="modal-intro-small">
-        Este é um shape real do site, a escala de Dó maior. Veja como interpretar cada parte:
+        Este é um shape real do site, a escala de C maior. Veja como interpretar cada parte:
     </p>
-    <app-shape [shape]="shape" [tonic]="tonic" [stringCount]="6" />
+    <app-shape [shape]="shape()" [tonic]="tonic" [stringCount]="6" />
     <ul class="info-list">
         <li class="info-list__item"><strong class="info-list__term">Linhas</strong>
             <span>Cada linha é uma corda. A de cima é a 1ª (a mais fina) e a de baixo é a 6ª (a mais grossa).</span></li>
         <li class="info-list__item"><strong class="info-list__term">Colunas</strong>
-            <span>Cada coluna é um traste, da esquerda para a direita: do mais perto da cabeça ao mais perto do corpo. Para
-                canhotos, o diagrama é espelhado.</span></li>
+            <span>Cada coluna é um traste, {{ direction() }}: do mais perto da cabeça ao mais perto do corpo.</span></li>
         <li class="info-list__item"><strong class="info-list__term">Células com nota</strong>
             <span>São as notas da escala que você toca nesse shape. As células vazias ficam fora do shape.</span></li>
         <li class="info-list__item"><strong class="info-list__term">Tônica</strong>
-            <span>A nota que dá nome à escala aparece em destaque. Aqui, o Dó.</span></li>
+            <span>A nota que dá nome à escala aparece em destaque. Aqui, o C.</span></li>
     </ul>
 </section>

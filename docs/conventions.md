@@ -24,7 +24,7 @@ last_verified: 2026-12-16
 
 ## Textos e idioma
 
-- UI em **pt-BR**, com acentuação correta. Notas: aceitar cifra americana (`C D E`) e latina (`Dó Ré Mi`) nos textos (ver `NOTE_TYPE_RELATIONS`).
+- UI em **pt-BR**, com acentuação correta. Notas: sempre em cifra americana (`C D E F G A B`). Nomes em solfejo (`Dó Ré Mi`) só na lição "Notas naturais" (e no modal de ajuda de notas), onde se explica a correspondência; em qualquer outro texto, use as letras.
 - Mensagens de commit: pt-BR, curtas, no estilo do histórico (ex.: "inclusão de metronomo").
 
 ## CSS, tokens e temas

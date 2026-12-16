@@ -3,7 +3,6 @@ import {
   AccidentalsSectionComponent,
   FretboardMapSectionComponent,
   FretsSemitonesSectionComponent,
-  IntervalShapesSectionComponent,
   IntervalsTableSectionComponent,
   NaturalNotesSectionComponent,
   OpenStringsSectionComponent,
@@ -12,6 +11,7 @@ import {
   TonesSemitonesSectionComponent,
   TonicSectionComponent
 } from 'entities/theory/ui';
+import { IntervalShapesSectionComponent } from 'entities/scale/ui/interval-shapes-section/interval-shapes-section.component';
 import {
   BridgeSectionComponent,
   ControlsSectionComponent,

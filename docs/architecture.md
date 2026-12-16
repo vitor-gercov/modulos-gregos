@@ -31,7 +31,7 @@ app  →  pages  →  widgets  →  features  →  entities  →  shared
 
 Estrutura interna de um slice: `ui/` (componentes), `model/` (estado, classes de domínio), `lib/` (helpers/serviços puros), `config/` (constantes). Subcomponentes ficam em subpastas do slice.
 
-Exceção consciente: `features/beginner-lessons/ui/sections/` guarda seções de lição que usam `app-shape` (camada `entities/scale/ui`, acima de `entities/theory`), por isso não podem morar em `entities/theory`.
+Exceção consciente: `features/beginner-lessons/ui/sections/` guarda seções de lição que usam `app-shape` (camada `entities/scale/ui`, acima de `entities/theory`), por isso não podem morar em `entities/theory`. A seção `interval-shapes-section` (também usada no modal de ajuda de notas da escala) mora dentro do próprio slice `entities/scale/ui/`, ao lado do `ShapeComponent`.
 
 ### Path aliases (`tsconfig.json`, `baseUrl: src`)
 
@@ -75,10 +75,11 @@ src/
 │   │   ├── model/shape.model.ts           #   classe Shape
 │   │   ├── model/cicle-of-fourths.model.ts, intervals.model.ts   # ⚠ legado, não usados
 │   │   ├── lib/transposition.service.ts   #   ★ transposição, ALL_KEYS, enarmonia
-│   │   └── ui/shape.component.*           #   diagrama de um shape (braço em CSS grid: trastes, cordas, notas e número das casas)
+│   │   ├── ui/shape.component.*           #   diagrama de um shape (braço em CSS grid: trastes, cordas, notas e número das casas; inputs `mirror`, `showFretNumbers`, `alignTop` para shapes de exemplo)
+│   │   └── ui/interval-shapes-section/    #   seção da lição 15: shapes maior/menor em intervalos, desenhados com app-shape
 │   ├── theory/                            # conteúdo didático de teoria (fonte única dos textos)
 │   │   ├── model/{fretboard.const,intervals.const}.ts
-│   │   └── ui/*-section/                  #   11 seções reutilizáveis + index.ts
+│   │   └── ui/*-section/                  #   10 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon}

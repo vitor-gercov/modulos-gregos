@@ -16,18 +16,18 @@ export class NoteQuizService {
 
   /** As 12 opções de resposta, com os acidentes equivalentes na mesma opção. */
   readonly noteOptions: readonly NoteOption[] = [
-    { note: 'C', abc: 'C', solfege: 'Dó' },
-    { note: 'C#', abc: 'C#/Db', solfege: 'Dó#/Réb' },
-    { note: 'D', abc: 'D', solfege: 'Ré' },
-    { note: 'D#', abc: 'D#/Eb', solfege: 'Ré#/Mib' },
-    { note: 'E', abc: 'E', solfege: 'Mi' },
-    { note: 'F', abc: 'F', solfege: 'Fá' },
-    { note: 'F#', abc: 'F#/Gb', solfege: 'Fá#/Solb' },
-    { note: 'G', abc: 'G', solfege: 'Sol' },
-    { note: 'G#', abc: 'G#/Ab', solfege: 'Sol#/Láb' },
-    { note: 'A', abc: 'A', solfege: 'Lá' },
-    { note: 'A#', abc: 'A#/Bb', solfege: 'Lá#/Síb' },
-    { note: 'B', abc: 'B', solfege: 'Sí' }
+    { note: 'C', abc: 'C' },
+    { note: 'C#', abc: 'C#/Db' },
+    { note: 'D', abc: 'D' },
+    { note: 'D#', abc: 'D#/Eb' },
+    { note: 'E', abc: 'E' },
+    { note: 'F', abc: 'F' },
+    { note: 'F#', abc: 'F#/Gb' },
+    { note: 'G', abc: 'G' },
+    { note: 'G#', abc: 'G#/Ab' },
+    { note: 'A', abc: 'A' },
+    { note: 'A#', abc: 'A#/Bb' },
+    { note: 'B', abc: 'B' }
   ];
 
   /** Todas as cordas disponíveis (6), da mais aguda à mais grave. */

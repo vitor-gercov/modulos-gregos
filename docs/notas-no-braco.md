@@ -24,7 +24,7 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
    tem um `id` fixo (a numeração original da guitarra) para a seleção não se perder ao mudar a preferência.
 3. **Perguntas:** exibidas de forma enxuta ("Corda 4, casa 5"). São 10 por sessão, sem repetir a mesma posição (corda + casa), casas de 0 a 12
    (casa 0 = corda solta).
-4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`), mostrando também o solfejo.
+4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`).
 5. **Resposta:** o acerto é registrado, assim como o tempo desde a exibição da pergunta até o clique.
    O feedback (certo/errado e a resposta correta) aparece na hora, sem mostrar o tempo, e o botão
    "Continuar" avança. O título da página some durante as perguntas, e um botão X ao lado da barra de progresso encerra a sessão e volta à seleção de cordas.
@@ -50,7 +50,7 @@ Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade
    a elas nas próximas sessões (repetição espaçada simples).
 3. **Dificuldade configurável.** Limitar o intervalo de casas (ex.: 0–5, 1–12) e/ou número de
    perguntas por sessão; modo desafio com tempo limite por pergunta.
-4. **Pergunta inversa.** "Onde fica o Sol na 3ª corda?", respondendo ao clicar num braço desenhado
+4. **Pergunta inversa.** "Onde fica o G na 3ª corda?", respondendo ao clicar num braço desenhado
    (reaproveitar a lógica de `fretboard-map-section`).
 5. **Atalhos de teclado.** Responder com as teclas C, D, E, F, G, A, B (com Shift para sustenido) e
    Enter para continuar, para ganhar velocidade no desktop.

@@ -16,6 +16,12 @@ export class ShapeComponent {
   @Input({ required: true }) shape!: Shape;
   @Input() tonic: string = '';
   @Input() stringCount: number = 6;
+  /** Força o espelhamento (canhoto) quando as casas não são números reais. `null` = deduz pelas casas. */
+  @Input() mirror: boolean | null = null;
+  /** Esconde a numeração das casas (shapes de exemplo, que valem em qualquer posição do braço). */
+  @Input() showFretNumbers: boolean = true;
+  /** Linhas são as cordas mais agudas (1ª, 2ª…), e não as últimas das 6. Afeta só a espessura das cordas. */
+  @Input() alignTop: boolean = false;
 
   /** Cordas exibidas (as mais graves, conforme a preferência de nº de cordas). */
   get strings() {
@@ -24,13 +30,14 @@ export class ShapeComponent {
 
   /** Espelhado (canhoto): os números das casas aparecem em ordem decrescente. */
   get mirrored(): boolean {
+    if (this.mirror !== null) return this.mirror;
     const frets = this.shape.frets.map(Number);
     return frets.length > 1 && frets[0] > frets[frets.length - 1];
   }
 
   /** Espessura da corda em px: as agudas são finas, as graves grossas (sempre da mais fina p/ a mais grossa). */
   stringWidth(index: number): number {
-    const fromTop = index + (6 - this.strings.length);
+    const fromTop = index + (this.alignTop ? 0 : 6 - this.strings.length);
     return 1 + fromTop * 0.4;
   }
 

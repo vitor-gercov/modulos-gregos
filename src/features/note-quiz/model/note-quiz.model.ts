@@ -24,11 +24,10 @@ export interface QuizAnswer {
   seconds: number;
 }
 
-/** Opção de resposta: acidentes equivalentes ficam juntos (ex.: C#/Db), com o nome em solfejo. */
+/** Opção de resposta: acidentes equivalentes ficam juntos (ex.: C#/Db). */
 export interface NoteOption {
   note: Note;
   abc: string;
-  solfege: string;
 }
 
 export interface QuizSummary {

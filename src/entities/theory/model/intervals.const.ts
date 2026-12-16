@@ -18,16 +18,3 @@ export const SCALE_INTERVALS = [
   { name: 'Pentatônica', intervals: ['T', '2M', '3M', '5J', '6M'] },
   { name: 'Penta Blues', intervals: ['T', '3m', '4J', 'TT', '5J', '7m'] },
 ];
-
-// 3NPS shapes: rows = strings (high → low), cols = fret positions
-export const MAJOR_SHAPE = [
-  ['6M', '', '7M', 'T'],
-  ['3M', '4J', '', '5J'],
-  ['', 'T', '', '2M'],
-];
-
-export const MINOR_SHAPE = [
-  ['7m', '', 'T'],
-  ['4J', '', '5J', '6m'],
-  ['T', '', '2M', '3m'],
-];

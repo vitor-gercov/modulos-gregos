@@ -6,35 +6,40 @@
         este mapa para localizar a tônica antes de aplicar o shape.
     </p>
 
-    <app-hand-toggle [(hand)]="dominantHand" />
-
     <div class="fretboard-map">
-        <table class="fretboard-map__table">
-            <thead>
-                <tr>
-                    <th class="fretboard-map__cell fretboard-map__cell--header"></th>
-                    @for (label of fretLabels(); track $index) {
-                    <th class="fretboard-map__cell fretboard-map__cell--fret-num">{{ label }}</th>
+        <div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="fretCount" role="group"
+            aria-label="Mapa das notas no braço, da casa 0 à casa 12">
+            <div class="neck__board">
+                <div class="neck__grid neck__inlays" aria-hidden="true">
+                    <span class="neck__label-space"></span>
+                    @for (fret of frets(); track fret) {
+                    <span class="neck__inlay" [class.neck__inlay--single]="inlay(fret) === 'single'"
+                        [class.neck__inlay--double]="inlay(fret) === 'double'"></span>
                     }
-                </tr>
-            </thead>
-            <tbody>
-                @for (guitarString of fretboard(); track $index) {
-                <tr>
-                    <td class="fretboard-map__cell fretboard-map__cell--string-label">
-                        <span class="fretboard-map__string-num">{{ guitarString.number }}</span>
-                        <span class="fretboard-map__string-letter">{{ guitarString.label }}</span>
-                    </td>
-                    @for (note of guitarString.frets; track $index) {
-                    <td class="fretboard-map__cell"
-                        [class.fretboard-map__cell--natural]="isNatural(note)"
-                        [class.fretboard-map__cell--sharp]="!isNatural(note)">
-                        {{ note }}
-                    </td>
+                </div>
+
+                @for (guitarString of strings(); track guitarString.number; let i = $index) {
+                <div class="neck__grid neck__row" [style.--string-w.px]="1 + i * 0.4">
+                    <span class="neck__label">
+                        <span class="neck__label-num">{{ guitarString.number }}</span>
+                        <span class="neck__label-letter">{{ guitarString.label }}</span>
+                    </span>
+                    @for (cell of guitarString.cells; track cell.fret) {
+                    <span class="neck__cell" [class.neck__cell--open]="cell.fret === 0"
+                        [class.neck__cell--last]="cell.fret === fretCount - 1">
+                        <span class="neck__note" [class.neck__note--natural]="cell.natural">{{ cell.note }}</span>
+                    </span>
                     }
-                </tr>
+                </div>
                 }
-            </tbody>
-        </table>
+            </div>
+
+            <div class="neck__grid neck__numbers" aria-hidden="true">
+                <span class="neck__label-space"></span>
+                @for (fret of frets(); track fret) {
+                <span class="neck__number">{{ fret }}</span>
+                }
+            </div>
+        </div>
     </div>
 </section>

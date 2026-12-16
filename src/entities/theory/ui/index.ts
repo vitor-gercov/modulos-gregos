@@ -6,6 +6,5 @@ export * from './fretboard-map-section/fretboard-map-section.component';
 export * from './tones-semitones-section/tones-semitones-section.component';
 export * from './intervals-table-section/intervals-table-section.component';
 export * from './scale-intervals-section/scale-intervals-section.component';
-export * from './interval-shapes-section/interval-shapes-section.component';
 export * from './tonic-section/tonic-section.component';
 export * from './scale-concept-section/scale-concept-section.component';

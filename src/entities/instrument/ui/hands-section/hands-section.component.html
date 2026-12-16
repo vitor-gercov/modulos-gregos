@@ -1,28 +1,33 @@
 <section>
     <h3 class="modal-section-label">Mãos e dedos</h3>
     <p class="modal-intro-small">
-        Os dedos da mão do braço são numerados: <strong class="text--accent">1</strong> indicador,
+        Os dedos da mão do braço (a {{ armHand() }}) são numerados: <strong class="text--accent">1</strong> indicador,
         <strong class="text--accent">2</strong> médio, <strong class="text--accent">3</strong> anelar e
         <strong class="text--accent">4</strong> mindinho. O polegar não recebe número. A regra básica é um dedo por casa:
     </p>
     <div class="info-figure">
         <svg class="fingers" viewBox="0 0 360 106" role="img"
         aria-label="Quatro dedos, numerados de 1 a 4, em quatro casas seguidas da mesma corda">
-        <rect class="neck__board" x="24" y="12" width="332" height="72"/><line class="neck__fret" x1="24" y1="12" x2="24" y2="84"/><line class="neck__fret" x1="102" y1="12" x2="102" y2="84"/><line class="neck__fret" x1="180" y1="12" x2="180" y2="84"/><line class="neck__fret" x1="258" y1="12" x2="258" y2="84"/><line class="neck__fret" x1="336" y1="12" x2="336" y2="84"/><line class="neck__string" x1="24" y1="21.0" x2="356" y2="21.0"/><line class="neck__string" x1="24" y1="31.8" x2="356" y2="31.8"/><line class="neck__string" x1="24" y1="42.6" x2="356" y2="42.6"/><line class="neck__string" x1="24" y1="53.4" x2="356" y2="53.4"/><line class="neck__string" x1="24" y1="64.2" x2="356" y2="64.2"/><line class="neck__string" x1="24" y1="75.0" x2="356" y2="75.0"/><circle class="fingers__dot" cx="63.0" cy="53.4" r="8.5"/><text class="fingers__number" x="63.0" y="57.2">1</text><text class="neck__number" x="63.0" y="98">casa 5</text><circle class="fingers__dot" cx="141.0" cy="53.4" r="8.5"/><text class="fingers__number" x="141.0" y="57.2">2</text><text class="neck__number" x="141.0" y="98">casa 6</text><circle class="fingers__dot" cx="219.0" cy="53.4" r="8.5"/><text class="fingers__number" x="219.0" y="57.2">3</text><text class="neck__number" x="219.0" y="98">casa 7</text><circle class="fingers__dot" cx="297.0" cy="53.4" r="8.5"/><text class="fingers__number" x="297.0" y="57.2">4</text><text class="neck__number" x="297.0" y="98">casa 8</text>
+        <rect class="neck__board" x="24" y="12" width="332" height="72"/>
+        @for (x of frets(); track $index) {
+        <line class="neck__fret" [attr.x1]="x" y1="12" [attr.x2]="x" y2="84"/>
+        }
+        @for (y of strings; track y) {
+        <line class="neck__string" x1="24" [attr.y1]="y" x2="356" [attr.y2]="y"/>
+        }
+        @for (f of fingers(); track f.finger) {
+        <circle class="fingers__dot" [attr.cx]="f.x" cy="53.4" r="8.5"/>
+        <text class="fingers__number" [attr.x]="f.x" y="57.2">{{ f.finger }}</text>
+        <text class="neck__number" [attr.x]="f.x" y="98">casa {{ f.fret }}</text>
+        }
     </svg>
     </div>
     <ul class="info-list hands__list">
-        <li class="info-list__item"><strong class="info-list__term">Mão do braço</strong>
+        <li class="info-list__item"><strong class="info-list__term">Mão {{ armHand() }} (do braço)</strong>
             <span>Polegar atrás do braço, pontas dos dedos perto do traste (sem pisar nele) e dedos curvados, para não
                 abafar as outras cordas.</span></li>
-        <li class="info-list__item"><strong class="info-list__term">Mão da palheta</strong>
+        <li class="info-list__item"><strong class="info-list__term">Mão {{ pickHand() }} (da palheta)</strong>
             <span>Segure a palheta entre o polegar e a lateral do indicador, com só a ponta aparecendo. Mantenha o punho
                 solto e faça o movimento a partir do pulso.</span></li>
     </ul>
-    <div class="modal-intro-section hands__note">
-        <p class="modal-intro">
-            <strong class="text--accent">Canhotos:</strong> o instrumento e as mãos se invertem. Nos Shapes, use a opção
-            Canhoto para espelhar os diagramas.
-        </p>
-    </div>
 </section>

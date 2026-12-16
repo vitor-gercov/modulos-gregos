@@ -1,36 +1,42 @@
-import { Component, computed, signal } from '@angular/core';
-import { DominantHand, HandToggleComponent } from 'shared/ui/hand-toggle/hand-toggle.component';
-import { ALL_NOTES, GUITAR_STRINGS, Note } from '../../model/fretboard.const';
+import { Component, computed, inject } from '@angular/core';
+import { PreferencesService } from 'shared/lib/preferences.service';
+import { ALL_NOTES, GUITAR_STRINGS } from '../../model/fretboard.const';
 
+const FRET_COUNT = 13; // casas 0 (corda solta) a 12
+const SINGLE_INLAYS = [3, 5, 7, 9];
+const DOUBLE_INLAYS = [12];
+
+/** Mapa das notas nos 12 primeiros trastes, no mesmo visual de braço dos shapes. Segue a mão da preferência global. */
 @Component({
   selector: 'app-fretboard-map-section',
-  imports: [HandToggleComponent],
   templateUrl: './fretboard-map-section.component.html',
   styleUrl: './fretboard-map-section.component.css'
 })
 export class FretboardMapSectionComponent {
-  readonly dominantHand = signal<DominantHand>('right_handed');
+  private readonly preferences = inject(PreferencesService);
 
-  readonly fretboard = computed(() => {
-    const isLeft = this.dominantHand() === 'left_handed';
-    return GUITAR_STRINGS.map(s => {
-      const frets = Array.from({ length: 13 }, (_, fret) =>
-        ALL_NOTES[(s.startNote + fret) % 12] as Note
-      );
-      return {
-        number: s.number,
-        label: s.label,
-        frets: isLeft ? [...frets].reverse() : frets,
-      };
-    });
+  readonly fretCount = FRET_COUNT;
+  readonly mirrored = computed(() => this.preferences.dominantHand() === 'left_handed');
+
+  /** Casas na ordem de exibição: crescente para destros, decrescente (espelhada) para canhotos. */
+  readonly frets = computed(() => {
+    const frets = Array.from({ length: FRET_COUNT }, (_, fret) => fret);
+    return this.mirrored() ? frets.reverse() : frets;
   });
 
-  readonly fretLabels = computed<number[]>(() => {
-    const labels = Array.from({ length: 13 }, (_, i) => i);
-    return this.dominantHand() === 'left_handed' ? [...labels].reverse() : labels;
-  });
+  readonly strings = computed(() =>
+    GUITAR_STRINGS.map(s => ({
+      number: s.number,
+      label: s.label,
+      cells: this.frets().map(fret => {
+        const note = ALL_NOTES[(s.startNote + fret) % 12];
+        return { fret, note, natural: !note.includes('#') };
+      })
+    }))
+  );
 
-  isNatural(note: Note): boolean {
-    return !note.includes('#');
+  inlay(fret: number): 'single' | 'double' | null {
+    if (DOUBLE_INLAYS.includes(fret)) return 'double';
+    return SINGLE_INLAYS.includes(fret) ? 'single' : null;
   }
 }

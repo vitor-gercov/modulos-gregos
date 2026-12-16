@@ -55,7 +55,6 @@
     <button type="button" class="option" [disabled]="chosen() !== null"
       [attr.data-state]="optionState(option.note)" (click)="answer(option.note)">
       <span class="option__abc">{{ option.abc }}</span>
-      <span class="option__solfege">{{ option.solfege }}</span>
     </button>
     }
   </div>
