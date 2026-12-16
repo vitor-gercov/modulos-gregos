@@ -1,19 +1,27 @@
 import { Component, computed, effect, inject, output, signal } from '@angular/core';
 import { Note } from 'entities/theory/model/fretboard.const';
+import { FretboardPositionComponent } from 'entities/theory/ui';
+import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
+import { RecordBadgeComponent } from './record-badge/record-badge.component';
 import { PreferencesService } from 'shared/lib/preferences.service';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
+import { NoteQuizRecordService, QuizRecordOutcome } from '../model/note-quiz-record.service';
+import { NoteQuizSetupService } from '../model/note-quiz-setup.service';
 import { NoteQuizService } from '../model/note-quiz.service';
 
 export type QuizPhase = 'setup' | 'playing' | 'result';
 
 @Component({
   selector: 'app-note-quiz',
+  imports: [FretboardPositionComponent, RecordBadgeComponent, SectionTitleDirective],
   templateUrl: './note-quiz.component.html',
   styleUrl: './note-quiz.component.css'
 })
 export class NoteQuizComponent {
   private readonly preferences = inject(PreferencesService);
   private readonly quiz = inject(NoteQuizService);
+  private readonly setup = inject(NoteQuizSetupService);
+  private readonly records = inject(NoteQuizRecordService);
 
   protected readonly options = this.quiz.noteOptions;
   protected readonly phase = signal<QuizPhase>('setup');
@@ -28,12 +36,22 @@ export class NoteQuizComponent {
   // ── Configuração ──────────────────────────────────────────────
   /** Só as cordas da preferência "Quantidade de cordas" (mesma regra dos Shapes), renumeradas. */
   protected readonly availableStrings = computed(() => this.quiz.stringsFor(this.preferences.stringCount()));
-  private readonly selectedIds = signal<ReadonlySet<string>>(
-    new Set(this.quiz.allStrings.map(s => s.id))
-  );
+  private readonly selectedIds = this.setup.selectedStringIds;
   protected readonly chosenStrings = computed(() =>
     this.availableStrings().filter(s => this.selectedIds().has(s.id))
   );
+
+  /** Casas treináveis (0 = corda solta) e as selecionadas. */
+  protected readonly allFrets = this.quiz.allFrets;
+  private readonly selectedFrets = this.setup.selectedFrets;
+  protected readonly chosenFrets = computed(() =>
+    this.allFrets.filter(fret => this.selectedFrets().has(fret))
+  );
+  protected readonly allStringsSelected = computed(
+    () => this.chosenStrings().length === this.availableStrings().length
+  );
+  protected readonly allFretsSelected = computed(() => this.chosenFrets().length === this.allFrets.length);
+  protected readonly canStart = computed(() => this.chosenStrings().length > 0 && this.chosenFrets().length > 0);
 
   // ── Sessão ────────────────────────────────────────────────────
   protected readonly questions = signal<QuizQuestion[]>([]);
@@ -45,6 +63,10 @@ export class NoteQuizComponent {
 
   protected readonly current = computed(() => this.questions()[this.index()]);
   protected readonly lastAnswer = computed(() => (this.chosen() ? this.answers().at(-1) : undefined));
+  /** Posição da corda da pergunta entre as cordas exibidas no braço de apoio. */
+  protected readonly currentStringIndex = computed(() =>
+    this.availableStrings().findIndex(s => s.id === this.current().string.id)
+  );
   protected readonly isLast = computed(() => this.index() === this.questions().length - 1);
   protected readonly progress = computed(() => {
     const total = this.questions().length;
@@ -53,8 +75,12 @@ export class NoteQuizComponent {
   });
 
   // ── Resultado ─────────────────────────────────────────────────
+  /** Como a sessão concluída se saiu frente ao recorde salvo; `null` fora da tela de resultado. */
+  protected readonly record = signal<QuizRecordOutcome | null>(null);
   private readonly summary = computed(() => this.quiz.summarize(this.answers()));
   protected readonly correctCount = computed(() => this.summary().correctCount);
+  /** Gabaritou: todas as perguntas certas (a contagem de acertos ganha o estilo dourado). */
+  protected readonly perfect = computed(() => this.answers().length > 0 && this.correctCount() === this.answers().length);
   protected readonly averageSeconds = computed(() => this.summary().averageSeconds);
   protected readonly mistakes = computed(() => this.summary().mistakes);
 
@@ -71,13 +97,45 @@ export class NoteQuizComponent {
     });
   }
 
+  /** Seleciona todas as cordas em uso; se já estão todas marcadas, limpa a seleção. */
+  protected toggleAllStrings(): void {
+    const visible = this.availableStrings().map(s => s.id);
+    this.selectedIds.update(current => {
+      const next = new Set(current);
+      const select = !this.allStringsSelected();
+      for (const id of visible) {
+        if (select) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
+  }
+
+  /** Seleciona todas as casas; se já estão todas marcadas, limpa a seleção. */
+  protected toggleAllFrets(): void {
+    this.selectedFrets.set(this.allFretsSelected() ? new Set() : new Set(this.allFrets));
+  }
+
+  protected isFretSelected(fret: number): boolean {
+    return this.selectedFrets().has(fret);
+  }
+
+  protected toggleFret(fret: number): void {
+    this.selectedFrets.update(current => {
+      const next = new Set(current);
+      if (next.has(fret)) next.delete(fret);
+      else next.add(fret);
+      return next;
+    });
+  }
+
   protected start(): void {
-    const strings = this.chosenStrings();
-    if (!strings.length) return;
-    this.questions.set(this.quiz.generateQuestions(strings));
+    if (!this.canStart()) return;
+    this.questions.set(this.quiz.generateQuestions(this.chosenStrings(), this.chosenFrets()));
     this.index.set(0);
     this.answers.set([]);
     this.chosen.set(null);
+    this.record.set(null);
     this.phase.set('playing');
     this.shownAt = performance.now();
   }
@@ -93,6 +151,7 @@ export class NoteQuizComponent {
   protected next(): void {
     if (!this.chosen()) return;
     if (this.isLast()) {
+      this.record.set(this.records.submit(this.summary(), this.answers().length));
       this.phase.set('result');
       return;
     }

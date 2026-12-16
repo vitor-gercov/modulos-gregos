@@ -56,7 +56,7 @@ src/
 │   ├── beginners/ui/                      # trilha de iniciantes
 │   ├── lesson/ui/                         # uma lição (slug via `data` da rota)
 │   ├── shapes/ui/                         # página Shapes + shapes-help-modal
-│   ├── fretboard-notes/ui/                # hospeda o quiz "Notas no braço"
+│   ├── fretboard-notes/ui/                # hospeda o quiz "Notas no braço" + help-modal e cheat-sheet-modal
 │   └── metronome/ui/                      # hospeda o metrônomo
 ├── widgets/
 │   ├── header/ui/                         # logo, navegação desktop, toggle de tema, botão da sidebar de preferências
@@ -65,7 +65,7 @@ src/
 │   ├── tone-and-scale/ui/                 # seletor de tom (tone-selector) + escala + help-modal
 │   ├── scale-notes/ui/                    # notas da escala + intervalos; help-modals de Notas e Intervalos
 │   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante e nº de cordas
-│   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + componente do quiz
+│   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas) + componente do quiz
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
 │   └── beginner-lessons/                  # model/lessons.service.ts (catálogo), model/lesson.model.ts, ui/lesson-trail, ui/sections/
 ├── entities/

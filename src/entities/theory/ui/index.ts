@@ -8,3 +8,5 @@ export * from './intervals-table-section/intervals-table-section.component';
 export * from './scale-intervals-section/scale-intervals-section.component';
 export * from './tonic-section/tonic-section.component';
 export * from './scale-concept-section/scale-concept-section.component';
+export * from './string-by-string-practice-section/string-by-string-practice-section.component';
+export * from './fretboard-position/fretboard-position.component';

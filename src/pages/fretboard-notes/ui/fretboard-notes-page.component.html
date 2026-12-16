@@ -1,10 +1,17 @@
 <div class="fretboard-notes-page">
-  @if (!playing()) {
+  @if (!inSession()) {
   <header class="fretboard-notes-page__header">
     <h2 appSectionTitle>Notas no braço</h2>
     <p class="fretboard-notes-page__subtitle">Descubra a nota de cada posição e treine sua velocidade</p>
+    <div class="fretboard-notes-page__support">
+      <p class="modal-section-label">Material de apoio</p>
+      <div class="fretboard-notes-page__help">
+        <app-fretboard-notes-help-modal />
+        <app-fretboard-notes-cheat-sheet-modal />
+      </div>
+    </div>
   </header>
   }
 
-  <app-note-quiz (phaseChange)="playing.set($event === 'playing')" />
+  <app-note-quiz (phaseChange)="inSession.set($event !== 'setup')" />
 </div>

@@ -4,7 +4,7 @@ Ponto de entrada para agentes de IA. Este arquivo é um **roteador**: regras cr�
 
 ## O que é
 
-Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, trilha de lições para iniciantes, quiz de notas no braço e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`).
+Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, trilha de lições para iniciantes, quiz de notas no braço e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `note-quiz-record`).
 
 ## Comandos (npm, a partir da raiz)
 

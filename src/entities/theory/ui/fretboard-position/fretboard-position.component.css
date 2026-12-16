@@ -1,0 +1,221 @@
+:host {
+    display: block;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.neck {
+    --neck-fret: var(--color-text-subtle);
+    --neck-pad: 0.4rem;
+    --label-w: 2.2rem;
+}
+
+/* ── Espelho: madeira, cordas, trastes ──────────────────────── */
+
+.neck__board {
+    position: relative;
+    padding: var(--neck-pad) 0;
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)),
+            var(--bg-surface-2) 50%,
+            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)));
+    box-shadow: inset 0 1px 0 var(--color-surface-hover), inset 0 -2px 6px var(--color-border-subtle);
+    overflow: hidden;
+}
+
+/* Primeira coluna = nome da corda; no modo canhoto ela vai para o lado da pestana (direita). */
+.neck__grid {
+    display: grid;
+    grid-template-columns: var(--label-w) repeat(var(--cols), minmax(0, 1fr));
+}
+
+.neck--mirrored .neck__grid {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) var(--label-w);
+}
+
+.neck--mirrored .neck__label,
+.neck--mirrored .neck__label-space {
+    order: 1;
+}
+
+.neck__row {
+    position: relative;
+    z-index: 1;
+}
+
+/* Corda: linha que atravessa a fileira, com leve brilho de metal (fica fora da coluna do nome). */
+.neck__row::before {
+    content: '';
+    position: absolute;
+    left: var(--label-w);
+    right: 0;
+    top: 50%;
+    height: var(--string-w);
+    transform: translateY(-50%);
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--color-text-secondary), var(--color-text-subtle));
+    opacity: 0.6;
+}
+
+.neck--mirrored .neck__row::before {
+    left: 0;
+    right: var(--label-w);
+}
+
+/* A corda da pergunta fica mais visível que as outras. */
+.neck__row--target::before {
+    opacity: 1;
+}
+
+/* ── Nome da corda ──────────────────────────────────────────── */
+
+.neck__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-tint);
+    font-family: 'Roboto Mono', monospace;
+}
+
+.neck__label-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+}
+
+.neck__row--target .neck__label-num {
+    color: var(--color-accent-light);
+}
+
+/* ── Casas e trastes ────────────────────────────────────────── */
+
+/* Traste: barra no fim da casa, do lado das casas mais altas (esquerda no modo canhoto). */
+.neck__cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    border-right: 3px solid var(--neck-fret);
+}
+
+.neck--mirrored .neck__cell {
+    border-right: 0;
+    border-left: 3px solid var(--neck-fret);
+}
+
+/* Pestana: separa a corda solta (casa 0) do resto do braço. */
+.neck__cell--open {
+    border-right-width: 6px;
+    border-right-color: var(--color-text-muted);
+}
+
+.neck--mirrored .neck__cell--open {
+    border-right-width: 0;
+    border-left-width: 6px;
+    border-left-color: var(--color-text-muted);
+}
+
+.neck__cell--last,
+.neck--mirrored .neck__cell--last {
+    border-width: 0;
+}
+
+/* ── Marcações do espelho ───────────────────────────────────── */
+
+.neck__inlays {
+    position: absolute;
+    inset: 0;
+}
+
+.neck__inlay {
+    position: relative;
+}
+
+.neck__inlay--single::after,
+.neck__inlay--double::before,
+.neck__inlay--double::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 50%;
+    background: var(--color-border-medium);
+    transform: translate(-50%, -50%);
+}
+
+.neck__inlay--single::after {
+    top: 50%;
+}
+
+.neck__inlay--double::before {
+    top: 33%;
+}
+
+.neck__inlay--double::after {
+    top: 67%;
+}
+
+/* ── Posição da pergunta ────────────────────────────────────── */
+
+.neck__marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 0 0 3px var(--color-accent-glow), 0 1px 3px var(--color-border-medium);
+}
+
+.neck__marker--revealed {
+    font-size: 0.68rem;
+}
+
+/* ── Numeração das casas ────────────────────────────────────── */
+
+.neck__numbers {
+    margin-top: 0.3rem;
+}
+
+.neck__number {
+    text-align: center;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 0.66rem;
+    color: var(--color-text-muted);
+}
+
+.neck__number--target {
+    font-weight: 700;
+    color: var(--color-accent-light);
+}
+
+@media screen and (max-width: 480px) {
+    .neck {
+        --label-w: 2rem;
+    }
+
+    .neck__cell {
+        min-height: 1.75rem;
+    }
+
+    .neck__marker {
+        width: 1.35rem;
+        height: 1.35rem;
+        font-size: 0.62rem;
+    }
+
+    .neck__number {
+        font-size: 0.58rem;
+    }
+}

@@ -22,5 +22,5 @@ Ao implementar ou descartar um item, remova-o daqui (e registre a regra nova em 
 - Alternância de notação cifra ↔ Dó-Ré-Mi na UI (`NOTE_TYPE_RELATIONS` já pronto).
 - Intervalos a partir de uma tônica (`IntervalsModel`, `INTERVALS`, `INTERVALS_STEPS`): o histórico cita uma seção sobre isso.
 - Números de casa por tom; mais escalas e modos (o nome do repositório é *módulos gregos*); i18n (comentário em `index.html` já prevê troca de locale).
-- Quiz "Notas no braço": histórico/recorde, prática dos erros, dificuldade configurável, pergunta inversa, atalhos de teclado — detalhes em [notas-no-braco.md](notas-no-braco.md).
+- Quiz "Notas no braço": histórico de sessões, prática dos erros, dificuldade configurável, pergunta inversa, atalhos de teclado — detalhes em [notas-no-braco.md](notas-no-braco.md).
 - Testes unitários da lógica pura (transposição, estado de escala, quiz, lições).

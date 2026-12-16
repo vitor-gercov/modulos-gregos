@@ -1,0 +1,35 @@
+<div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="fretCount" role="img" [attr.aria-label]="ariaLabel()">
+    <div class="neck__board">
+        <div class="neck__grid neck__inlays" aria-hidden="true">
+            <span class="neck__label-space"></span>
+            @for (fret of frets(); track fret) {
+            <span class="neck__inlay" [class.neck__inlay--single]="inlay(fret) === 'single'"
+                [class.neck__inlay--double]="inlay(fret) === 'double'"></span>
+            }
+        </div>
+
+        @for (guitarString of strings(); track guitarString.number; let i = $index) {
+        <div class="neck__grid neck__row" [class.neck__row--target]="i === stringIndex()"
+            [style.--string-w.px]="stringWidth(i)">
+            <span class="neck__label">
+                <span class="neck__label-num">{{ guitarString.number }}</span>
+            </span>
+            @for (cell of frets(); track cell) {
+            <span class="neck__cell" [class.neck__cell--open]="cell === 0"
+                [class.neck__cell--last]="cell === fretCount - 1">
+                @if (i === stringIndex() && cell === fret()) {
+                <span class="neck__marker" [class.neck__marker--revealed]="note() !== null">{{ note() ?? '?' }}</span>
+                }
+            </span>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="neck__grid neck__numbers" aria-hidden="true">
+        <span class="neck__label-space"></span>
+        @for (cell of frets(); track cell) {
+        <span class="neck__number" [class.neck__number--target]="cell === fret()">{{ cell }}</span>
+        }
+    </div>
+</div>

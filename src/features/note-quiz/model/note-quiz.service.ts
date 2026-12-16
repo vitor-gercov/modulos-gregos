@@ -14,8 +14,17 @@ export class NoteQuizService {
   readonly minFret = 0;
   readonly maxFret = 12;
 
-  /** As 12 opções de resposta, com os acidentes equivalentes na mesma opção. */
+  /** Todas as casas treináveis (0–12), em ordem crescente. */
+  readonly allFrets: readonly number[] = Array.from(
+    { length: this.maxFret - this.minFret + 1 },
+    (_, i) => this.minFret + i
+  );
+
+  /** As 12 opções de resposta, de A a G#/Ab, com os acidentes equivalentes na mesma opção. */
   readonly noteOptions: readonly NoteOption[] = [
+    { note: 'A', abc: 'A' },
+    { note: 'A#', abc: 'A#/Bb' },
+    { note: 'B', abc: 'B' },
     { note: 'C', abc: 'C' },
     { note: 'C#', abc: 'C#/Db' },
     { note: 'D', abc: 'D' },
@@ -24,10 +33,7 @@ export class NoteQuizService {
     { note: 'F', abc: 'F' },
     { note: 'F#', abc: 'F#/Gb' },
     { note: 'G', abc: 'G' },
-    { note: 'G#', abc: 'G#/Ab' },
-    { note: 'A', abc: 'A' },
-    { note: 'A#', abc: 'A#/Bb' },
-    { note: 'B', abc: 'B' }
+    { note: 'G#', abc: 'G#/Ab' }
   ];
 
   /** Todas as cordas disponíveis (6), da mais aguda à mais grave. */
@@ -51,16 +57,20 @@ export class NoteQuizService {
     return this.noteOptions.find(option => option.note === note)?.abc ?? note;
   }
 
-  /** Sorteia perguntas sem repetir a mesma posição (corda + casa) na sessão. */
-  generateQuestions(strings: readonly QuizString[], total = this.questionsPerSession): QuizQuestion[] {
-    const frets = this.maxFret - this.minFret + 1;
-    const count = Math.min(total, strings.length * frets);
+  /** Sorteia perguntas sem repetir a mesma posição (corda + casa) na sessão, só nas cordas e casas escolhidas. */
+  generateQuestions(
+    strings: readonly QuizString[],
+    frets: readonly number[] = this.allFrets,
+    total = this.questionsPerSession
+  ): QuizQuestion[] {
+    if (!strings.length || !frets.length) return [];
+    const count = Math.min(total, strings.length * frets.length);
     const seen = new Set<string>();
     const questions: QuizQuestion[] = [];
 
     while (questions.length < count) {
       const string = strings[Math.floor(Math.random() * strings.length)];
-      const fret = this.minFret + Math.floor(Math.random() * frets);
+      const fret = frets[Math.floor(Math.random() * frets.length)];
       const key = `${string.id}-${fret}`;
       if (seen.has(key)) continue;
       seen.add(key);

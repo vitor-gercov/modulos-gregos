@@ -1,0 +1,16 @@
+<app-help-modal
+    label="Como treinar"
+    [alwaysShowLabel]="true"
+    ariaLabel="Como treinar as notas no braço"
+    title="Notas no braço"
+    subtitle="Descubra a nota de cada posição e treine sua velocidade">
+    <section class="modal-intro-section">
+        <p class="modal-intro">
+            Escolha quais <strong class="text--accent">cordas</strong> e <strong class="text--accent">casas</strong>
+            quer treinar. Serão 10 perguntas, sem repetir a mesma posição. A casa 0 é a corda solta. As cordas são
+            numeradas da mais aguda (1ª) à mais grave, conforme a quantidade escolhida nas preferências.
+            Suas escolhas ficam salvas para a próxima prática.
+        </p>
+    </section>
+    <app-string-by-string-practice-section />
+</app-help-modal>

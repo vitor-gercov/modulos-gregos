@@ -11,10 +11,7 @@
 }
 
 .quiz__heading {
-  margin: 0;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--color-text);
+  text-align: center; /* fonte, cor e caixa-alta vêm de appSectionTitle */
 }
 
 .quiz__subheading {
@@ -30,6 +27,11 @@
   font-size: 0.85rem;
   line-height: 1.5;
   color: var(--color-text-muted);
+}
+
+.quiz__hint--success {
+  font-weight: 600;
+  color: var(--quiz-correct);
 }
 
 .quiz__hint--warn {
@@ -49,9 +51,36 @@
 
 /* ── Seleção de cordas ───────────────────────────────────────── */
 
-.quiz__strings {
+.quiz__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.link-btn {
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.link-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.quiz__strings,
+.quiz__frets {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
   gap: 0.5rem;
 }
 
@@ -66,6 +95,10 @@
   font-size: 0.9rem;
   cursor: pointer;
   transition: all 0.18s ease;
+}
+
+.pill--compact {
+  padding: 0.55rem 0;
 }
 
 .pill:hover {
@@ -84,10 +117,6 @@
 .btn:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-}
-
-.pill__note {
-  opacity: 0.8;
 }
 
 /* ── Botões ──────────────────────────────────────────────────── */
@@ -329,6 +358,44 @@
   color: var(--color-text-muted);
 }
 
+.stat--gold {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  animation: gold-glow 2.4s ease-in-out infinite;
+}
+
+.stat--gold .stat__value {
+  /* Gradiente periódico (começa e termina em --gold-dark): deslocar exatamente uma largura de tile repete o quadro inicial, sem salto no loop. */
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold) 35%, var(--gold-light) 50%, var(--gold) 65%, var(--gold-dark) 100%) 0 0 / 200% 100% repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shine 2.4s linear infinite;
+}
+
+.stat--gold .stat__total {
+  color: var(--gold);
+}
+
+@keyframes gold-shine {
+  to { background-position: 200% 0; }
+}
+
+@keyframes gold-glow {
+  50% { box-shadow: 0 0 1.1rem var(--gold-glow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat--gold,
+  .stat--gold .stat__value {
+    animation: none;
+  }
+
+  .stat--gold .stat__value {
+    background-position: 50% 0;
+  }
+}
+
 .mistakes {
   margin: 0;
   padding: 0;
@@ -350,12 +417,12 @@
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
 }
 
-/* Mobile: "Começar" e "Continuar" fixos na base da tela, acima da navegação inferior (4.5rem).
+/* Mobile: "Começar", "Continuar" e os botões do resultado fixos na base da tela, acima da navegação inferior (4.5rem).
    Fica por último para vencer os estilos base da barra. */
 @media screen and (max-width: 699px) {
   .quiz--setup {
@@ -367,8 +434,13 @@
     padding-bottom: 8rem;
   }
 
+  .quiz--result {
+    padding-bottom: 7rem;
+  }
+
   .setup-actions,
-  .answer-bar {
+  .answer-bar,
+  .actions {
     position: fixed;
     left: 0;
     right: 0;
@@ -379,8 +451,13 @@
     border-width: 1px 0 0;
   }
 
-  .setup-actions {
+  .setup-actions,
+  .actions {
     background: var(--bg-base);
+  }
+
+  .actions {
+    border-top: 1px solid var(--color-border);
   }
 
   .setup-actions .btn {

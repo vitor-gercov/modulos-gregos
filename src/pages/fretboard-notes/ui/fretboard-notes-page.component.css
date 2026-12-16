@@ -15,6 +15,24 @@
   color: var(--color-text-muted);
 }
 
+.fretboard-notes-page__support {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.fretboard-notes-page__support .modal-section-label {
+  margin-bottom: 0.6rem;
+}
+
+.fretboard-notes-page__help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  /* O modal herda o alinhamento do cabeçalho; mantém o conteúdo dele à esquerda. */
+  text-align: left;
+}
+
 @media screen and (min-width: 700px) {
   .fretboard-notes-page {
     padding: 2rem 2rem 4rem;
