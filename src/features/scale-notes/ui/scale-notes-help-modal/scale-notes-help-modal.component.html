@@ -1,6 +1,5 @@
-<app-help-modal label="Intervalos" ariaLabel="Guia de intervalos musicais" title="Intervalos Musicais"
+<app-help-modal #modal ariaLabel="Guia de intervalos musicais" label="Intervalos" [alwaysShowLabel]="true" title="Intervalos Musicais"
     subtitle="Distância entre duas notas, medida em semitons">
-
     <section class="modal-intro-section">
         <p class="modal-intro">
             Um intervalo é a distância entre duas notas. Na guitarra ou baixo, cada traste
@@ -8,112 +7,10 @@
             embaixo de cada nota na seção de notas da escala.
         </p>
     </section>
-
-    <section>
-        <h3 class="modal-section-label">Tons e Semitons</h3>
-        <div class="tones-grid">
-            <div class="tone-def">
-                <div class="tone-def__header">
-                    <span class="tone-def__symbol">½T</span>
-                    <span class="tone-def__name">Semitom</span>
-                </div>
-                <p class="tone-def__desc">A menor distância entre duas notas. Na guitarra ou baixo, equivale a <strong
-                        class="text--accent">1 traste</strong>.</p>
-                <span class="tone-def__example">Ex: Dó → Dó#</span>
-            </div>
-            <div class="tone-def">
-                <div class="tone-def__header">
-                    <span class="tone-def__symbol">T</span>
-                    <span class="tone-def__name">Tom</span>
-                </div>
-                <p class="tone-def__desc">Equivale a <strong class="text--accent">2 semitons</strong>. Na guitarra ou
-                    baixo, equivale a <strong class="text--accent">2 trastes</strong>.</p>
-                <span class="tone-def__example">Ex: Dó → Ré</span>
-            </div>
-        </div>
-    </section>
-
-    <section>
-        <h3 class="modal-section-label">Tabela de intervalos</h3>
-        <div class="intervals-table">
-            <div class="intervals-table__row intervals-table__row--header">
-                <span>Símbolo</span>
-                <span>Nome</span>
-                <span>½ Tons</span>
-                <span>Exemplo</span>
-            </div>
-            @for (item of intervalsList; track item.symbol) {
-            <div class="intervals-table__row" [class.intervals-table__row--tonic]="item.symbol === 'T'">
-                <span class="intervals-table__symbol">{{ item.symbol }}</span>
-                <span class="intervals-table__name">{{ item.name }}</span>
-                <span class="intervals-table__semitones">{{ item.semitones }}</span>
-                <span class="intervals-table__example">{{ item.example }}</span>
-            </div>
-            }
-        </div>
-    </section>
-
-    <section>
-        <h3 class="modal-section-label">Intervalos por escala</h3>
-        <div class="scale-intervals">
-            @for (scale of scaleIntervals; track scale.name) {
-            <div class="scale-intervals__row">
-                <span class="scale-intervals__name">{{ scale.name }}</span>
-                <div class="scale-intervals__chips">
-                    @for (interval of scale.intervals; track interval) {
-                    <span class="interval-chip" [class.interval-chip--tonic]="interval === 'T'">
-                        {{ interval }}
-                    </span>
-                    }
-                </div>
-            </div>
-            }
-        </div>
-    </section>
-
-    <section>
-        <h3 class="modal-section-label">Shape no instrumento</h3>
-        <p class="modal-intro-small">
-            Shape de 3 cordas e 3 notas por corda. Replique o padrão abaixo a partir da
-            <strong class="text--accent">tônica (T)</strong> em qualquer posição do braço para encontrar os intervalos
-            respectivos. <strong class="text--accent">Atenção:</strong> Esses shapes valem apenas partindo das duas
-            primeiras cordas do instrumento, por conta da diferença de intervalo que existe entre a corda G e a B.
-        </p>
-
-        <div class="hand-toggle" role="group" aria-label="Mão dominante">
-            <button class="hand-toggle__btn" [class.hand-toggle__btn--active]="dominantHand() === 'right_handed'"
-                (click)="dominantHand.set('right_handed')">
-                👉 Destro
-            </button>
-            <button class="hand-toggle__btn" [class.hand-toggle__btn--active]="dominantHand() === 'left_handed'"
-                (click)="dominantHand.set('left_handed')">
-                👈 Canhoto
-            </button>
-        </div>
-
-        <div class="scale-shapes">
-            @for (shape of scaleShapes(); track shape.label) {
-            <div class="scale-shape-card">
-                <span class="scale-shape-card__title">{{ shape.label }}</span>
-                <table class="scale-shape-table">
-                    <tbody>
-                        @for (row of shape.rows; track $index) {
-                        <tr>
-                            @for (cell of row; track $index) {
-                            <td class="scale-shape-table__cell" [class.scale-shape-table__cell--interval]="cell !== ''"
-                                [class.scale-shape-table__cell--tonic]="cell === 'T'">
-                                {{ cell }}
-                            </td>
-                            }
-                        </tr>
-                        }
-                    </tbody>
-                </table>
-            </div>
-            }
-        </div>
-    </section>
-
+    <app-tones-semitones-section />
+    <app-intervals-table-section />
+    <app-scale-intervals-section />
+    <app-interval-shapes-section />
     <!-- <section>
         <h3 class="modal-section-label">Guia no instrumento</h3>
         <p class="modal-intro-small">
@@ -147,5 +44,5 @@
             </table>
         </div>
     </section> -->
-
+    <app-help-modal-link [path]="lessonPath" (click)="modal.close()" />
 </app-help-modal>

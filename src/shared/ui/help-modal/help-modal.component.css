@@ -23,7 +23,7 @@
 }
 
 @media (max-width: 768px) {
-    .help-modal__trigger span {
+    .help-modal__trigger:not(.help-modal__trigger--labeled) span {
         display: none;
     }
 }

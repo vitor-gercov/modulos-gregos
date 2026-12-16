@@ -1,15 +1,20 @@
-import { Component, ElementRef, input, viewChild } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Component, ElementRef, OnDestroy, inject, input, viewChild } from '@angular/core';
 
 @Component({
   selector: 'app-help-modal',
   templateUrl: './help-modal.component.html',
   styleUrl: './help-modal.component.css'
 })
-export class HelpModalComponent {
+export class HelpModalComponent implements OnDestroy {
+  private readonly document = inject(DOCUMENT);
+
   label = input.required<string>();
   ariaLabel = input<string>('');
   title = input.required<string>();
   subtitle = input<string>('');
+  /** Mantém o texto do botão visível também no mobile (útil quando há mais de um botão de ajuda lado a lado). */
+  alwaysShowLabel = input(false);
 
   private dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
 
@@ -27,5 +32,15 @@ export class HelpModalComponent {
     if (event.target === this.dialog()?.nativeElement) {
       this.close();
     }
+  }
+
+  /** Disparado pelo evento nativo `close` do <dialog> (inclui fechar com ESC). */
+  onDialogClosed(): void {
+    this.document.body.style.overflow = '';
+  }
+
+  ngOnDestroy(): void {
+    // Evita deixar a página travada se o modal for destruído aberto (ex.: navegação por link interno).
+    this.document.body.style.overflow = '';
   }
 }
