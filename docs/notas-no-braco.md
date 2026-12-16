@@ -1,3 +1,11 @@
+---
+title: Sessão "Notas no braço" (quiz)
+scope: UX, estrutura de arquivos e evoluções futuras do quiz. As regras numeradas estão em business-rules.md (RN-QZ-01…08).
+read_when: Trabalhar em src/features/note-quiz ou src/pages/fretboard-notes
+sources: [src/features/note-quiz/model/note-quiz.service.ts, src/features/note-quiz/model/note-quiz.model.ts, src/features/note-quiz/ui/note-quiz.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-page.component.ts]
+last_verified: 2026-12-16
+---
+
 # Sessão "Notas no braço"
 
 Quiz para memorizar a posição das notas no braço da guitarra, inspirado no formato do Duolingo
@@ -6,6 +14,8 @@ Quiz para memorizar a posição das notas no braço da guitarra, inspirado no fo
 Rota: `/notas-no-braco` · Página: `src/pages/fretboard-notes` · Feature: `src/features/note-quiz`
 
 ## Como funciona hoje
+
+Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz). Nada é persistido hoje (RN-QZ-08).
 
 1. **Configuração:** o usuário escolhe quais cordas treinar. Só aparecem as cordas da preferência
    "Quantidade de cordas" (4, 5 ou 6), com a mesma regra dos Shapes (`GUITAR_STRINGS.slice(-N)`).
@@ -33,8 +43,8 @@ Rota: `/notas-no-braco` · Página: `src/pages/fretboard-notes` · Feature: `src
 
 Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade.
 
-1. **Histórico e recorde.** Salvar as sessões no `localStorage` (como já fazem o tema, as
-   lições concluídas e as preferências globais). Mostrar melhor resultado, evolução do tempo médio
+1. **Histórico e recorde.** Salvar as sessões no `localStorage` (como já fazem o tema e as
+   preferências globais). Mostrar melhor resultado, evolução do tempo médio
    e, opcionalmente, uma sequência de dias treinados. Guardar por conjunto de cordas treinado.
 2. **Prática dos erros.** No fim da sessão, oferecer repetir só as posições erradas, ou dar mais peso
    a elas nas próximas sessões (repetição espaçada simples).

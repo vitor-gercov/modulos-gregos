@@ -1,0 +1,26 @@
+---
+title: Roadmap e decisões adiadas
+scope: Ideias já discutidas ou indicadas pelo código, não implementadas. Confirme prioridade com o dono antes de implementar.
+read_when: Escolher o próximo passo ou checar se algo já foi decidido/adiado
+last_verified: 2026-12-16
+---
+
+# Roadmap
+
+Ao implementar ou descartar um item, remova-o daqui (e registre a regra nova em [business-rules.md](business-rules.md)).
+
+## Decisões adiadas
+
+- **Metrônomo tocando em outras telas / mini-player:** adiado pelo dono. O `MetronomeService` já é singleton, então a decisão é só de UX (hoje para ao sair da página: RN-NAV-04).
+- **Unificar toggles de mão locais** (lições) com a preferência global — ver known-issues.
+
+## Ideias
+
+- **Treino de ouvido:** card já existe na Home com selo "Em breve", sem página.
+- Mini-quiz no fim de cada lição.
+- Ciclo das quartas/quintas (modelo legado `CicleOfFourths`, com `shape_1` e `shape_5` da penta).
+- Alternância de notação cifra ↔ Dó-Ré-Mi na UI (`NOTE_TYPE_RELATIONS` já pronto).
+- Intervalos a partir de uma tônica (`IntervalsModel`, `INTERVALS`, `INTERVALS_STEPS`): o histórico cita uma seção sobre isso.
+- Números de casa por tom; mais escalas e modos (o nome do repositório é *módulos gregos*); i18n (comentário em `index.html` já prevê troca de locale).
+- Quiz "Notas no braço": histórico/recorde, prática dos erros, dificuldade configurável, pergunta inversa, atalhos de teclado — detalhes em [notas-no-braco.md](notas-no-braco.md).
+- Testes unitários da lógica pura (transposição, estado de escala, quiz, lições).
