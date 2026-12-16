@@ -1,0 +1,55 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { LESSONS_PATH } from 'shared/config';
+import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
+
+type HomeCardIcon = 'beginner' | 'shapes' | 'metronome' | 'fretboard' | 'ear';
+
+interface HomeCard {
+  title: string;
+  description: string;
+  icon: HomeCardIcon;
+  /** Ausente = card ainda indisponível (não navegável). */
+  path?: string;
+}
+
+@Component({
+  selector: 'app-home',
+  imports: [NgTemplateOutlet, RouterLink, SectionTitleDirective],
+  templateUrl: './home.component.html',
+  styleUrl: './home.component.css'
+})
+export class HomeComponent {
+  readonly cards: HomeCard[] = [
+    {
+      title: 'Iniciantes',
+      description: 'Comece por aqui: os conceitos básicos explicados passo a passo.',
+      icon: 'beginner',
+      path: LESSONS_PATH
+    },
+    {
+      title: 'Shapes',
+      description: 'Veja os shapes de escalas no braço da guitarra, em qualquer tom.',
+      icon: 'shapes',
+      path: '/shapes'
+    },
+    {
+      title: 'Metrônomo',
+      description: 'Defina o andamento e pratique no tempo certo.',
+      icon: 'metronome',
+      path: '/metronomo'
+    },
+    {
+      title: 'Notas no braço',
+      description: 'Aprenda onde cada nota fica no braço da guitarra.',
+      icon: 'fretboard',
+      path: '/notas-no-braco'
+    },
+    {
+      title: 'Treino de ouvido',
+      description: 'Descubra notas, intervalos e mais apenas pelo som.',
+      icon: 'ear'
+    }
+  ];
+}

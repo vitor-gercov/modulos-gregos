@@ -4,6 +4,33 @@
      routerLink="/"
      routerLinkActive="footer-nav__item--active"
      [routerLinkActiveOptions]="{ exact: true }"
+     aria-label="Início">
+    <!-- Ícone: casa -->
+    <svg class="footer-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 11l9-8 9 8"/>
+      <path d="M5 10v10h14V10"/>
+      <path d="M10 20v-6h4v6"/>
+    </svg>
+    <span class="footer-nav__label">Início</span>
+  </a>
+
+  <a class="footer-nav__item"
+     routerLink="/iniciantes"
+     routerLinkActive="footer-nav__item--active"
+     aria-label="Iniciantes">
+    <!-- Ícone: livro aberto -->
+    <svg class="footer-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z"/>
+      <line x1="12" y1="6" x2="12" y2="20"/>
+    </svg>
+    <span class="footer-nav__label">Iniciantes</span>
+  </a>
+
+  <a class="footer-nav__item"
+     routerLink="/shapes"
+     routerLinkActive="footer-nav__item--active"
      aria-label="Shapes — escalas e acordes">
     <!-- Ícone: diagrama de braço de guitarra -->
     <svg class="footer-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -23,6 +50,25 @@
       <circle cx="17" cy="18" r="2.2" fill="currentColor" stroke="none"/>
     </svg>
     <span class="footer-nav__label">Shapes</span>
+  </a>
+
+  <a class="footer-nav__item"
+     routerLink="/notas-no-braco"
+     routerLinkActive="footer-nav__item--active"
+     aria-label="Notas no braço">
+    <!-- Ícone: braço com notas -->
+    <svg class="footer-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+      <line x1="3" y1="7" x2="21" y2="7"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="17" x2="21" y2="17"/>
+      <line x1="8" y1="5" x2="8" y2="19"/>
+      <line x1="13" y1="5" x2="13" y2="19"/>
+      <line x1="18" y1="5" x2="18" y2="19"/>
+      <circle cx="10.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+      <circle cx="15.5" cy="7" r="2" fill="currentColor" stroke="none"/>
+    </svg>
+    <span class="footer-nav__label">Notas</span>
   </a>
 
   <a class="footer-nav__item"

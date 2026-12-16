@@ -14,7 +14,9 @@ export class HeaderComponent {
   protected readonly themeService = inject(ThemeService);
 
   readonly navItems = [
-    { label: 'Shapes', path: '/' },
+    { label: 'Iniciantes', path: '/iniciantes' },
+    { label: 'Shapes', path: '/shapes' },
+    { label: 'Notas no braço', path: '/notas-no-braco' },
     { label: 'Metrônomo', path: '/metronomo' }
   ];
 }

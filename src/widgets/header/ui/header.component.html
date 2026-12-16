@@ -1,17 +1,15 @@
 <header class="header">
-  <div class="header__brand">
-    <img ngSrc="assets/images/logo.png" priority width="40" height="40" alt="Scales and Shapes logo">
+  <a class="header__brand" routerLink="/" aria-label="Scales and Shapes — ir para o início">
+    <img ngSrc="assets/images/logo.png" priority width="40" height="40" alt="">
     <h1 class="header__title">Scales and Shapes.com</h1>
-  </div>
+  </a>
 
   <nav class="header__nav" aria-label="Navegação principal">
     @for (item of navItems; track item.path) {
       <a
         class="header__nav-link"
         [routerLink]="item.path"
-        routerLinkActive="header__nav-link--active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        [attr.aria-current]="item.path === '/' ? 'page' : null">
+        routerLinkActive="header__nav-link--active">
         {{ item.label }}
       </a>
     }
