@@ -29,7 +29,7 @@ last_verified: 2026-12-16
 
 ## CSS, tokens e temas
 
-- **Cores só via tokens** de `src/tokens.css` (`var(--…)`). Grupos: `--bg-*`, `--color-accent*`, `--color-text*`, `--color-border*`, `--color-surface-*`, `--color-backdrop`, `--shadow*`, `--radius`, `--radius-sm`. Token novo precisa existir nos **dois** temas (escuro em `:root`, claro em `[data-theme='light']`). Acento padrão roxo.
+- **Cores só via tokens** de `src/tokens.css` (`var(--…)`). Grupos: `--bg-*`, `--color-accent*`, `--color-text*`, `--color-border*`, `--color-surface-*`, `--color-guitar-*` (cores do desenho da lição 1), `--color-backdrop`, `--shadow*`, `--radius`, `--radius-sm`. Token novo precisa existir nos **dois** temas (escuro em `:root`, claro em `[data-theme='light']`). Acento padrão roxo.
 - **BEM:** `bloco__elemento--modificador`, classes escopadas por componente. Estilos globais reutilizáveis ficam em `src/styles.css`: `fieldset`, `select-input`, `radio-option`, `modal-section-label`, `modal-intro*`, `modal-section-desc`, `text--accent` (o prefixo "modal" é histórico, valem também nas lições) e blocos de conteúdo `.info-grid` (`--2`/`--3`), `.info-card`, `.info-figure`, `.info-list`, `.info-steps`, `.info-facts`.
 - **Budget:** CSS de componente > 8 kB quebra o build de produção (warn em 4 kB).
 - **Responsivo, mobile-first.** Padrão: mobile = `accordion`/`select`, desktop = `card`/radios; breakpoint em torno de **700 px** (`ScaleNotesComponent` usa `matchMedia('(min-width: 700px)')`).
