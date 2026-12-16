@@ -1,0 +1,10 @@
+<div class="fretboard-notes-page">
+  @if (!playing()) {
+  <header class="fretboard-notes-page__header">
+    <h2 appSectionTitle>Notas no braço</h2>
+    <p class="fretboard-notes-page__subtitle">Descubra a nota de cada posição e treine sua velocidade</p>
+  </header>
+  }
+
+  <app-note-quiz (phaseChange)="playing.set($event === 'playing')" />
+</div>
