@@ -49,6 +49,7 @@ Fluxo: `ScaleStateService` (signals `key`, `scaleSelected`) + `PreferencesServic
 - **RN-PRF-01** — Preferências globais: `dominantHand` (`right_handed` padrão | `left_handed`) e `stringCount` (6 padrão | 5 | 4). Valem para todas as páginas (Shapes e quiz).
 - **RN-PRF-02** — Persistem em `localStorage`, chave `preferences`, como JSON `{ dominantHand, stringCount }`. Valores inválidos são ignorados (mantém o padrão); falha de armazenamento é silenciosa (vale só até recarregar).
 - **RN-PRF-03** — A leitura do `localStorage` ocorre em `afterNextRender` (evita mismatch de hidratação); só depois de restaurar é que passa a gravar (não sobrescreve o salvo com o padrão).
+- **RN-PRF-05** — A lição "Intervalos nas escalas" (`interval-shapes-section`) não tem toggle próprio: espelha o shape conforme `dominantHand` da preferência. Outras seções ainda têm toggle local (ver known-issues).
 - **RN-PRF-04** — Controle único: sidebar `<dialog>` aberta pelo botão do header ("Sou destro"/"Sou canhoto"; 6/5/4 cordas).
 
 ## Tema (RN-THM)
@@ -87,6 +88,7 @@ Catálogo em `LessonsService` (`features/beginner-lessons/model/lessons.service.
 - **RN-LES-02** — Lições **não** são bloqueadas (a ordem é só sugerida) e **não** há progresso do usuário: conteúdo de leitura, sem estado persistido.
 - **RN-LES-03** — Cada lição declara `slug`, `group`, `icon`, `title`, `summary`, `intro` e `sections` (componentes de seção). Grupo sem lições não aparece; títulos de grupo só aparecem quando há mais de um grupo com lições.
 - **RN-LES-04** — O texto didático existe **uma vez só**, em seções reutilizáveis (`entities/theory/ui`, `entities/instrument/ui`, `features/beginner-lessons/ui/sections`), consumidas pelas lições e pelos dialogs de ajuda. Nunca copie texto de dialog para lição.
+- **RN-LES-06** — Rodapé da lição: na **primeira** lição, "Voltar à trilha" + "Próxima lição"; da **segunda** em diante, "Lição anterior" (no lugar de "Voltar à trilha") + "Próxima lição"; na **última**, "Lição anterior" + "Voltar à trilha". A seta do cabeçalho leva sempre à trilha. Ordem vem de `LessonsService` (`previous`/`next`).
 - **RN-LES-05** — Dialogs de ajuda mantêm só a introdução contextual e o link "Ver lição completa" (`app-help-modal-link`), que fecha o dialog antes de navegar.
 
 Catálogo atual:

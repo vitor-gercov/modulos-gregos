@@ -24,4 +24,5 @@ export class LessonPageComponent {
   protected readonly lesson = computed(() => this.lessons.get(this.slug()));
   protected readonly number = computed(() => this.lessons.numberOf(this.slug()));
   protected readonly next = computed(() => this.lessons.next(this.slug()));
+  protected readonly previous = computed(() => this.lessons.previous(this.slug()));
 }

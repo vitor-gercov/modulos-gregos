@@ -240,6 +240,12 @@ export class LessonsService {
     return index === -1 ? undefined : this.lessons[index + 1];
   }
 
+  /** Lição anterior na trilha; `undefined` na primeira lição ou se o slug não existe. */
+  previous(slug: string): Lesson | undefined {
+    const index = this.indexOf(slug);
+    return index > 0 ? this.lessons[index - 1] : undefined;
+  }
+
   private indexOf(slug: string): number {
     return this.lessons.findIndex(lesson => lesson.slug === slug);
   }

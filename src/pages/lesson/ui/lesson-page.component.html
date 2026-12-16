@@ -25,8 +25,12 @@
 
   <footer class="lesson-page__footer">
     <div class="lesson-page__actions">
-      @if (next(); as next) {
+      @if (previous(); as previous) {
+      <a class="lesson-page__button lesson-page__button--ghost" [routerLink]="pathOf(previous.slug)">Lição anterior</a>
+      } @else {
       <a class="lesson-page__button lesson-page__button--ghost" [routerLink]="trailPath">Voltar à trilha</a>
+      }
+      @if (next(); as next) {
       <a class="lesson-page__button lesson-page__button--primary" [routerLink]="pathOf(next.slug)">
         Próxima lição
       </a>
