@@ -27,13 +27,14 @@ Guia para agentes de IA trabalhando neste repositório. Leia a seção **Regras 
 
 | Rota | Página | O que faz |
 |---|---|---|
-| `/` | `HomeComponent` | Home com cards das sessões (Iniciantes, Shapes e Metrônomo ativos; "Notas no braço" e "Treino de ouvido" ainda sem página, exibidos com selo "Em breve"); **sem** navegação inferior |
+| `/` | `HomeComponent` | Home com cards das sessões (Iniciantes, Shapes, Notas no braço e Metrônomo ativos; "Treino de ouvido" ainda sem página, exibido com selo "Em breve"); **sem** navegação inferior |
 | `/iniciantes` | `BeginnersPageComponent` (lazy) | Trilha de lições para iniciantes |
 | `/iniciantes/<slug>` | `LessonPageComponent` (lazy) | Uma lição (7 rotas estáticas, uma por slug em `LESSON_SLUGS`) com navegação "Próxima lição" |
 | `/shapes` | `ShapesComponent` | Escolha de tom + escala (Maior, Penta, Penta Blues), notas da escala com intervalos (e botões de ajuda de Notas/Intervalos), grade de shapes (diagramas). Mão dominante e nº de cordas vêm da sidebar de preferências do header |
+| `/notas-no-braco` | `FretboardNotesPageComponent` (lazy) | Quiz de 10 perguntas ("Corda 4, casa 5") sobre as cordas escolhidas, casas 0–12; resultado com acertos, tempo médio e erros. Regras em `NoteQuizService`; detalhes em `docs/notas-no-braco.md` |
 | `/metronomo` | `MetronomePageComponent` (lazy) | Metrônomo: BPM 20–240, compasso, tap tempo, pulso visual |
 
-**Navegação:** a Home (`/`) é um hub de cards. As sessões (`/shapes`, `/metronomo`) são rotas filhas de `ToolsLayoutComponent` (`src/app/layouts/`), que renderiza a **barra inferior (mobile) com Início · Iniciantes · Shapes · Metrônomo**. No desktop, os links ficam no header (Iniciantes, Shapes, Metrônomo) e o logo/título leva à Home. O header também tem o botão de **preferências**, que abre a sidebar (mão dominante e quantidade de cordas), comum a todas as páginas. O metrônomo **não** continua tocando fora da própria tela (decisão do dono do projeto; não adicionar mini-player sem pedido).
+**Navegação:** a Home (`/`) é um hub de cards. As sessões (`/iniciantes`, `/shapes`, `/notas-no-braco`, `/metronomo`) são rotas filhas de `ToolsLayoutComponent` (`src/app/layouts/`), que renderiza a **barra inferior (mobile) com Início · Iniciantes · Shapes · Notas · Metrônomo**. No desktop, os links ficam no header (Iniciantes, Shapes, Notas no braço, Metrônomo) e o logo/título leva à Home. O header também tem o botão de **preferências**, que abre a sidebar (mão dominante e quantidade de cordas), comum a todas as páginas. O metrônomo **não** continua tocando fora da própria tela (decisão do dono do projeto; não adicionar mini-player sem pedido).
 
 - **Stack:** Angular 20 (standalone, signals), TypeScript 5.8 strict, SSR com prerender (`@angular/ssr` + Express), deploy Netlify (`@netlify/angular-runtime`).
 - **Sem backend, sem API, sem banco.** Todo o "dado" é código (constantes e modelos em TypeScript).
@@ -98,7 +99,7 @@ src/
 ├── styles.css                               # estilos globais reutilizáveis (fieldset, select-input, radio-option…)
 ├── app/
 │   ├── app.component.*                      # <app-header/> + <main><router-outlet/></main> + <app-footer-nav/>
-│   ├── app.routes.ts                        # '' → Home; layout filho: 'shapes' → Shapes, 'metronomo' → lazy MetronomePage
+│   ├── app.routes.ts                        # '' → Home; layout filho: iniciantes[/slug], 'shapes' → Shapes, 'notas-no-braco' e 'metronomo' → lazy
 │   ├── layouts/tools-layout.component.ts    # <router-outlet/> + <app-footer-nav/> (barra inferior só nas sessões)
 │   ├── app.routes.server.ts                 # RenderMode.Prerender para '**'
 │   └── app.config.ts / app.config.server.ts # providers (router, hydration + event replay, animations async)
@@ -107,15 +108,17 @@ src/
 │   ├── beginners/ui/                        # trilha de iniciantes (compõe features/beginner-lessons)
 │   ├── lesson/ui/                           # página de uma lição (slug vem de `data` da rota)
 │   ├── shapes/ui/                           # página principal + shapes-help-modal
+│   ├── fretboard-notes/ui/                  # página "Notas no braço" (hospeda o quiz)
 │   └── metronome/ui/                        # página do metrônomo
 ├── widgets/
 │   ├── header/ui/                           # logo, nav, toggle de tema, botão da sidebar de preferências
-│   └── footer-nav/ui/                       # navegação inferior (mobile): Início, Shapes, Metrônomo
+│   └── footer-nav/ui/                       # navegação inferior (mobile): Início, Iniciantes, Shapes, Notas, Metrônomo
 ├── features/
 │   ├── tone-and-scale/ui/                   # seletor de tom (tone-selector) + escala + help-modal
 │   ├── preferences/ui/                      # preferences-sidebar: <dialog> lateral com mão dominante e nº de cordas
 │   ├── scale-notes/ui/                      # notas da escala + intervalos (card no desktop, accordion no mobile) + help-modals de Notas e Intervalos
 │   ├── beginner-lessons/                    # model/lessons.service.ts (catálogo das lições), model/lesson.model.ts, ui/lesson-trail
+│   ├── note-quiz/{model,ui}/                # NoteQuizService (regras) + componente do quiz "Notas no braço"
 │   └── metronome/{model,ui}/                # MetronomeService (Web Audio) + componente
 ├── entities/theory/                         # ★ conteúdo didático (fonte única do texto das lições e dos dialogs)
 │   ├── model/                               # dados: fretboard.const.ts, intervals.const.ts
@@ -227,7 +230,7 @@ Sem progresso do usuário: as lições são conteúdo de leitura, sem estado per
 **Adicionar uma nova página/rota (sessão)**
 1. Crie `src/pages/<nome>/ui/<nome>-page.component.{ts,html,css}` (standalone).
 2. Registre em `app.routes.ts` como **filha** da rota de `ToolsLayoutComponent` (para herdar a barra inferior), com `loadComponent` (lazy), como `metronomo`.
-3. Adicione o card em `HomeComponent.cards` (`path` ausente = card "em breve", não navegável; ícone novo = novo `@case` no template), o item em `HeaderComponent.navItems` e no `footer-nav`. Se a barra passar de ~4 itens, revisar o desenho (ver conversa de navegação: mostrar só Início + mais usadas).
+3. Adicione o card em `HomeComponent.cards` (`path` ausente = card "em breve", não navegável; ícone novo = novo `@case` no template), o item em `HeaderComponent.navItems` e no `footer-nav`. A barra já tem 5 itens; se crescer, revisar o desenho (ver conversa de navegação: mostrar só Início + mais usadas).
 4. As rotas são prerenderizadas (`RenderMode.Prerender` em `**`): a página precisa renderizar no servidor sem APIs de browser.
 5. Lógica reutilizável vai em `features/<x>` ou `entities/<x>`, não na página.
 
@@ -282,7 +285,7 @@ Uma tarefa só está pronta quando:
 
 Capacidades já indicadas pelo código ou pelo histórico (confirme prioridade com o usuário antes de implementar):
 
-- Mini-quiz no fim de cada lição (ligado às futuras sessões "Notas no braço" e "Treino de ouvido").
+- Mini-quiz no fim de cada lição (a sessão "Notas no braço" já existe; "Treino de ouvido" ainda não).
 - Ciclo das quartas / ciclo de quintas (modelo legado `CicleOfFourths` com `shape_1` e `shape_5` da penta).
 - Alternância de notação cifra ↔ Dó-Ré-Mi na UI (`NOTE_TYPE_RELATIONS` já pronto).
 - Intervalos de uma tônica (`IntervalsModel`, `INTERVALS`, `INTERVALS_STEPS`) — o histórico cita uma seção sobre isso.
