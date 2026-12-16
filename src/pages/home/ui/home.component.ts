@@ -2,21 +2,21 @@ import { NgTemplateOutlet } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LESSONS_PATH } from 'shared/config';
+import { IconComponent, IconName } from 'shared/ui/icon/icon.component';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
-
-type HomeCardIcon = 'beginner' | 'shapes' | 'metronome' | 'fretboard' | 'ear';
 
 interface HomeCard {
   title: string;
   description: string;
-  icon: HomeCardIcon;
+  /** Nome de um arquivo em `src/assets/icons`. */
+  icon: IconName;
   /** Ausente = card ainda indisponível (não navegável). */
   path?: string;
 }
 
 @Component({
   selector: 'app-home',
-  imports: [NgTemplateOutlet, RouterLink, SectionTitleDirective],
+  imports: [NgTemplateOutlet, RouterLink, IconComponent, SectionTitleDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
@@ -25,7 +25,7 @@ export class HomeComponent {
     {
       title: 'Iniciantes',
       description: 'Comece por aqui: os conceitos básicos explicados passo a passo.',
-      icon: 'beginner',
+      icon: 'book',
       path: LESSONS_PATH
     },
     {
@@ -43,7 +43,7 @@ export class HomeComponent {
     {
       title: 'Notas no braço',
       description: 'Aprenda onde cada nota fica no braço da guitarra.',
-      icon: 'fretboard',
+      icon: 'fretboard-diagram',
       path: '/notas-no-braco'
     },
     {

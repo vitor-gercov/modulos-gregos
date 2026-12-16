@@ -23,60 +23,7 @@
 
 <ng-template #content let-card>
   <span class="home-card__icon-wrap">
-    @switch (card.icon) {
-    @case ('beginner') {
-    <svg class="home-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z" />
-      <line x1="12" y1="6" x2="12" y2="20" />
-    </svg>
-    }
-    @case ('shapes') {
-    <svg class="home-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" aria-hidden="true">
-      <line x1="7" y1="3" x2="7" y2="21" />
-      <line x1="12" y1="3" x2="12" y2="21" />
-      <line x1="17" y1="3" x2="17" y2="21" />
-      <line x1="5" y1="3" x2="19" y2="3" />
-      <line x1="5" y1="9" x2="19" y2="9" />
-      <line x1="5" y1="15" x2="19" y2="15" />
-      <line x1="5" y1="21" x2="19" y2="21" />
-      <circle cx="7" cy="12" r="2.2" fill="currentColor" stroke="none" />
-      <circle cx="12" cy="6" r="2.2" fill="currentColor" stroke="none" />
-      <circle cx="17" cy="18" r="2.2" fill="currentColor" stroke="none" />
-    </svg>
-    }
-    @case ('metronome') {
-    <svg class="home-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M6 21L9 3h6l3 18H6z" />
-      <line x1="12" y1="19" x2="17" y2="7" />
-      <circle cx="17" cy="7" r="1.8" fill="currentColor" stroke="none" />
-      <line x1="12" y1="19" x2="12" y2="14" stroke-width="1" />
-    </svg>
-    }
-    @case ('fretboard') {
-    <svg class="home-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" aria-hidden="true">
-      <line x1="3" y1="7" x2="21" y2="7" />
-      <line x1="3" y1="12" x2="21" y2="12" />
-      <line x1="3" y1="17" x2="21" y2="17" />
-      <line x1="8" y1="5" x2="8" y2="19" />
-      <line x1="13" y1="5" x2="13" y2="19" />
-      <line x1="18" y1="5" x2="18" y2="19" />
-      <circle cx="10.5" cy="12" r="2" fill="currentColor" stroke="none" />
-      <circle cx="15.5" cy="7" r="2" fill="currentColor" stroke="none" />
-    </svg>
-    }
-    @case ('ear') {
-    <svg class="home-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M4 15v-3a8 8 0 0 1 16 0v3" />
-      <rect x="3" y="14" width="4" height="6" rx="1.5" />
-      <rect x="17" y="14" width="4" height="6" rx="1.5" />
-    </svg>
-    }
-    }
+    <app-icon class="home-card__icon" [name]="card.icon" />
   </span>
 
   <span class="home-card__body">

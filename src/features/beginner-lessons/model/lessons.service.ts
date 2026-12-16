@@ -77,7 +77,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.tuning,
       group: 'instrument',
-      icon: 'tuner',
+      icon: 'guitar-head',
       title: 'Cordas e afinação',
       summary: 'Numeração das cordas, afinação padrão e como afinar',
       intro:
@@ -119,7 +119,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.family,
       group: 'instrument',
-      icon: 'family',
+      icon: 'guitar',
       title: 'Guitarra, violão e baixo',
       summary: 'O que muda e o que é igual entre os três instrumentos',
       intro:
@@ -130,7 +130,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.reading,
       group: 'instrument',
-      icon: 'diagram',
+      icon: 'book',
       title: 'Lendo os diagramas',
       summary: 'Como interpretar e usar os shapes do site',
       intro:
@@ -163,7 +163,7 @@ export class LessonsService {
       slug: LESSON_SLUGS.strings,
       group: 'theory',
       icon: 'strings',
-      title: 'Cordas e trastes',
+      title: 'Notas nas cordas',
       summary: 'Como cada corda solta e cada traste definem uma nota',
       intro:
         'Na afinação padrão, cada corda solta produz uma nota de referência. A partir dela, cada traste ' +
@@ -173,7 +173,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.fretboardMap,
       group: 'theory',
-      icon: 'map',
+      icon: 'shapes',
       title: 'Mapa do braço',
       summary: 'Onde está cada nota nos 12 primeiros trastes',
       intro:
@@ -184,7 +184,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.intervals,
       group: 'theory',
-      icon: 'interval',
+      icon: 'stopwatch',
       title: 'Intervalos',
       summary: 'A distância entre duas notas, em semitons',
       intro:
@@ -195,7 +195,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.toneAndScale,
       group: 'theory',
-      icon: 'stairs',
+      icon: 'treble-clef',
       title: 'Tom e escala',
       summary: 'Tônica e tipos de escala: maior, pentatônica e penta blues',
       intro:
@@ -206,7 +206,7 @@ export class LessonsService {
     {
       slug: LESSON_SLUGS.scaleIntervals,
       group: 'theory',
-      icon: 'chips',
+      icon: 'shapes',
       title: 'Intervalos nas escalas',
       summary: 'Quais intervalos formam cada escala e como achá-los no braço',
       intro:

@@ -1,9 +1,8 @@
 import { Type } from '@angular/core';
+import { IconName } from 'shared/ui/icon/icon.component';
 
-/** Ícone exibido no card da lição na trilha (ver `lesson-trail.component.html`). */
-export type LessonIcon =
-  | 'note' | 'ruler' | 'strings' | 'map' | 'interval' | 'stairs' | 'chips'
-  | 'guitar' | 'neck' | 'tuner' | 'pickup' | 'bridge' | 'hand' | 'family' | 'diagram';
+/** Ícone exibido no card da lição na trilha: nome de um arquivo em `src/assets/icons` (ver `IconName`). */
+export type LessonIcon = IconName;
 
 export type LessonGroupId = 'instrument' | 'theory';
 

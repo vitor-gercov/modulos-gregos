@@ -134,6 +134,7 @@ src/
 │   └── ui/shape.component.*                 # diagrama de um shape (tabela)
 └── shared/
     ├── ui/{card,accordion,help-modal,section-title}
+    ├── ui/icon/                             # <app-icon name="…" />: ícone de src/assets/icons (SVG em traço) desenhado como máscara sobre currentColor
     ├── ui/hand-toggle/                      # alternância destro/canhoto (model `hand`)
     ├── ui/help-modal-link/                  # link "Ver lição completa" dentro dos dialogs
     ├── config/{note-type-relations,intervals,intervals-steps}.const.ts
@@ -230,7 +231,7 @@ Sem progresso do usuário: as lições são conteúdo de leitura, sem estado per
 **Adicionar uma nova página/rota (sessão)**
 1. Crie `src/pages/<nome>/ui/<nome>-page.component.{ts,html,css}` (standalone).
 2. Registre em `app.routes.ts` como **filha** da rota de `ToolsLayoutComponent` (para herdar a barra inferior), com `loadComponent` (lazy), como `metronomo`.
-3. Adicione o card em `HomeComponent.cards` (`path` ausente = card "em breve", não navegável; ícone novo = novo `@case` no template), o item em `HeaderComponent.navItems` e no `footer-nav`. A barra já tem 5 itens; se crescer, revisar o desenho (ver conversa de navegação: mostrar só Início + mais usadas).
+3. Adicione o card em `HomeComponent.cards` (`path` ausente = card "em breve", não navegável; ícone novo = novo arquivo em `src/assets/icons` + nome em `IconName`), o item em `HeaderComponent.navItems` e no `footer-nav`. A barra já tem 5 itens; se crescer, revisar o desenho (ver conversa de navegação: mostrar só Início + mais usadas).
 4. As rotas são prerenderizadas (`RenderMode.Prerender` em `**`): a página precisa renderizar no servidor sem APIs de browser.
 5. Lógica reutilizável vai em `features/<x>` ou `entities/<x>`, não na página.
 
@@ -239,7 +240,7 @@ Sem progresso do usuário: as lições são conteúdo de leitura, sem estado per
 **Adicionar uma lição (iniciantes)**
 1. Se faltar conteúdo, crie a(s) seção(ões) em `entities/theory/ui/` (ver "Conteúdo didático").
 2. Adicione o slug em `LESSON_SLUGS` (`shared/config/lessons.const.ts`) — isso já cria a rota e o prerender.
-3. Adicione o item em `catalog` (`LessonsService`, em `features/beginner-lessons/model/lessons.service.ts`) com `group` e `icon`. A posição no array define a ordem **dentro do grupo**. Ícone novo = novo valor em `LessonIcon` (`lesson.model.ts`) + novo `@case` em `lesson-trail.component.html`.
+3. Adicione o item em `catalog` (`LessonsService`, em `features/beginner-lessons/model/lessons.service.ts`) com `group` e `icon`. A posição no array define a ordem **dentro do grupo**. `icon` é o nome de um arquivo de `src/assets/icons` (tipo `IconName`). Ícone novo = novo `.svg` em `src/assets/icons` + nome em `IconName` (`shared/ui/icon/icon.component.ts`).
 4. Se um dialog de ajuda cobre o tema, adicione `<app-help-modal-link [path]="lessonPath" (click)="modal.close()" />` e `#modal` no `<app-help-modal>`.
 
 **Adicionar um modal de ajuda:** novo componente `<tema>-help-modal` no slice, envolvendo `<app-help-modal>`; dentro de um `app-card`, use o atributo `appCardHelp`.
