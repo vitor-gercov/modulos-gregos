@@ -12,7 +12,7 @@ last_verified: 2026-12-16
 | Tônica | Nota de partida/referência de uma escala (o "tom") | `ScaleStateService.key`, intervalo `T` |
 | Tom / tonalidade | Tônica escolhida pelo usuário | `key`, `ALL_KEYS` |
 | Escala | Conjunto de notas a partir da tônica (Maior, Pentatônica, Penta Blues) | `scaleSelected`: `major` / `penta` / `penta_blues` |
-| Shape | Desenho de uma escala em uma região do braço (diagrama de células com notas) | classe `Shape`, `<app-shape>` |
+| Shape | Desenho de uma escala em uma região do braço (diagrama de um trecho do braço com trastes, cordas e notas) | classe `Shape`, `<app-shape>` |
 | CAGED | Sistema de posições do braço baseado nos formatos de acorde C-A-G-E-D; dá nome à classe que gera os shapes | `CAGED` em `caged.model.ts` |
 | Penta / Pentatônica | Escala de 5 notas; no projeto, a maior pentatônica (base C: C D E G A) | `penta` |
 | Penta Blues | Pentatônica com nota extra "blue" | `penta_blues` (ver known-issues sobre qual blue note) |

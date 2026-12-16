@@ -46,6 +46,19 @@ export class TranspositionService {
         return this.semitoneToNote(base + semitones, preferFlat);
     }
 
+    /**
+     * Sobe as casas do shape em `semitones` trastes (as notas sobem o mesmo tanto, então o desenho
+     * continua no lugar certo do braço). Se o shape passar da casa 12, volta uma oitava para
+     * ficar na região mais grave do braço (a menor casa fica entre 1 e 12).
+     */
+    transposeFrets(frets: string[], semitones: number): string[] {
+        const shifted = frets.map(fret => Number(fret) + semitones);
+        if (shifted.some(Number.isNaN)) return frets;
+        const lowest = Math.min(...shifted);
+        const octaves = lowest > 12 ? Math.floor((lowest - 1) / 12) : 0;
+        return shifted.map(fret => String(fret - octaves * 12));
+    }
+
     transposeShapes(shapes: Shape[], targetKey: string): Shape[] {
         const semitones = this.noteToSemitone(targetKey);
         const preferFlat = FLAT_KEYS.has(targetKey);
@@ -56,7 +69,7 @@ export class TranspositionService {
         return shapes.map(shape =>
             new Shape(
                 shape.title,
-                shape.frets,
+                this.transposeFrets(shape.frets, semitones),
                 shape.guitarStrings.map(gs => ({
                     guitarString: gs.guitarString,
                     notes: gs.notes.map(note => {

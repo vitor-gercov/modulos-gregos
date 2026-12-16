@@ -12,7 +12,6 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 ## Conteúdo / domínio
 
 - **Penta Blues: nos shapes × na tabela das lições.** Os shapes `penta_blues` (`caged.model.ts`) são os da pentatônica em C **mais `D#`** (nota entre D e E): em C, intervalos `T 2M 3m 3M 5J 6M`. Já `SCALE_INTERVALS` (`entities/theory/model/intervals.const.ts`, usado em `scale-intervals-section`) lista a Penta Blues como `T 3m 4J TT 5J 7m`, e `scale-concept-section` descreve a blue note como "trítono". **A confirmar com o dono** qual está certa; hoje conteúdo e shapes divergem.
-- **Números de casa não são transpostos:** `transposeShapes` transpõe as notas, mas mantém `shape.frets` da base em C. Hoje o `ShapeComponent` **não renderiza** os números de casa; se for exibi-los, é preciso calculá-los por tom (RN-SHP-09).
 - **Enarmonia incompleta:** só há correção explícita para `F#` (E#). Tons com bemóis/sustenidos duplos ou escalas novas podem gerar grafia incorreta (duas notas com o mesmo nome de letra). Revise ao adicionar escalas/tons.
 - **Rótulo da escala:** o controle mostra "Penta" e `scaleLabel` mostra "Pentatônica" (RN-SHP-01).
 

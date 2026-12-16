@@ -75,7 +75,7 @@ src/
 │   │   ├── model/shape.model.ts           #   classe Shape
 │   │   ├── model/cicle-of-fourths.model.ts, intervals.model.ts   # ⚠ legado, não usados
 │   │   ├── lib/transposition.service.ts   #   ★ transposição, ALL_KEYS, enarmonia
-│   │   └── ui/shape.component.*           #   diagrama de um shape (tabela)
+│   │   └── ui/shape.component.*           #   diagrama de um shape (braço em CSS grid: trastes, cordas, notas e número das casas)
 │   ├── theory/                            # conteúdo didático de teoria (fonte única dos textos)
 │   │   ├── model/{fretboard.const,intervals.const}.ts
 │   │   └── ui/*-section/                  #   11 seções reutilizáveis + index.ts

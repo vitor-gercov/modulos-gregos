@@ -40,8 +40,8 @@ Fluxo: `ScaleStateService` (signals `key`, `scaleSelected`) + `PreferencesServic
 - **RN-SHP-05** — Canhoto (`left_handed`) **inverte** `frets` e `notes` de cada corda (feito em `CAGED`). O `Shape` retornado já vem espelhado.
 - **RN-SHP-06** — Quantidade de cordas (6/5/4): `ShapeComponent` renderiza `shape.guitarStrings.slice(-stringCount)`, isto é, descarta as cordas **agudas** do início e mantém as graves. As linhas vão da corda mais aguda (E) à mais grave (E).
 - **RN-SHP-07** — `GuitarString = { guitarString: string; notes: string[] }`; `notes` é posicional por casa e `''` significa casa sem nota. Deve ter o mesmo tamanho de `Shape.frets`.
-- **RN-SHP-08** — `scaleNotes`: conjunto **único** das notas de todos os shapes, ordenado pela distância em semitons a partir da tônica, cada uma com o nome do intervalo (`T 2m 2M 3m 3M 4J TT 5J 6m 6M 7m 7M`; `?` se desconhecido). A tônica (`T`) é destacada. `ShapeComponent` também destaca a célula cuja nota é igual à tônica (`tonic`).
-- **RN-SHP-09** — Os números de casa (`shape.frets`) **não** são transpostos nem exibidos hoje (ver [known-issues](known-issues.md)).
+- **RN-SHP-08** — `scaleNotes`: conjunto **único** das notas de todos os shapes, ordenado pela distância em semitons a partir da tônica, cada uma com o nome do intervalo (`T 2m 2M 3m 3M 4J TT 5J 6m 6M 7m 7M`; `?` se desconhecido). A tônica (`T`) é destacada. `ShapeComponent` também destaca a nota (bolinha preenchida) igual à tônica (`tonic`).
+- **RN-SHP-09** — Os números de casa (`shape.frets`) sobem junto com as notas: `TranspositionService.transposeFrets` soma os semitons da tonalidade e, se a menor casa passar da 12, volta uma oitava (menor casa entre 1 e 12). `ShapeComponent` exibe os números sob o braço (ordem decrescente no modo canhoto) e as marcações do espelho (3, 5, 7, 9, 12 duplo, 15…) pela casa já transposta.
 - **RN-SHP-10** — Notação interna: cifra americana (`C`, `Db`, `F#`). A notação latina (Dó, Ré…) existe em `NOTE_TYPE_RELATIONS` e nos textos, mas **não** é alternável na UI.
 
 ## Preferências do usuário (RN-PRF)
