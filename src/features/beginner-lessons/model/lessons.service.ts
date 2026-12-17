@@ -1,10 +1,17 @@
 import { Injectable } from '@angular/core';
 import {
   AccidentalsSectionComponent,
+  AnchorNotesSectionComponent,
+  Fret12SectionComponent,
+  Fret5SectionComponent,
+  Fret7SectionComponent,
+  FindAnyNoteSectionComponent,
   FretboardMapSectionComponent,
+  FretboardMethodSectionComponent,
   FretsSemitonesSectionComponent,
   IntervalsTableSectionComponent,
   NaturalNotesSectionComponent,
+  OctaveShapesSectionComponent,
   OpenStringsSectionComponent,
   ScaleConceptSectionComponent,
   ScaleIntervalsSectionComponent,
@@ -30,27 +37,46 @@ import {
   TuningByEarSectionComponent,
   TuningSectionComponent
 } from 'entities/instrument/ui';
-import { LESSON_SLUGS } from 'shared/config';
+import { LESSON_CATEGORY_SLUGS, LESSON_SLUGS } from 'shared/config';
 import { ReadingShapesSectionComponent } from '../ui/sections/reading-shapes-section/reading-shapes-section.component';
 import { UsingShapesSectionComponent } from '../ui/sections/using-shapes-section/using-shapes-section.component';
 import { Lesson, LessonGroup, LessonGroupWithLessons } from './lesson.model';
 
 /**
- * Catálogo das lições de iniciantes: o que existe, em que ordem e como navegar entre elas.
- * Os dados são imutáveis e não há estado do usuário: as lições são conteúdo de leitura.
+ * Catálogo das aulas de Leituras: o que existe, em que ordem e como navegar entre elas.
+ * Os dados são imutáveis e não há estado do usuário: as aulas são conteúdo de leitura.
  */
 @Injectable({ providedIn: 'root' })
 export class LessonsService {
   /**
-   * Grupos da trilha, na ordem em que aparecem (e em que as lições são numeradas).
-   * Um grupo sem lições não é exibido.
+   * Categorias de aulas, na ordem em que aparecem (e em que as aulas são numeradas).
+   * Uma categoria sem aulas não é exibida.
    */
   private readonly lessonGroups: readonly LessonGroup[] = [
-    { id: 'instrument', title: 'O instrumento' },
-    { id: 'theory', title: 'Teoria musical' }
+    {
+      id: 'instrument',
+      slug: LESSON_CATEGORY_SLUGS.instrument,
+      icon: 'guitar',
+      title: 'O instrumento',
+      description: 'Conheça a guitarra: partes, afinação, postura e como ler os diagramas do site.'
+    },
+    {
+      id: 'theory',
+      slug: LESSON_CATEGORY_SLUGS.theory,
+      icon: 'treble-clef',
+      title: 'Teoria musical',
+      description: 'Notas, tons e semitons, intervalos, tonalidades e escalas no braço.'
+    },
+    {
+      id: 'fretboard',
+      slug: LESSON_CATEGORY_SLUGS.fretboard,
+      icon: 'fretboard-diagram',
+      title: 'Se achando no braço',
+      description: 'Atalhos para encontrar qualquer nota sem decorar o braço inteiro: casas 12, 5 e 7, oitavas e notas âncora.'
+    }
   ];
 
-  /** Lições na ordem de escrita. Dentro de cada grupo, esta é a ordem de estudo sugerida. */
+  /** Aulas na ordem de escrita. Dentro de cada grupo, esta é a ordem de estudo sugerida. */
   private readonly catalog: readonly Lesson[] = [
     {
       slug: LESSON_SLUGS.parts,
@@ -60,7 +86,7 @@ export class LessonsService {
       summary: 'Cabeça, braço, corpo, captadores, ponte e controles',
       intro:
         'Antes de tocar, vale conhecer o instrumento. Veja o nome e a função de cada parte da guitarra, ' +
-        'para entender o que as próximas lições vão explicar com mais detalhe.',
+        'para entender o que as próximas aulas vão explicar com mais detalhe.',
       sections: [GuitarPartsSectionComponent]
     },
     {
@@ -213,15 +239,70 @@ export class LessonsService {
         'Cada escala é formada por um conjunto de intervalos a partir da tônica. ' +
         'Veja quais são e como encontrá-los no braço usando um shape de 3 cordas.',
       sections: [ScaleIntervalsSectionComponent, IntervalShapesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.startFromOpen,
+      group: 'fretboard',
+      icon: 'strings',
+      title: 'Partindo da corda solta',
+      summary: 'O método para se achar no braço e a casa 12',
+      intro:
+        'Decorar o braço inteiro não é o caminho. Aqui você aprende a achar qualquer nota partindo da corda solta, ' +
+        'e vê o primeiro atalho: a casa 12 repete a corda solta.',
+      sections: [FretboardMethodSectionComponent, Fret12SectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.fifthAndSeventh,
+      group: 'fretboard',
+      icon: 'ruler',
+      title: 'Cordas vizinhas: casas 5 e 7',
+      summary: 'A nota da casa 5 e da casa 7 é a de uma corda vizinha solta',
+      intro:
+        'Cada corda tem duas vizinhas: uma mais aguda e uma mais grave. Duas casas guardam a nota da corda solta ' +
+        'de cada uma delas: a 5 e a 7.',
+      sections: [Fret5SectionComponent, Fret7SectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.octaves,
+      group: 'fretboard',
+      icon: 'shapes',
+      title: 'Oitavas entre cordas',
+      summary: 'Duas cordas acima, duas casas à frente (três, se passar pela B)',
+      intro:
+        'A mesma nota aparece em vários lugares do braço. O jeito mais prático de pular entre eles é o desenho da oitava: ' +
+        'duas cordas acima e duas casas à frente.',
+      sections: [OctaveShapesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.anchors,
+      group: 'fretboard',
+      icon: 'note',
+      title: 'Notas âncora',
+      summary: 'Decore a 6ª e a 5ª cordas e deduza o resto',
+      intro:
+        'Com os atalhos, basta conhecer bem duas cordas para se achar em todas as outras. ' +
+        'Veja quais notas decorar e em que casas elas ficam.',
+      sections: [AnchorNotesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.combineShortcuts,
+      group: 'fretboard',
+      icon: 'fretboard-diagram',
+      title: 'Juntando os atalhos',
+      summary: 'Passo a passo para achar qualquer nota, com exemplos',
+      intro:
+        'Hora de combinar tudo: um roteiro simples para encontrar qualquer nota no braço, com dois exemplos resolvidos. ' +
+        'Lembre que os atalhos valem para a afinação padrão.',
+      sections: [FindAnyNoteSectionComponent]
     }
   ];
 
-  /** Todas as lições, ordenadas por grupo (define a numeração, a trilha e a "próxima lição"). */
+  /** Todas as aulas, ordenadas por grupo (define a numeração, a trilha e a "próxima aula"). */
   readonly lessons: readonly Lesson[] = this.lessonGroups.flatMap(group =>
     this.catalog.filter(lesson => lesson.group === group.id)
   );
 
-  /** Grupos que têm ao menos uma lição, já com as lições de cada um. */
+  /** Categorias que têm ao menos uma aula, já com as aulas de cada uma. */
   readonly groups: readonly LessonGroupWithLessons[] = this.lessonGroups
     .map(group => ({ ...group, lessons: this.lessons.filter(lesson => lesson.group === group.id) }))
     .filter(group => group.lessons.length > 0);
@@ -230,7 +311,18 @@ export class LessonsService {
     return this.lessons.find(lesson => lesson.slug === slug);
   }
 
-  /** Posição da lição na trilha, começando em 1; 0 quando o slug não existe. */
+  /** Categoria pelo slug da rota; `undefined` se não existe (ou está sem aulas). */
+  getGroup(slug: string): LessonGroupWithLessons | undefined {
+    return this.groups.find(group => group.slug === slug);
+  }
+
+  /** Categoria à qual a aula pertence; `undefined` se o slug da aula não existe. */
+  groupOf(lessonSlug: string): LessonGroupWithLessons | undefined {
+    const lesson = this.get(lessonSlug);
+    return lesson && this.groups.find(group => group.id === lesson.group);
+  }
+
+  /** Posição da aula na trilha, começando em 1; 0 quando o slug não existe. */
   numberOf(slug: string): number {
     return this.indexOf(slug) + 1;
   }
@@ -240,7 +332,7 @@ export class LessonsService {
     return index === -1 ? undefined : this.lessons[index + 1];
   }
 
-  /** Lição anterior na trilha; `undefined` na primeira lição ou se o slug não existe. */
+  /** Aula anterior na trilha; `undefined` na primeira aula ou se o slug não existe. */
   previous(slug: string): Lesson | undefined {
     const index = this.indexOf(slug);
     return index > 0 ? this.lessons[index - 1] : undefined;

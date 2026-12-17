@@ -14,9 +14,9 @@ Ponto de partida para agentes: [`../AGENTS.md`](../AGENTS.md) (regras críticas,
 | Doc | Escopo | Leia quando |
 |---|---|---|
 | [architecture.md](architecture.md) | FSD, pastas, mapa de arquivos, rotas, SSR, build | Mexer em estrutura, rota ou configuração |
-| [business-rules.md](business-rules.md) | Regras de negócio com IDs `RN-…` (shapes, transposição, preferências, tema, quiz, metrônomo, lições, navegação) | Mudar qualquer comportamento |
+| [business-rules.md](business-rules.md) | Regras de negócio com IDs `RN-…` (shapes, transposição, preferências, tema, quiz, metrônomo, aulas, navegação) | Mudar qualquer comportamento |
 | [conventions.md](conventions.md) | Código, templates, CSS/tokens, a11y, testes | Escrever ou revisar código |
-| [recipes.md](recipes.md) | Passo a passo de tarefas recorrentes | Adicionar escala, tom, página, lição, modal, preferência |
+| [recipes.md](recipes.md) | Passo a passo de tarefas recorrentes | Adicionar escala, tom, página, aula, modal, preferência |
 | [glossary.md](glossary.md) | Vocabulário musical e do projeto | Dúvida de termo ou de grafia em pt-BR |
 | [known-issues.md](known-issues.md) | Dívidas, código legado, armadilhas | Antes de "consertar" algo estranho |
 | [roadmap.md](roadmap.md) | Ideias e decisões adiadas | Escolher próximo passo |

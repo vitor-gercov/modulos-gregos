@@ -58,6 +58,22 @@
                 </span>
                 }
             </fieldset>
+
+            <fieldset class="fieldset">
+                <legend class="fieldset__legend">Tema</legend>
+                @for (theme of themes; track theme.value) {
+                <span class="radio-option">
+                    <input class="radio-option__input" type="radio" name="preferences_theme"
+                        [id]="'preferences_theme_' + theme.value" [value]="theme.value"
+                        [checked]="themeService.theme() === theme.value"
+                        (change)="themeService.theme.set(theme.value)">
+                    <label class="radio-option__label" [for]="'preferences_theme_' + theme.value"
+                        [class.radio-option__label--active]="themeService.theme() === theme.value">
+                        <span aria-hidden="true">{{ theme.icon }}</span> {{ theme.label }}
+                    </label>
+                </span>
+                }
+            </fieldset>
         </div>
     </div>
 </dialog>

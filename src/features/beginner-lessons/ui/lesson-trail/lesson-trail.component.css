@@ -2,21 +2,6 @@
     display: block;
 }
 
-/* ── Grupos ──────────────────────────────────────────────────── */
-
-.trail__group + .trail__group {
-    margin-top: 1.75rem;
-}
-
-.trail__group-title {
-    margin: 0 0 0.75rem;
-    font-size: 0.65rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-text-subtle);
-}
-
 /* ── Lista de cards ──────────────────────────────────────────── */
 
 .trail__list {

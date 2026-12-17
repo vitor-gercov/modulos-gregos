@@ -28,6 +28,24 @@
     }
 }
 
+/* Botão circular só com o ícone (ex.: engrenagem de configurações). */
+.help-modal__trigger--icon {
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.help-modal__trigger--icon .help-modal__trigger-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.help-modal__trigger--icon span {
+    display: none;
+}
+
 .help-modal__trigger:hover {
     background: var(--color-accent-muted);
     border-color: var(--color-accent-border-strong);

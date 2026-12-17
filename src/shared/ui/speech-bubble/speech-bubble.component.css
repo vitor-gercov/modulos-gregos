@@ -1,0 +1,55 @@
+:host {
+  position: relative;
+  display: block;
+  max-width: 22rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--color-text);
+}
+
+/* Ponta: quadrado girado 45° que herda o fundo e mostra só duas bordas */
+:host::before {
+  content: '';
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: inherit;
+  border: 1px solid var(--color-border-medium);
+}
+
+/* Para cima (mascote acima do balão) */
+:host(.speech-bubble--tail-up)::before,
+:host(.speech-bubble--tail-responsive)::before {
+  top: -0.46rem;
+  left: 50%;
+  margin-left: -0.45rem;
+  border-right: 0;
+  border-bottom: 0;
+  transform: rotate(45deg);
+}
+
+/* Para a esquerda (mascote ao lado) */
+:host(.speech-bubble--tail-left)::before {
+  top: 50%;
+  left: -0.46rem;
+  margin-top: -0.45rem;
+  border-right: 0;
+  border-bottom: 0;
+  transform: rotate(-45deg);
+}
+
+@media screen and (min-width: 700px) {
+  :host(.speech-bubble--tail-responsive)::before {
+    top: 50%;
+    left: -0.46rem;
+    margin: -0.45rem 0 0;
+    transform: rotate(-45deg);
+  }
+}

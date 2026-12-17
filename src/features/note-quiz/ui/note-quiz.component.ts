@@ -3,7 +3,6 @@ import { Note } from 'entities/theory/model/fretboard.const';
 import { FretboardPositionComponent } from 'entities/theory/ui';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { RecordBadgeComponent } from './record-badge/record-badge.component';
-import { PreferencesService } from 'shared/lib/preferences.service';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
 import { NoteQuizRecordService, QuizRecordOutcome } from '../model/note-quiz-record.service';
 import { NoteQuizSetupService } from '../model/note-quiz-setup.service';
@@ -18,7 +17,6 @@ export type QuizPhase = 'setup' | 'playing' | 'result';
   styleUrl: './note-quiz.component.css'
 })
 export class NoteQuizComponent {
-  private readonly preferences = inject(PreferencesService);
   private readonly quiz = inject(NoteQuizService);
   private readonly setup = inject(NoteQuizSetupService);
   private readonly records = inject(NoteQuizRecordService);
@@ -33,25 +31,11 @@ export class NoteQuizComponent {
     effect(() => this.phaseChange.emit(this.phase()));
   }
 
-  // ── Configuração ──────────────────────────────────────────────
-  /** Só as cordas da preferência "Quantidade de cordas" (mesma regra dos Shapes), renumeradas. */
-  protected readonly availableStrings = computed(() => this.quiz.stringsFor(this.preferences.stringCount()));
-  private readonly selectedIds = this.setup.selectedStringIds;
-  protected readonly chosenStrings = computed(() =>
-    this.availableStrings().filter(s => this.selectedIds().has(s.id))
-  );
-
-  /** Casas treináveis (0 = corda solta) e as selecionadas. */
-  protected readonly allFrets = this.quiz.allFrets;
-  private readonly selectedFrets = this.setup.selectedFrets;
-  protected readonly chosenFrets = computed(() =>
-    this.allFrets.filter(fret => this.selectedFrets().has(fret))
-  );
-  protected readonly allStringsSelected = computed(
-    () => this.chosenStrings().length === this.availableStrings().length
-  );
-  protected readonly allFretsSelected = computed(() => this.chosenFrets().length === this.allFrets.length);
-  protected readonly canStart = computed(() => this.chosenStrings().length > 0 && this.chosenFrets().length > 0);
+  // ── Configuração (escolhida no modal da engrenagem; ver NoteQuizSetupService) ──
+  protected readonly availableStrings = this.setup.availableStrings;
+  protected readonly chosenStrings = this.setup.chosenStrings;
+  protected readonly chosenFrets = this.setup.chosenFrets;
+  protected readonly canStart = this.setup.canStart;
 
   // ── Sessão ────────────────────────────────────────────────────
   protected readonly questions = signal<QuizQuestion[]>([]);
@@ -60,6 +44,8 @@ export class NoteQuizComponent {
   /** Nota escolhida na pergunta atual; enquanto não nula, o feedback é exibido. */
   protected readonly chosen = signal<Note | null>(null);
   private shownAt = 0;
+  /** Valor de `recordsEnabled` quando a sessão começou: só então o recorde conta e aparece. */
+  private recordsOnSession = false;
 
   protected readonly current = computed(() => this.questions()[this.index()]);
   protected readonly lastAnswer = computed(() => (this.chosen() ? this.answers().at(-1) : undefined));
@@ -84,51 +70,6 @@ export class NoteQuizComponent {
   protected readonly averageSeconds = computed(() => this.summary().averageSeconds);
   protected readonly mistakes = computed(() => this.summary().mistakes);
 
-  protected isSelected(id: string): boolean {
-    return this.selectedIds().has(id);
-  }
-
-  protected toggleString(id: string): void {
-    this.selectedIds.update(current => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
-
-  /** Seleciona todas as cordas em uso; se já estão todas marcadas, limpa a seleção. */
-  protected toggleAllStrings(): void {
-    const visible = this.availableStrings().map(s => s.id);
-    this.selectedIds.update(current => {
-      const next = new Set(current);
-      const select = !this.allStringsSelected();
-      for (const id of visible) {
-        if (select) next.add(id);
-        else next.delete(id);
-      }
-      return next;
-    });
-  }
-
-  /** Seleciona todas as casas; se já estão todas marcadas, limpa a seleção. */
-  protected toggleAllFrets(): void {
-    this.selectedFrets.set(this.allFretsSelected() ? new Set() : new Set(this.allFrets));
-  }
-
-  protected isFretSelected(fret: number): boolean {
-    return this.selectedFrets().has(fret);
-  }
-
-  protected toggleFret(fret: number): void {
-    this.selectedFrets.update(current => {
-      const next = new Set(current);
-      if (next.has(fret)) next.delete(fret);
-      else next.add(fret);
-      return next;
-    });
-  }
-
   protected start(): void {
     if (!this.canStart()) return;
     this.questions.set(this.quiz.generateQuestions(this.chosenStrings(), this.chosenFrets()));
@@ -136,6 +77,7 @@ export class NoteQuizComponent {
     this.answers.set([]);
     this.chosen.set(null);
     this.record.set(null);
+    this.recordsOnSession = this.setup.recordsEnabled();
     this.phase.set('playing');
     this.shownAt = performance.now();
   }
@@ -151,7 +93,7 @@ export class NoteQuizComponent {
   protected next(): void {
     if (!this.chosen()) return;
     if (this.isLast()) {
-      this.record.set(this.records.submit(this.summary(), this.answers().length));
+      this.record.set(this.recordsOnSession ? this.records.submit(this.summary(), this.answers().length) : null);
       this.phase.set('result');
       return;
     }

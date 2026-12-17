@@ -15,6 +15,10 @@ export class HelpModalComponent implements OnDestroy {
   subtitle = input<string>('');
   /** Mantém o texto do botão visível também no mobile (útil quando há mais de um botão de ajuda lado a lado). */
   alwaysShowLabel = input(false);
+  /** Ícone do botão: "?" (ajuda, padrão) ou engrenagem (configurações). */
+  triggerIcon = input<'help' | 'settings'>('help');
+  /** Botão circular só com o ícone; o texto de `label` vira apenas o rótulo acessível (use `ariaLabel`). */
+  iconOnly = input(false);
 
   private dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
 

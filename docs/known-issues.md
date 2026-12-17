@@ -11,7 +11,7 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 
 ## Conteúdo / domínio
 
-- **Penta Blues: nos shapes × na tabela das lições.** Os shapes `penta_blues` (`caged.model.ts`) são os da pentatônica em C **mais `D#`** (nota entre D e E): em C, intervalos `T 2M 3m 3M 5J 6M`. Já `SCALE_INTERVALS` (`entities/theory/model/intervals.const.ts`, usado em `scale-intervals-section`) lista a Penta Blues como `T 3m 4J TT 5J 7m`, e `scale-concept-section` descreve a blue note como "trítono". **A confirmar com o dono** qual está certa; hoje conteúdo e shapes divergem.
+- **Penta Blues: nos shapes × na tabela das aulas.** Os shapes `penta_blues` (`caged.model.ts`) são os da pentatônica em C **mais `D#`** (nota entre D e E): em C, intervalos `T 2M 3m 3M 5J 6M`. Já `SCALE_INTERVALS` (`entities/theory/model/intervals.const.ts`, usado em `scale-intervals-section`) lista a Penta Blues como `T 3m 4J TT 5J 7m`, e `scale-concept-section` descreve a blue note como "trítono". **A confirmar com o dono** qual está certa; hoje conteúdo e shapes divergem.
 - **Enarmonia incompleta:** só há correção explícita para `F#` (E#). Tons com bemóis/sustenidos duplos ou escalas novas podem gerar grafia incorreta (duas notas com o mesmo nome de letra). Revise ao adicionar escalas/tons.
 - **Rótulo da escala:** o controle mostra "Penta" e `scaleLabel` mostra "Pentatônica" (RN-SHP-01).
 
@@ -20,7 +20,7 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 - `CicleOfFourths` (`cicle-of-fourths.model.ts`), `IntervalsModel` (`intervals.model.ts`), `INTERVALS`, `INTERVALS_STEPS` (`shared/config`) e os tipos `Intervals` **não são usados pela UI atual**. O ciclo das quartas é a base provável de uma futura sessão: não apague nem tome como referência de padrão sem confirmar com o dono.
 - `NOTE_TYPE_RELATIONS` só é usado pelos modelos legados (sempre com `abc`); a alternância cifra ↔ solfejo ainda não existe na UI.
 - **Seção comentada no dialog de Intervalos** ("Guia no instrumento"): mantida no template; o estado que ela usa (`dominantHand`, `fretboard`, `fretLabels`, constantes de cordas) e o CSS `fretboard-guide` continuam em `scale-notes-help-modal`. Se descartada, remova tudo junto; se reativada, considere extrair para uma seção em `entities/theory`.
-- **Toggles de mão locais nas lições:** `scale-notes-help-modal` ainda tem (`interval-shapes-section` e `fretboard-map-section` já usam a preferência global) um `dominantHand` próprio (signal local + `app-hand-toggle`), independente da preferência global. Unificar é decisão pendente.
+- **Toggles de mão locais nas aulas:** `scale-notes-help-modal` ainda tem (`interval-shapes-section` e `fretboard-map-section` já usam a preferência global) um `dominantHand` próprio (signal local + `app-hand-toggle`), independente da preferência global. Unificar é decisão pendente.
 
 ## Build, tema e configuração
 

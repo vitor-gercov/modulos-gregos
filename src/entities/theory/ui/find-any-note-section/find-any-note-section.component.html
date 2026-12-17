@@ -1,0 +1,30 @@
+<section>
+    <h3 class="modal-section-label">Juntando os atalhos</h3>
+    <ol class="info-steps">
+        <li class="info-steps__item"><span>Veja a nota da <strong class="text--accent">corda solta</strong> da corda onde quer chegar.</span></li>
+        <li class="info-steps__item"><span>Se a nota que você procura está perto, conte as casas a partir dela (lembre que entre E e F e entre B e C não há sustenido).</span></li>
+        <li class="info-steps__item"><span>Se está longe, use um atalho: a <strong class="text--accent">casa 12</strong> (e a 11, um semitom antes), as <strong class="text--accent">casas 5 e 7</strong> das cordas vizinhas ou a <strong class="text--accent">oitava</strong> duas cordas acima.</span></li>
+        <li class="info-steps__item"><span>Confira por outro caminho, como a corda vizinha ou a oitava, para ter certeza.</span></li>
+    </ol>
+
+    <h3 class="modal-section-label fb-section__subtitle">Exemplo 1: F# na 3ª corda</h3>
+    <p class="modal-intro-small">
+        A corda solta é G, e a casa 12 também. O F# fica um semitom antes do G, então está na
+        <strong class="text--accent">casa 11</strong>.
+    </p>
+    <app-fretboard-highlight [marks]="sharpOnThird" />
+
+    <h3 class="modal-section-label fb-section__subtitle">Exemplo 2: F# na 2ª corda</h3>
+    <p class="modal-intro-small">
+        A casa 5 da 2ª corda é a nota da 1ª corda solta: E. O F# fica dois semitons depois do E, então está na
+        <strong class="text--accent">casa 7</strong>.
+    </p>
+    <app-fretboard-highlight [marks]="sharpOnSecond" [lastFret]="8" />
+
+    @if (showPracticeLink()) {
+    <p class="modal-intro-small">Todos esses atalhos valem para a afinação padrão. Agora é treinar:</p>
+    <app-help-modal-link path="/notas-no-braco" label="Pratique no quiz" />
+    } @else {
+    <p class="modal-intro-small">Todos esses atalhos valem para a afinação padrão.</p>
+    }
+</section>

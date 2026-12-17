@@ -1,39 +1,7 @@
 @switch (phase()) {
 
 @case ('setup') {
-<section class="quiz quiz--setup" aria-label="Escolha as cordas e casas que quer treinar">
-  <div class="quiz__group-head">
-    <h4 class="quiz__subheading">Cordas</h4>
-    <button type="button" class="link-btn" (click)="toggleAllStrings()">
-      {{ allStringsSelected() ? 'Limpar' : 'Selecionar todas' }}
-    </button>
-  </div>
-  <div class="quiz__strings" role="group" aria-label="Cordas">
-    @for (string of availableStrings(); track string.id) {
-    <button type="button" class="pill pill--compact" [class.pill--active]="isSelected(string.id)"
-      [attr.aria-pressed]="isSelected(string.id)" [attr.aria-label]="'Corda ' + stringNumber(string.number)"
-      (click)="toggleString(string.id)">
-      {{ stringNumber(string.number) }}
-    </button>
-    }
-  </div>
-
-  <div class="quiz__group-head">
-    <h4 class="quiz__subheading">Casas</h4>
-    <button type="button" class="link-btn" (click)="toggleAllFrets()">
-      {{ allFretsSelected() ? 'Limpar' : 'Selecionar todas' }}
-    </button>
-  </div>
-  <div class="quiz__frets" role="group" aria-label="Casas">
-    @for (fret of allFrets; track fret) {
-    <button type="button" class="pill pill--compact" [class.pill--active]="isFretSelected(fret)"
-      [attr.aria-pressed]="isFretSelected(fret)"
-      [attr.aria-label]="fret === 0 ? 'Casa 0 (corda solta)' : 'Casa ' + fret" (click)="toggleFret(fret)">
-      {{ fret }}
-    </button>
-    }
-  </div>
-
+<section class="quiz quiz--setup" aria-label="Exercício configurado">
   <div class="setup-actions">
     @if (!chosenStrings().length) {
     <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos uma corda.</p>
@@ -101,6 +69,11 @@
 @case ('result') {
 <section class="quiz quiz--result" aria-labelledby="quiz-result-title">
   <h3 id="quiz-result-title" class="quiz__heading" appSectionTitle>Sessão concluída!</h3>
+  @if (record()?.isRecord) {
+  <img class="quiz__mascot" src="assets/images/plick/plick-cool-trophy.svg" width="711" height="589" alt="">
+  } @else {
+  <img class="quiz__mascot" src="assets/images/plick/plick-celebrating.svg" width="776" height="538" alt="">
+  }
 
   @if (record(); as result) {
   @if (result.isRecord && result.previous !== null) {
@@ -151,7 +124,7 @@
 
   <div class="actions">
     <button type="button" class="btn btn--primary" (click)="start()">Treinar de novo</button>
-    <button type="button" class="btn" (click)="backToSetup()">Mudar cordas e casas</button>
+    <button type="button" class="btn" (click)="backToSetup()">Voltar ao início</button>
   </div>
 </section>
 }

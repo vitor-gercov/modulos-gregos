@@ -118,7 +118,7 @@ body {
   color: white;
 }
 
-.radio-option__label:hover {
+.radio-option__label:hover:not(.radio-option__label--active) {
   border-color: rgba(139, 92, 246, 0.5);
   color: var(--color-text);
 }
@@ -161,7 +161,7 @@ body {
   color: var(--color-accent-light);
 }
 
-/* ── Texto auxiliar de seções (modais e lições) ───────────── */
+/* ── Texto auxiliar de seções (modais e aulas) ───────────── */
 
 .modal-intro-small {
   margin: 0 0 0.85rem;
@@ -177,7 +177,7 @@ body {
   line-height: 1.5;
 }
 
-/* ── Blocos de conteúdo das lições ────────────────────────── */
+/* ── Blocos de conteúdo das aulas ────────────────────────── */
 
 .info-grid {
   display: grid;

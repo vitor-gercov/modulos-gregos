@@ -1,0 +1,69 @@
+<app-help-modal
+  label="Configurações"
+  triggerIcon="settings"
+  [iconOnly]="true"
+  ariaLabel="Configurar cordas e casas do exercício"
+  title="Configurações"
+  subtitle="Escolha as cordas e as casas que quer treinar">
+  <section class="settings">
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Cordas</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllStrings()">
+        {{ setup.allStringsSelected() ? 'Limpar' : 'Selecionar todas' }}
+      </button>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Cordas">
+      @for (string of stringsLowToHigh(); track string.id) {
+      <button type="button" class="pill" [class.pill--active]="isStringSelected(string.id)"
+        [attr.aria-pressed]="isStringSelected(string.id)" [attr.aria-label]="'Corda ' + stringNumber(string.number)"
+        (click)="setup.toggleString(string.id)">
+        {{ stringNumber(string.number) }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">
+      Da mais grave (6ª) à mais aguda (1ª); a numeração segue a quantidade de cordas escolhida nas preferências.
+    </p>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Casas</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllFrets()">
+        {{ setup.allFretsSelected() ? 'Limpar' : 'Selecionar todas' }}
+      </button>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Casas">
+      @for (fret of allFrets; track fret) {
+      <button type="button" class="pill" [class.pill--active]="isFretSelected(fret)"
+        [attr.aria-pressed]="isFretSelected(fret)"
+        [attr.aria-label]="fret === 0 ? 'Casa 0 (corda solta)' : 'Casa ' + fret" (click)="setup.toggleFret(fret)">
+        {{ fret }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">A casa 0 é a corda solta.</p>
+
+    @if (recordsEnabled()) {
+    <div class="egg" role="status">
+      <svg class="egg__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+        <path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3" />
+        <path d="M12 14v3M8.5 20h7M10 17h4" />
+      </svg>
+      <div class="egg__text">
+        <strong class="egg__title">Easter egg encontrado!</strong>
+        <span class="egg__desc">Com tudo ligado, os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.</span>
+      </div>
+      <span class="egg__spark egg__spark--a" aria-hidden="true"></span>
+      <span class="egg__spark egg__spark--b" aria-hidden="true"></span>
+      <span class="egg__spark egg__spark--c" aria-hidden="true"></span>
+    </div>
+    }
+
+    @if (!chosenStrings().length) {
+    <p class="settings__warn" role="status">Selecione ao menos uma corda.</p>
+    } @else if (!chosenFrets().length) {
+    <p class="settings__warn" role="status">Selecione ao menos uma casa.</p>
+    }
+  </section>
+</app-help-modal>

@@ -1,6 +1,6 @@
 # Scales and Shapes (`modulos-gregos`)
 
-Site de apoio ao estudo de guitarra, em português do Brasil: shapes de escalas no braço em qualquer tom, trilha de lições para iniciantes, quiz de notas no braço e metrônomo.
+Site de apoio ao estudo de guitarra, em português do Brasil: shapes de escalas no braço em qualquer tom, aulas de leitura (instrumento e teoria), quiz de notas no braço e metrônomo.
 
 **Stack:** Angular 20 (standalone + signals), TypeScript 5.8, SSR com prerender, deploy na Netlify. Sem backend: todo o conteúdo é código.
 
@@ -18,7 +18,9 @@ npm test           # Karma + Jasmine (precisa de Chrome)
 | Rota | O que é |
 |---|---|
 | `/` | Home com as sessões |
-| `/iniciantes` | Trilha de lições (instrumento e teoria) |
+| `/leituras` | Escolha da categoria de aulas (instrumento e teoria) |
+| `/leituras/categoria/<categoria>` | Trilha de aulas da categoria |
+| `/leituras/<aula>` | Uma aula |
 | `/shapes` | Shapes de escalas (Maior, Pentatônica, Penta Blues) em 12 tons |
 | `/notas-no-braco` | Quiz para memorizar as notas no braço |
 | `/metronomo` | Metrônomo com tap tempo |

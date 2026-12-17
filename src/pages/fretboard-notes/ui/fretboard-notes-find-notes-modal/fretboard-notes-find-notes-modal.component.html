@@ -1,0 +1,15 @@
+<app-help-modal #modal
+    label="Como achar as notas"
+    [alwaysShowLabel]="true"
+    ariaLabel="Atalhos para achar as notas no braço"
+    title="Como achar as notas"
+    subtitle="Atalhos para se achar no braço sem decorar tudo">
+    <app-fretboard-method-section />
+    <app-fret-12-section />
+    <app-fret-5-section />
+    <app-fret-7-section />
+    <app-octave-shapes-section />
+    <app-anchor-notes-section />
+    <app-find-any-note-section [showPracticeLink]="false" />
+    <app-help-modal-link [path]="categoryPath" label="Ver as aulas" (click)="modal.close()" />
+</app-help-modal>

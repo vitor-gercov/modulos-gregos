@@ -1,0 +1,46 @@
+<div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="cols()">
+    <div class="neck__board" role="img" [attr.aria-label]="ariaLabel()">
+        <div class="neck__grid neck__inlays" aria-hidden="true">
+            <span class="neck__label-space"></span>
+            @for (fret of frets(); track fret) {
+            <span class="neck__inlay" [class.neck__inlay--single]="inlay(fret) === 'single'"
+                [class.neck__inlay--double]="inlay(fret) === 'double'"></span>
+            }
+        </div>
+
+        @if (links().length > 0) {
+        <svg class="neck__links" [attr.viewBox]="'0 0 ' + cols() + ' 6'" preserveAspectRatio="none" aria-hidden="true">
+            @for (link of links(); track $index) {
+            <line class="neck__link" [attr.x1]="link.x1" [attr.y1]="link.y1" [attr.x2]="link.x2" [attr.y2]="link.y2" />
+            }
+        </svg>
+        }
+
+        @for (guitarString of strings; track guitarString.number; let i = $index) {
+        <div class="neck__grid neck__row" [style.--string-w.px]="stringWidth(i)" aria-hidden="true">
+            <span class="neck__label">{{ guitarString.label }}</span>
+            @for (cell of frets(); track cell) {
+            <span class="neck__cell" [class.neck__cell--open]="cell === 0" [class.neck__cell--last]="cell === lastFret()">
+                @if (markAt(guitarString.number, cell); as mark) {
+                <span class="neck__marker neck__marker--{{ mark.role }}">{{ mark.note }}</span>
+                }
+            </span>
+            }
+        </div>
+        }
+    </div>
+
+    <div class="neck__grid neck__numbers" aria-hidden="true">
+        <span class="neck__label-space"></span>
+        @for (cell of frets(); track cell) {
+        <span class="neck__number" [class.neck__number--marked]="isMarkedFret(cell)">{{ cell }}</span>
+        }
+    </div>
+
+    @if (shortcuts().length > 0) {
+    <p class="neck__legend">
+        <span class="neck__legend-item"><span class="neck__legend-dot neck__legend-dot--origin"></span>Partida</span>
+        <span class="neck__legend-item"><span class="neck__legend-dot neck__legend-dot--target"></span>Chegada</span>
+    </p>
+    }
+</div>

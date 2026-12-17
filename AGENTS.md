@@ -4,7 +4,7 @@ Ponto de entrada para agentes de IA. Este arquivo é um **roteador**: regras cr�
 
 ## O que é
 
-Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, trilha de lições para iniciantes, quiz de notas no braço e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `note-quiz-record`).
+Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, aulas de leitura (instrumento e teoria), quiz de notas no braço e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `note-quiz-record`).
 
 ## Comandos (npm, a partir da raiz)
 
@@ -27,7 +27,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 5. **Textos de UI em pt-BR** com acentuação correta.
 6. **Shapes são escritos na tonalidade de C** e transpostos em runtime; nunca escreva shapes pré-transpostos. → [business-rules](docs/business-rules.md)
 7. **Não edite nem leia como fonte** `dist/`, `.angular/`, `.netlify/`, `node_modules/` (gerados e podem estar defasados). A verdade está em `src/`.
-8. **Não remova nem renomeie rotas públicas** (`/`, `/iniciantes[/<slug>]`, `/shapes`, `/notas-no-braco`, `/metronomo`) sem atualizar header, footer-nav, cards da Home e links dos dialogs.
+8. **Não remova nem renomeie rotas públicas** (`/`, `/leituras`, `/leituras/categoria/<categoria>`, `/leituras/<slug>`, `/shapes`, `/notas-no-braco`, `/metronomo`) sem atualizar header, footer-nav, cards da Home e links dos dialogs.
 9. **Fim de linha:** preserve o de **cada arquivo** (o working tree no Windows é CRLF, alguns arquivos são LF). Não reformate arquivos inteiros.
 10. **Regra de negócio é código com ID:** ao mudar um comportamento, ache o `RN-…` em `docs/business-rules.md`, altere o código e a regra juntos.
 
@@ -36,9 +36,9 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 | Se a tarefa é… | Leia |
 |---|---|
 | Entender camadas, pastas, rotas, SSR, bootstrap | [docs/architecture.md](docs/architecture.md) |
-| Mudar comportamento (shapes, transposição, preferências, tema, quiz, metrônomo, lições, navegação) | [docs/business-rules.md](docs/business-rules.md) |
+| Mudar comportamento (shapes, transposição, preferências, tema, quiz, metrônomo, aulas, navegação) | [docs/business-rules.md](docs/business-rules.md) |
 | Escrever componente, CSS, template, a11y, testes | [docs/conventions.md](docs/conventions.md) |
-| Adicionar escala, tom, página, lição, modal, preferência, ícone | [docs/recipes.md](docs/recipes.md) |
+| Adicionar escala, tom, página, aula, modal, preferência, ícone | [docs/recipes.md](docs/recipes.md) |
 | Termo de domínio (traste × casa, tônica, shape, CAGED…) | [docs/glossary.md](docs/glossary.md) |
 | Antes de "consertar" algo estranho; código legado/morto | [docs/known-issues.md](docs/known-issues.md) |
 | Decidir próximo passo / ideias já discutidas | [docs/roadmap.md](docs/roadmap.md) |

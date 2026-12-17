@@ -1,0 +1,18 @@
+@if (group(); as group) {
+<section class="category">
+  <header class="category__header">
+    <a class="category__back" [routerLink]="categoriesPath" aria-label="Voltar para as categorias de leituras">
+      <svg class="category__back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
+    </a>
+    <div class="category__heading">
+      <h2 appSectionTitle>{{ group.title }}</h2>
+      <p class="category__subtitle">{{ group.description }}</p>
+    </div>
+  </header>
+
+  <app-lesson-trail [group]="group" />
+</section>
+}

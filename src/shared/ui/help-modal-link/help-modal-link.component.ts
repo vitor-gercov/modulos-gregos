@@ -1,7 +1,7 @@
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** Link de rodapé para dialogs de ajuda (ex.: "Ver lição completa"). */
+/** Link de rodapé para dialogs de ajuda (ex.: "Ver aula completa"). */
 @Component({
   selector: 'app-help-modal-link',
   imports: [RouterLink],
@@ -10,5 +10,5 @@ import { RouterLink } from '@angular/router';
 })
 export class HelpModalLinkComponent {
   path = input.required<string>();
-  label = input<string>('Ver lição completa');
+  label = input<string>('Ver aula completa');
 }

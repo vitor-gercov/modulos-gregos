@@ -20,7 +20,8 @@ export interface QuizRecordOutcome {
 
 /**
  * Recorde de tempo médio de resposta do quiz "Notas no braço" (menor é melhor), guardado no
- * localStorage. Uma única marca, independente das cordas e casas treinadas.
+ * localStorage. Uma única marca, independente de quais cordas e casas foram treinadas; quem chama só registra
+ * sessões feitas com tudo habilitado (`NoteQuizSetupService.recordsEnabled`).
  */
 @Injectable({ providedIn: 'root' })
 export class NoteQuizRecordService {

@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LESSONS_PATH } from 'shared/config';
 import { IconComponent, IconName } from 'shared/ui/icon/icon.component';
-import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
+import { SpeechBubbleComponent } from 'shared/ui/speech-bubble/speech-bubble.component';
 
 interface HomeCard {
   title: string;
@@ -16,15 +16,15 @@ interface HomeCard {
 
 @Component({
   selector: 'app-home',
-  imports: [NgTemplateOutlet, RouterLink, IconComponent, SectionTitleDirective],
+  imports: [NgTemplateOutlet, RouterLink, IconComponent, SpeechBubbleComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })
 export class HomeComponent {
   readonly cards: HomeCard[] = [
     {
-      title: 'Iniciantes',
-      description: 'Comece por aqui: os conceitos básicos explicados passo a passo.',
+      title: 'Leituras',
+      description: 'Aulas de leitura sobre o instrumento e a teoria musical, passo a passo.',
       icon: 'book',
       path: LESSONS_PATH
     },

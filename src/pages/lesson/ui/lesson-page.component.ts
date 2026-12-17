@@ -1,7 +1,7 @@
 import { NgComponentOutlet } from '@angular/common';
 import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LESSONS_PATH, lessonPath } from 'shared/config';
+import { LESSONS_PATH, lessonCategoryPath, lessonPath } from 'shared/config';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { LessonsService } from 'features/beginner-lessons/model/lessons.service';
 
@@ -17,7 +17,6 @@ export class LessonPageComponent {
 
   private readonly lessons = inject(LessonsService);
 
-  protected readonly trailPath = LESSONS_PATH;
   protected readonly total = this.lessons.lessons.length;
   protected readonly pathOf = lessonPath;
 
@@ -25,4 +24,10 @@ export class LessonPageComponent {
   protected readonly number = computed(() => this.lessons.numberOf(this.slug()));
   protected readonly next = computed(() => this.lessons.next(this.slug()));
   protected readonly previous = computed(() => this.lessons.previous(this.slug()));
+  /** Categoria da aula: a seta e os botões "Voltar à trilha" levam à trilha dela. */
+  protected readonly group = computed(() => this.lessons.groupOf(this.slug()));
+  protected readonly trailPath = computed(() => {
+    const group = this.group();
+    return group ? lessonCategoryPath(group.slug) : LESSONS_PATH;
+  });
 }
