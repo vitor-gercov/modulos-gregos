@@ -37,3 +37,7 @@ last_verified: 2026-12-17
 | Compasso | Quantidade de pulsos por ciclo (2–7 no app) | `beatsPerMeasure` |
 | Tap tempo | Definir BPM tocando no ritmo | `MetronomeService.tap()` |
 | Dialog / modal de ajuda | Janela nativa `<dialog>` com explicação rápida e link para a aula | `app-help-modal`, `*-help-modal` |
+| Ciclo das quintas | Círculo das 12 tonalidades em ordem de quinta justa (7 semitons), no sentido horário a partir de C | `CycleService.fifths()` |
+| Ciclo das quartas | O mesmo círculo lido no sentido anti-horário: quarta justa (5 semitons) a cada passo | `CycleService.fourths()` |
+| Armadura de clave | Sustenidos ou bemóis fixos de uma tonalidade (+1 por passo no círculo) | `CycleKey.signatures` |
+| Relativa menor | Tonalidade menor com as mesmas notas do tom maior; começa 3 semitons abaixo da tônica (C ↔ Am) | `CycleKey.minors` |

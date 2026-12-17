@@ -1,6 +1,34 @@
 /* You can add global styles to this file, and also import other style files */
 @use '@angular/material' as mat;
 
+/* ── Tipografia (estilo Duolingo) ─────────────────────────── */
+
+/* Feather Bold é fonte proprietária da Duolingo e não pode ser distribuída.
+   Se houver licença, instale/hospede o arquivo e ele passa a ser usado.
+   Enquanto isso, Nunito (arredondada, geométrica) é o fallback mais próximo. */
+@font-face {
+  font-family: 'Feather Bold';
+  src: local('Feather Bold'), local('FeatherBold-Regular'), local('Feather-Bold');
+  font-weight: 700 800;
+  font-display: swap;
+}
+
+:root {
+  --font-family: 'Feather Bold', 'Nunito', 'Varela Round', system-ui, sans-serif;
+  --font-weight: 800;
+}
+
+/* Tudo herda a fonte do projeto; Material Icons mantém a sua própria classe. */
+*,
+*::before,
+*::after {
+  font-family: inherit;
+}
+
+.material-icons {
+  font-family: 'Material Icons';
+}
+
 html,
 body {
   height: 100%;
@@ -10,7 +38,8 @@ body {
 
 body {
   margin: 0;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
+  font-family: var(--font-family);
+  font-weight: var(--font-weight);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -133,7 +162,7 @@ body {
 .modal-section-label {
   margin: 0 0 0.85rem;
   font-size: 0.65rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--color-text-subtle);
@@ -209,7 +238,7 @@ body {
 .info-card__title {
   margin: 0;
   font-size: 0.88rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   color: var(--color-text);
 }
 
@@ -227,7 +256,7 @@ body {
   border-radius: 2rem;
   background: var(--color-accent-tint);
   font-size: 0.65rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-accent-light);
@@ -264,7 +293,7 @@ body {
 }
 
 .info-list__term {
-  font-weight: 600;
+  font-weight: var(--font-weight);
   color: var(--color-accent-light);
 }
 
@@ -299,9 +328,9 @@ body {
   border: 1px solid var(--color-accent-border);
   border-radius: 50%;
   background: var(--color-accent-muted);
-  font-family: 'Roboto Mono', monospace;
+  font-family: var(--font-family);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: var(--font-weight);
   color: var(--color-accent-light);
 }
 
@@ -314,7 +343,7 @@ body {
 
 .info-facts__label {
   font-size: 0.62rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-text-subtle);
@@ -325,4 +354,29 @@ body {
   font-size: 0.8rem;
   line-height: 1.45;
   color: var(--color-text-secondary);
+}
+
+/* ── Controles em caixa alta (estilo Duolingo) ────────────── */
+
+/* Todo botão e link de navegação/interação. Nomes de notas (Bb, C#) NÃO podem
+   ser convertidos, senão "Bb" vira "BB": veja a exceção logo abaixo. */
+button,
+summary,
+.radio-option__label,
+.header__nav-link,
+.footer-nav__item,
+.help-modal-link,
+.category__back,
+.lesson-page__back,
+.lesson-page__button,
+.home-card__title,
+.category-card__title,
+.trail-card__title {
+  text-transform: uppercase;
+}
+
+/* Botões cujo texto é nome de nota: mantêm a grafia original. */
+.tone-selector__key,
+.option {
+  text-transform: none;
 }

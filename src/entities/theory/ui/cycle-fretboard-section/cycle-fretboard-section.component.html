@@ -1,0 +1,39 @@
+<section>
+    <h3 class="modal-section-label">Quarta: mesma casa, corda vizinha</h3>
+    <p class="modal-intro-small">
+        Como as cordas são afinadas em quartas, ir para a corda vizinha mais aguda, na
+        <strong class="text--accent">mesma casa</strong>, é subir uma quarta justa (5 semitons). Os exemplos abaixo
+        saem da casa 3.
+    </p>
+    <app-fretboard-highlight [shortcuts]="fourthSameFret" [lastFret]="5" />
+    <p class="modal-intro-small">
+        <strong class="text--accent">Exceção:</strong> entre a G (3ª) e a B (2ª) a distância das cordas soltas é menor,
+        então a quarta fica <strong class="text--accent">uma casa à frente</strong>.
+    </p>
+    <app-fretboard-highlight [shortcuts]="fourthOneFretMore" [lastFret]="5" />
+
+    <h3 class="modal-section-label cycle-fb__subtitle">Quinta: duas casas à frente</h3>
+    <p class="modal-intro-small">
+        A quinta justa (7 semitons) é a quarta mais um tom: na corda vizinha mais aguda,
+        <strong class="text--accent">duas casas à frente</strong>.
+    </p>
+    <app-fretboard-highlight [shortcuts]="fifthTwoFrets" [lastFret]="6" />
+    <p class="modal-intro-small">
+        Passando da G para a B, a quinta fica <strong class="text--accent">três casas à frente</strong>, pela mesma
+        exceção.
+    </p>
+    <app-fretboard-highlight [shortcuts]="fifthThreeFrets" [lastFret]="6" />
+    <p class="modal-intro-small">
+        Para ir no sentido contrário (descer uma quarta ou uma quinta), faça o caminho inverso: corda vizinha mais
+        grave, voltando as mesmas casas.
+    </p>
+
+    <h3 class="modal-section-label cycle-fb__subtitle">Treino sugerido</h3>
+    <ol class="info-steps">
+        <li class="info-steps__item"><span>Escolha uma nota na 6ª corda e diga o nome dela em voz alta.</span></li>
+        <li class="info-steps__item"><span>Suba uma <strong class="text--accent">quarta</strong> (mesma casa na corda vizinha) e diga o nome da nova nota. Confira se ela é a próxima do ciclo das quartas.</span></li>
+        <li class="info-steps__item"><span>Repita até a 1ª corda, lembrando da exceção entre a G e a B. Depois refaça o caminho com <strong class="text--accent">quintas</strong>.</span></li>
+        <li class="info-steps__item"><span>Na tela de Shapes, mude o tom de quarta em quarta (C, F, Bb, Eb…) tocando o mesmo shape: o desenho se desloca no braço a cada tom.</span></li>
+    </ol>
+    <app-help-modal-link path="/shapes" label="Praticar nos shapes" />
+</section>

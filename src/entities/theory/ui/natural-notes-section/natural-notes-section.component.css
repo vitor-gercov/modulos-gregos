@@ -29,10 +29,10 @@
 
 .note-card__abc {
     font-size: 1.3rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-accent-light);
     line-height: 1;
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .note-card__eq {
@@ -43,7 +43,7 @@
 
 .note-card__lasido {
     font-size: 0.82rem;
-    font-weight: 500;
+    font-weight: var(--font-weight);
     color: var(--color-text-muted);
     line-height: 1;
 }

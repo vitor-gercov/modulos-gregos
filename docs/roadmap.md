@@ -19,7 +19,7 @@ Ao implementar ou descartar um item, remova-o daqui (e registre a regra nova em 
 - **Treino de ouvido:** card já existe na Home com selo "Em breve", sem página.
 - Mini-quiz no fim de cada aula.
 - Diagramas clicáveis em "Se achando no braço" (hoje estáticos): botão para mostrar/esconder as notas ou clicar para testar o atalho.
-- Ciclo das quartas/quintas (modelo legado `CicleOfFourths`, com `shape_1` e `shape_5` da penta).
+- Ciclo das quartas/quintas **aplicado aos shapes** (modelo legado `CicleOfFourths`, com `shape_1` e `shape_5` da penta). A parte de leitura já existe: aulas 16 e 17 (RN-LES-11).
 - Alternância de notação cifra ↔ Dó-Ré-Mi na UI (`NOTE_TYPE_RELATIONS` já pronto).
 - Intervalos a partir de uma tônica (`IntervalsModel`, `INTERVALS`, `INTERVALS_STEPS`): o histórico cita uma seção sobre isso.
 - Números de casa por tom; mais escalas e modos (o nome do repositório é *módulos gregos*); i18n (comentário em `index.html` já prevê troca de locale).

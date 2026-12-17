@@ -67,7 +67,7 @@
 
 .category-card__count {
   font-size: 0.65rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   text-transform: uppercase;
   letter-spacing: 0.1em;
   color: var(--color-accent-hover);
@@ -75,7 +75,7 @@
 
 .category-card__title {
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   color: var(--color-text);
 }
 

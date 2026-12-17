@@ -18,7 +18,7 @@ last_verified: 2026-12-17
 - **Strict:** `strict`, `noImplicitReturns`, `noPropertyAccessFromIndexSignature` (use `obj['chave']`), `strictTemplates`. Evite `any` e `!` desnecessário.
 - **Formatação** (`.editorconfig`): 2 espaços, UTF-8, aspas simples em `.ts`, newline final. Preserve o fim de linha de cada arquivo (CRLF/LF) e não reformate arquivos inteiros.
 - **Estado:** nada de NgRx nem `BehaviorSubject` novo. Features **escrevem** nos signals (`state.key.set(...)`); páginas e componentes de entidade **leem** os computeds. Não duplique estado em componentes.
-- **Balão de fala do Plick:** atributo `appSpeechBubble` (`shared/ui/speech-bubble`) no elemento com o texto; `tail="up"` (padrão, mascote acima), `"left"` (mascote ao lado) ou `"responsive"` (acima no mobile, ao lado a partir de 700 px). Fonte 0.95rem, peso 400. Não crie balões com CSS próprio.
+- **Balão de fala do Plick:** atributo `appSpeechBubble` (`shared/ui/speech-bubble`) no elemento com o texto; `tail="up"` (padrão, mascote acima), `"left"` (mascote ao lado) ou `"responsive"` (acima no mobile, ao lado a partir de 700 px). Fonte 0.95rem, peso 400 (exceção ao `--font-weight`; o `index.html` carrega Nunito 400 para isso). Não crie balões com CSS próprio.
 - **Projeção de conteúdo:** `app-card` aceita `[appCardHelp]` (botão de ajuda no cabeçalho) via `CardHelpDirective`.
 - **Modais:** `shared/ui/help-modal` (`<dialog>` nativo + `showModal()`); cada tópico de ajuda tem seu `*-help-modal` no slice que o usa. O botão pode ser circular só com ícone de engrenagem (`triggerIcon="settings"` + `[iconOnly]="true"` + `ariaLabel`), como no modal de configurações do quiz.
 - **Scroll lock:** `HelpModalComponent` e `PreferencesSidebarComponent` travam o `overflow` do `<body>` ao abrir e liberam em quatro caminhos — `close()`, evento nativo `close` do `<dialog>` (ESC), clique no backdrop e `ngOnDestroy` (navegar por link com o dialog aberto). Mantenha os quatro nos dois.
@@ -35,9 +35,10 @@ last_verified: 2026-12-17
 - **Budget:** CSS de componente > 8 kB quebra o build de produção (warn em 4 kB).
 - **Responsivo, mobile-first.** Padrão: mobile = `accordion`/`select`, desktop = `card`/radios; breakpoint em torno de **700 px** (`ScaleNotesComponent` usa `matchMedia('(min-width: 700px)')`).
 - **Títulos de seção:** diretiva `appSectionTitle` em `<h2>`. Exceção: o título da Home é a "fala" do Plick e usa `appSpeechBubble` no lugar da diretiva (que aplica estilo inline).
-- **Ícones:** componente `<app-icon name="…" />` (SVG de `src/assets/icons` como máscara sobre `currentColor`). A fonte Material Icons também está carregada em `index.html`; fonte de texto Roboto.
+- **Ícones:** componente `<app-icon name="…" />` (SVG de `src/assets/icons` como máscara sobre `currentColor`). A fonte Material Icons também está carregada em `index.html`; **Tipografia:** estilo Duolingo, uma só fonte em tudo (texto, números, notas). Use sempre `font-family: var(--font-family)` e `font-weight: var(--font-weight)` (800), definidos em `src/styles.css`; nunca escreva família ou peso literais. A pilha é `Feather Bold` (proprietária; só vale se estiver instalada via `local()`), com fallback para Nunito (Google Fonts, `index.html`). Material Icons mantém `.material-icons`.
 - **Tema:** não remova o script inline de `index.html` (anti-FOUC).
 - Elementos **não** interativos não devem ter efeito de hover.
+- **Controles em caixa alta:** botões (`button`), `summary`, labels de rádio, links do header/footer-nav, links de aula e títulos de cards de navegação ficam em `text-transform: uppercase` por regra global em `src/styles.css`. **Exceção obrigatória:** botões cujo texto é nome de nota (`.tone-selector__key`, `.option` do quiz) usam `text-transform: none`, senão `Bb` vira `BB`. Botão novo que mostre nota deve entrar nessa exceção.
 
 ## Acessibilidade
 

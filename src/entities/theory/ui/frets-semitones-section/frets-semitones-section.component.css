@@ -26,14 +26,14 @@
     border: 1px solid var(--color-accent-border);
     border-radius: 2rem;
     font-size: 0.8rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-accent-light);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .semitone-rule__eq {
     font-size: 0.9rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-text-subtle);
 }
 
@@ -52,7 +52,7 @@
 
 .fret-example__label {
     font-size: 0.65rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--color-text-subtle);
@@ -84,9 +84,9 @@
 
 .fret-example__note {
     font-size: 0.82rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-text);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     line-height: 1;
 }
 
@@ -97,7 +97,7 @@
 .fret-example__num {
     font-size: 0.6rem;
     color: var(--color-text-subtle);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .fret-example__arrow {

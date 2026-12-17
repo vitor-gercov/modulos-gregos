@@ -44,7 +44,7 @@
 
 .neck__number {
     fill: var(--color-text-muted);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     font-size: 9px;
     text-anchor: middle;
 }
@@ -67,9 +67,9 @@
 
 .fingers__number {
     fill: white;
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-family);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     text-anchor: middle;
 }
 

@@ -42,7 +42,7 @@ Exceção consciente: `features/beginner-lessons/ui/sections/` guarda seções d
 ```
 src/
 ├── main.ts / main.server.ts / server.ts   # bootstrap browser, bootstrap SSR, Express
-├── index.html                             # script inline de tema (anti-FOUC), fontes (Roboto, Material Icons)
+├── index.html                             # script inline de tema (anti-FOUC), fontes (Nunito, Material Icons)
 ├── tokens.css                             # design tokens (escuro em :root, claro em [data-theme='light'])
 ├── styles.css                             # estilos globais reutilizáveis (fieldset, select-input, radio-option, modal-*, info-*)
 ├── app/
@@ -79,10 +79,12 @@ src/
 │   │   ├── ui/shape.component.*           #   diagrama de um shape (braço em CSS grid: trastes, cordas, notas e número das casas; inputs `mirror`, `showFretNumbers`, `alignTop` para shapes de exemplo)
 │   │   └── ui/interval-shapes-section/    #   seção da aula 15: shapes maior/menor em intervalos, desenhados com app-shape
 │   ├── theory/                            # conteúdo didático de teoria (fonte única dos textos)
-│   │   ├── model/{fretboard.const,intervals.const,fretboard-shortcuts.model}.ts
-│   │   ├── lib/fretboard-shortcuts.service.ts  #   ★ atalhos "se achando no braço" (catálogo + nota de cada posição, afinação padrão) + spec
-│   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 16–20)
-│   │   └── ui/*-section/                  #   18 seções reutilizáveis + index.ts
+│   │   ├── model/{fretboard.const,intervals.const,fretboard-shortcuts.model,cycle.model}.ts
+│   │   ├── lib/fretboard-shortcuts.service.ts  #   ★ atalhos "se achando no braço" (catálogo + nota de cada posição, afinação padrão, saltos de quarta/quinta) + spec
+│   │   ├── lib/cycle.service.ts           #   ★ ciclo das quintas/quartas (12 tonalidades, armaduras, relativas menores) + spec
+│   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 18–22 e saltos de quarta/quinta das aulas 16–17)
+│   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 16–17)
+│   │   └── ui/*-section/                  #   22 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble}

@@ -21,7 +21,7 @@
 
 .open-string__number {
     font-size: 0.6rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--color-text-subtle);
@@ -29,14 +29,14 @@
 
 .open-string__note {
     font-size: 1.1rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-accent-light);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     line-height: 1;
 }
 
 .open-string__label {
     font-size: 0.68rem;
     color: var(--color-text-muted);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }

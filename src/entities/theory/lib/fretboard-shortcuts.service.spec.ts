@@ -39,4 +39,24 @@ describe('FretboardShortcutsService', () => {
     expect(service.noteAt({ string: 4, fret: 3 })).not.toBe(service.noteAt({ string: 2, fret: 5 }));
     expect(service.noteAt({ string: 4, fret: 3 })).toBe(service.noteAt({ string: 2, fret: 6 }));
   });
+
+  it('cada salto de quarta sobe 5 semitons e cada salto de quinta sobe 7, para a corda vizinha mais aguda', () => {
+    for (const shortcut of service.fourthsUp()) {
+      expect(service.semitonesBetween(shortcut)).withContext(JSON.stringify(shortcut)).toBe(5);
+      expect(shortcut.to.string).toBe(shortcut.from.string - 1);
+    }
+    for (const shortcut of service.fifthsUp()) {
+      expect(service.semitonesBetween(shortcut)).withContext(JSON.stringify(shortcut)).toBe(7);
+      expect(shortcut.to.string).toBe(shortcut.from.string - 1);
+    }
+  });
+
+  it('a quarta é a mesma casa e a quinta são duas casas à frente, exceto ao passar da G para a B', () => {
+    for (const { from, to } of service.fourthsUp()) {
+      expect(to.fret - from.fret).toBe(from.string === 3 ? 1 : 0);
+    }
+    for (const { from, to } of service.fifthsUp()) {
+      expect(to.fret - from.fret).toBe(from.string === 3 ? 3 : 2);
+    }
+  });
 });

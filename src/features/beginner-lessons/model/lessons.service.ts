@@ -2,14 +2,18 @@ import { Injectable } from '@angular/core';
 import {
   AccidentalsSectionComponent,
   AnchorNotesSectionComponent,
+  CycleFretboardSectionComponent,
+  FifthsCycleSectionComponent,
   Fret12SectionComponent,
   Fret5SectionComponent,
   Fret7SectionComponent,
   FindAnyNoteSectionComponent,
   FretboardMapSectionComponent,
   FretboardMethodSectionComponent,
+  FourthsCycleSectionComponent,
   FretsSemitonesSectionComponent,
   IntervalsTableSectionComponent,
+  KeySignaturesSectionComponent,
   NaturalNotesSectionComponent,
   OctaveShapesSectionComponent,
   OpenStringsSectionComponent,
@@ -65,7 +69,7 @@ export class LessonsService {
       slug: LESSON_CATEGORY_SLUGS.theory,
       icon: 'treble-clef',
       title: 'Teoria musical',
-      description: 'Notas, tons e semitons, intervalos, tonalidades e escalas no braço.'
+      description: 'Notas, tons e semitons, intervalos, escalas e os ciclos das quintas e das quartas.'
     },
     {
       id: 'fretboard',
@@ -239,6 +243,28 @@ export class LessonsService {
         'Cada escala é formada por um conjunto de intervalos a partir da tônica. ' +
         'Veja quais são e como encontrá-los no braço usando um shape de 3 cordas.',
       sections: [ScaleIntervalsSectionComponent, IntervalShapesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.fifthsCycle,
+      group: 'theory',
+      icon: 'cycle',
+      title: 'Ciclo das quintas',
+      summary: 'O círculo das 12 notas, as armaduras de clave e os tons vizinhos',
+      intro:
+        'Existe um mapa que organiza as 12 notas e as tonalidades de quinta em quinta. Veja como lê-lo, ' +
+        'de onde vêm os sustenidos e bemóis de cada tom e por que tons vizinhos têm quase as mesmas notas.',
+      sections: [FifthsCycleSectionComponent, KeySignaturesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.fourthsCycle,
+      group: 'theory',
+      icon: 'cycle',
+      title: 'Ciclo das quartas',
+      summary: 'O mesmo círculo no sentido contrário e como percorrê-lo no braço',
+      intro:
+        'O ciclo das quartas é o ciclo das quintas lido ao contrário. Veja onde as quartas aparecem na música ' +
+        'e como percorrê-las na guitarra.',
+      sections: [FourthsCycleSectionComponent, CycleFretboardSectionComponent]
     },
     {
       slug: LESSON_SLUGS.startFromOpen,

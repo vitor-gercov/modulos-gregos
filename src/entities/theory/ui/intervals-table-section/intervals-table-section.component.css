@@ -19,7 +19,7 @@
 
 .intervals-table__row--header {
     font-size: 0.62rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--color-text-subtle);
@@ -40,9 +40,9 @@
 
 .intervals-table__symbol {
     font-size: 0.8rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-accent-light);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .intervals-table__row--tonic .intervals-table__symbol {
@@ -58,11 +58,11 @@
     font-size: 0.78rem;
     color: var(--color-text-muted);
     text-align: center;
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .intervals-table__example {
     font-size: 0.78rem;
     color: var(--color-text-muted);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }

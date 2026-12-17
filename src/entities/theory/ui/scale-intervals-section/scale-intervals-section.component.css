@@ -17,7 +17,7 @@
 
 .scale-intervals__name {
     font-size: 0.78rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-text-secondary);
     min-width: 6.5rem;
     flex-shrink: 0;
@@ -34,9 +34,9 @@
     border: 1px solid var(--color-border);
     border-radius: 2rem;
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-text-muted);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     background: var(--color-surface-tint);
 }
 

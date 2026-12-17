@@ -130,7 +130,7 @@ a.home-card:focus-visible {
 .home-card__title {
   margin: 0;
   font-size: 1.05rem;
-  font-weight: 600;
+  font-weight: var(--font-weight);
   color: var(--color-text);
 }
 
@@ -141,7 +141,7 @@ a.home-card:focus-visible {
   border: 1px solid var(--color-border-medium);
   border-radius: 2rem;
   font-size: 0.68rem;
-  font-weight: 500;
+  font-weight: var(--font-weight);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--color-text-muted);

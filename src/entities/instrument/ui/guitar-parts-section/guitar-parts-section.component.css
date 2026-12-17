@@ -59,8 +59,8 @@
 
 .guitar__numbers {
     fill: white;
-    font-family: Roboto, sans-serif;
+    font-family: var(--font-family);
     font-size: 8.8px;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     text-anchor: middle;
 }

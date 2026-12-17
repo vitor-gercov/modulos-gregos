@@ -20,13 +20,13 @@
     padding: 5px 6px;
     font-size: 0.75rem;
     text-align: center;
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .fretboard-guide__cell--fret-num {
     background-color: var(--bg-surface-2);
     font-size: 0.65rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     letter-spacing: 0.04em;
     color: var(--color-text-muted);
     font-family: inherit;
@@ -35,7 +35,7 @@
 .fretboard-guide__cell--label {
     background-color: var(--bg-surface-2);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-text-muted);
     white-space: nowrap;
     padding: 5px 8px;
@@ -47,12 +47,12 @@
     box-shadow: inset 0 0 0 1px var(--color-accent);
     background: color-mix(in srgb, var(--color-accent) 12%, transparent);
     color: var(--color-accent);
-    font-weight: 500;
+    font-weight: var(--font-weight);
 }
 
 .fretboard-guide__cell--tonic {
     background: var(--color-accent);
     box-shadow: none;
     color: white;
-    font-weight: 700;
+    font-weight: var(--font-weight);
 }

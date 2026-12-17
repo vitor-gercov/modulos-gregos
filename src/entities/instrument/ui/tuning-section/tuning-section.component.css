@@ -30,16 +30,16 @@
 
 .tuning__string {
     font-size: 0.6rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--color-text-subtle);
 }
 
 .tuning__note {
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     font-size: 1.2rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     line-height: 1;
     color: var(--color-accent-light);
 }

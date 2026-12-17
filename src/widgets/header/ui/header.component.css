@@ -39,7 +39,7 @@
 .header__title {
     margin: 0;
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     letter-spacing: 0.2em;
     background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
     -webkit-background-clip: text;
@@ -77,7 +77,7 @@
     border: 1px solid transparent;
     color: var(--color-text-muted);
     font-size: 0.85rem;
-    font-weight: 500;
+    font-weight: var(--font-weight);
     text-decoration: none;
     transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }

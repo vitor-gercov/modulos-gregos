@@ -8,6 +8,7 @@ sources:
   - src/entities/scale/lib/transposition.service.ts
   - src/shared/lib/preferences.service.ts
   - src/shared/lib/theme.service.ts
+  - src/entities/theory/lib/cycle.service.ts
   - src/features/note-quiz/model/note-quiz.service.ts
   - src/features/note-quiz/ui/note-quiz.component.ts
   - src/features/metronome/model/metronome.service.ts
@@ -93,7 +94,7 @@ Detalhes de UX e roteiro em [notas-no-braco.md](notas-no-braco.md). Regras em `N
 
 Catálogo em `LessonsService` (`features/beginner-lessons/model/lessons.service.ts`); slugs em `shared/config/lessons.const.ts`.
 
-- **RN-LES-01** — 20 aulas em 3 categorias (grupos), na ordem de `lessonGroups` (define numeração, ordem dos cards de categoria e "Próxima aula"). A numeração é **global** (não reinicia por categoria) e a "Próxima aula" pode cruzar de uma categoria para a outra. Dentro da categoria vale a ordem do `catalog`.
+- **RN-LES-01** — 22 aulas em 3 categorias (grupos), na ordem de `lessonGroups` (define numeração, ordem dos cards de categoria e "Próxima aula"). A numeração é **global** (não reinicia por categoria) e a "Próxima aula" pode cruzar de uma categoria para a outra. Dentro da categoria vale a ordem do `catalog`.
 - **RN-LES-02** — Aulas **não** são bloqueadas (a ordem é só sugerida) e **não** há progresso do usuário: conteúdo de leitura, sem estado persistido.
 - **RN-LES-03** — Cada aula declara `slug`, `group`, `icon`, `title`, `summary`, `intro` e `sections` (componentes de seção). Categoria sem aulas não aparece na tela de Leituras (nem ganha rota navegável).
 - **RN-LES-04** — O texto didático existe **uma vez só**, em seções reutilizáveis (`entities/theory/ui`, `entities/instrument/ui`, `features/beginner-lessons/ui/sections`), consumidas pelas aulas e pelos dialogs de ajuda. Nunca copie texto de dialog para aula.
@@ -101,7 +102,8 @@ Catálogo em `LessonsService` (`features/beginner-lessons/model/lessons.service.
 - **RN-LES-05** — Dialogs de ajuda mantêm só a introdução contextual e o link "Ver aula completa" (`app-help-modal-link`), que fecha o dialog antes de navegar.
 - **RN-LES-07** — Nas aulas 6 (Postura e mãos) e 8 (Lendo os diagramas) não há aviso para canhotos: texto e diagramas se adaptam à preferência `dominantHand` (mão do braço/da palheta, coxa de apoio, braço espelhado no desenho dos dedos, shape de exemplo e sentido das colunas).
 - **RN-LES-09** — Leituras tem dois níveis. `/leituras` mostra só os cards de categoria (ícone, título, descrição e nº de aulas; `LessonCategoriesComponent`, dados de `LessonsService.groups`). Cada card leva a `/leituras/categoria/<slug>` (`BeginnerCategoryPageComponent`), que lista as aulas da categoria (`LessonTrailComponent`) e tem seta de volta a `/leituras`. Cada categoria declara `id`, `slug`, `icon`, `title` e `description`; os slugs vivem em `LESSON_CATEGORY_SLUGS` (`shared/config`) e o prefixo `categoria/` evita colisão com slugs de aula. As categorias de hoje: "O instrumento" (`instrumento`), "Teoria musical" (`teoria-musical`) e "Se achando no braço" (`se-achando-no-braco`).
-- **RN-LES-10** — Categoria "Se achando no braço" (aulas 16–20): atalhos para encontrar notas **na afinação padrão** (E A D G B E). A aula 16 declara o aviso de que em outras afinações algumas regras mudam, mas o raciocínio (partir da nota da corda solta e seguir dali) não. Regras do catálogo `FretboardShortcutsService`: casa 12 = corda solta (oitava acima, todas as cordas); casa 5 = corda solta da vizinha mais aguda (**3ª corda: casa 4**); casa 7 = corda solta da vizinha mais grave (**2ª corda: casa 8**); oitava = duas cordas acima e **2 casas** à frente (6ª→4ª, 5ª→3ª) ou **3 casas** (4ª→2ª, 3ª→1ª, quando o salto passa entre a G e a B). Os exemplos dos diagramas vêm desse serviço (nota calculada, nunca digitada) e o spec confere que as duas pontas de cada atalho soam a mesma nota. Os diagramas (`app-fretboard-highlight`) são estáticos: partida (roxo), chegada (anel dourado) e referência (neutro), com linha tracejada entre partida e chegada; espelham para canhotos como o Mapa do braço (RN-LES-08). A regra da casa 5 também aparece na aula 3 (afinação por comparação), com texto próprio: lá o foco é afinar, aqui é se localizar.
+- **RN-LES-10** — Categoria "Se achando no braço" (aulas 18–22): atalhos para encontrar notas **na afinação padrão** (E A D G B E). A aula 18 declara o aviso de que em outras afinações algumas regras mudam, mas o raciocínio (partir da nota da corda solta e seguir dali) não. Regras do catálogo `FretboardShortcutsService`: casa 12 = corda solta (oitava acima, todas as cordas); casa 5 = corda solta da vizinha mais aguda (**3ª corda: casa 4**); casa 7 = corda solta da vizinha mais grave (**2ª corda: casa 8**); oitava = duas cordas acima e **2 casas** à frente (6ª→4ª, 5ª→3ª) ou **3 casas** (4ª→2ª, 3ª→1ª, quando o salto passa entre a G e a B). Os exemplos dos diagramas vêm desse serviço (nota calculada, nunca digitada) e o spec confere que as duas pontas de cada atalho soam a mesma nota. Os diagramas (`app-fretboard-highlight`) são estáticos: partida (roxo), chegada (anel dourado) e referência (neutro), com linha tracejada entre partida e chegada; espelham para canhotos como o Mapa do braço (RN-LES-08). A regra da casa 5 também aparece na aula 3 (afinação por comparação), com texto próprio: lá o foco é afinar, aqui é se localizar.
+- **RN-LES-11** — Os ciclos das quintas e das quartas são duas aulas da categoria "Teoria musical" (aulas 16 e 17, ícone `cycle`), logo após "Intervalos nas escalas". É **um só círculo** de 12 tonalidades maiores em ordem de quintas a partir de C (C G D A E B F#/Gb Db Ab Eb Bb F); o ciclo das quartas é o mesmo círculo lido ao contrário (C F Bb Eb Ab Db Gb B E A D G). Dados no `CycleService` (`entities/theory/lib`): tônica, armadura de clave (`0`, `1#`…`6#`/`6b`…`1b`), relativa menor (3 semitons abaixo da tônica), ordem dos sustenidos (F# C# G# D# A# E# B#) e dos bemóis (Bb Eb Ab Db Gb Cb Fb); o F#/Gb tem as duas grafias. Quinta justa = 7 semitons (sentido horário, +1 sustenido por passo); quarta justa = 5 semitons (anti-horário, +1 bemol por passo). Nada é digitado no texto das aulas além da explicação: a ordem das notas e a armadura vêm do serviço. O diagrama `app-cycle-diagram` é estático, com C no topo e as quintas no sentido horário nos dois ciclos (só mudam a seta, o rótulo e a ordem da sequência em texto); as cores vêm de tokens. No braço (seção `cycle-fretboard`), os saltos vêm de `FretboardShortcutsService` e **não** entram em `all()` (as pontas não soam a mesma nota): quarta = corda vizinha mais aguda na **mesma casa** (**3ª→2ª: uma casa a mais**); quinta = corda vizinha mais aguda **duas casas à frente** (**3ª→2ª: três casas**). O spec confere 5 e 7 semitons em cada salto. Valem para a afinação padrão e espelham para canhotos como os demais diagramas de braço (RN-LES-08).
 - **RN-LES-08** — O Mapa do braço (aula 12, modal de ajuda de Shapes e cheat sheet de Notas no braço) não tem controle próprio: usa `dominantHand` da preferência global e o mesmo visual de braço dos shapes (casas 0–12, nome das cordas junto à pestana, naturais em destaque, sustenidos discretos, marcações do espelho). Canhoto espelha o braço.
 
 Catálogo atual:
@@ -123,10 +125,12 @@ Catálogo atual:
 | 13 | teoria | `intervalos` | Intervalos | intervals-table |
 | 14 | teoria | `tom-e-escala` | Tom e escala | tonic, scale-concept |
 | 15 | teoria | `intervalos-nas-escalas` | Intervalos nas escalas | scale-intervals, interval-shapes |
-| 16 | braço | `partindo-da-corda-solta` | Partindo da corda solta | fretboard-method, fret-12 |
-| 17 | braço | `casas-5-e-7` | Cordas vizinhas: casas 5 e 7 | fret-5, fret-7 |
-| 18 | braço | `oitavas-entre-cordas` | Oitavas entre cordas | octave-shapes |
-| 19 | braço | `notas-ancora` | Notas âncora | anchor-notes |
-| 20 | braço | `juntando-os-atalhos` | Juntando os atalhos | find-any-note |
+| 16 | teoria | `ciclo-das-quintas` | Ciclo das quintas | fifths-cycle, key-signatures |
+| 17 | teoria | `ciclo-das-quartas` | Ciclo das quartas | fourths-cycle, cycle-fretboard |
+| 18 | braço | `partindo-da-corda-solta` | Partindo da corda solta | fretboard-method, fret-12 |
+| 19 | braço | `casas-5-e-7` | Cordas vizinhas: casas 5 e 7 | fret-5, fret-7 |
+| 20 | braço | `oitavas-entre-cordas` | Oitavas entre cordas | octave-shapes |
+| 21 | braço | `notas-ancora` | Notas âncora | anchor-notes |
+| 22 | braço | `juntando-os-atalhos` | Juntando os atalhos | find-any-note |
 
 (Seções são os componentes `*-section`; o numeral reflete a ordem atual e muda se o catálogo mudar.)

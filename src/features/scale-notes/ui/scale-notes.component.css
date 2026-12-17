@@ -39,7 +39,7 @@
 
 .scale-note__name {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-accent);
     line-height: 1;
 }

@@ -123,7 +123,7 @@
 .preferences-sidebar__title {
     margin: 0 0 0.25rem;
     font-size: 1.15rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     background: linear-gradient(135deg, var(--color-accent-light), var(--color-accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

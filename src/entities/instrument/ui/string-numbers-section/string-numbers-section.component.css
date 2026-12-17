@@ -15,9 +15,9 @@
 
 .strings__num {
     fill: var(--color-accent-light);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     font-size: 10px;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     text-anchor: middle;
 }
 

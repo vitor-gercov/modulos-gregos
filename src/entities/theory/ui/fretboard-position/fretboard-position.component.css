@@ -77,12 +77,12 @@
     align-items: center;
     justify-content: center;
     background: var(--color-surface-tint);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }
 
 .neck__label-num {
     font-size: 0.75rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-text-muted);
 }
 
@@ -173,7 +173,7 @@
     background: var(--color-accent);
     color: white;
     font-size: 0.72rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     line-height: 1;
     box-shadow: 0 0 0 3px var(--color-accent-glow), 0 1px 3px var(--color-border-medium);
 }
@@ -190,13 +190,13 @@
 
 .neck__number {
     text-align: center;
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     font-size: 0.66rem;
     color: var(--color-text-muted);
 }
 
 .neck__number--target {
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-accent-light);
 }
 

@@ -44,7 +44,7 @@
 
 .neck__number {
     fill: var(--color-text-muted);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     font-size: 9px;
     text-anchor: middle;
 }

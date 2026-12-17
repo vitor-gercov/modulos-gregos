@@ -10,7 +10,7 @@
 
 .shapes__section-title {
     font-size: 0.65rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--color-text-subtle);

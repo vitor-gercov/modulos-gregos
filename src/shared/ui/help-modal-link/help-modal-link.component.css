@@ -13,7 +13,7 @@
     background: var(--color-accent-tint);
     color: var(--color-accent-hover);
     font-size: 0.82rem;
-    font-weight: 500;
+    font-weight: var(--font-weight);
     text-decoration: none;
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }

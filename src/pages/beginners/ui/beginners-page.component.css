@@ -1,7 +1,7 @@
 .beginners {
   max-width: 640px;
   margin: 0 auto;
-  padding: 0.5rem 0 1rem;
+  padding: 1.5rem 0 1rem;
 }
 
 .beginners__header {
@@ -18,4 +18,10 @@
   width: 6.5rem;
   height: auto;
   margin-top: 0.25rem;
+}
+
+@media screen and (min-width: 700px) {
+  .beginners {
+    padding-top: 2rem;
+  }
 }

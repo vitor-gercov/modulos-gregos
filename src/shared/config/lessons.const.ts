@@ -21,6 +21,8 @@ export const LESSON_SLUGS = {
     intervals: 'intervalos',
     toneAndScale: 'tom-e-escala',
     scaleIntervals: 'intervalos-nas-escalas',
+    fifthsCycle: 'ciclo-das-quintas',
+    fourthsCycle: 'ciclo-das-quartas',
     startFromOpen: 'partindo-da-corda-solta',
     fifthAndSeventh: 'casas-5-e-7',
     octaves: 'oitavas-entre-cordas',

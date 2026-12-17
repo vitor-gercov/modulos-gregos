@@ -26,15 +26,15 @@
 
 .tone-def__symbol {
     font-size: 1rem;
-    font-weight: 700;
+    font-weight: var(--font-weight);
     color: var(--color-accent-light);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     min-width: 2rem;
 }
 
 .tone-def__name {
     font-size: 0.82rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-text);
 }
 
@@ -48,5 +48,5 @@
 .tone-def__example {
     font-size: 0.72rem;
     color: var(--color-text-subtle);
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
 }

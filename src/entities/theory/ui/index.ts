@@ -18,3 +18,8 @@ export * from './fret-7-section/fret-7-section.component';
 export * from './octave-shapes-section/octave-shapes-section.component';
 export * from './anchor-notes-section/anchor-notes-section.component';
 export * from './find-any-note-section/find-any-note-section.component';
+export * from './cycle-diagram/cycle-diagram.component';
+export * from './fifths-cycle-section/fifths-cycle-section.component';
+export * from './key-signatures-section/key-signatures-section.component';
+export * from './fourths-cycle-section/fourths-cycle-section.component';
+export * from './cycle-fretboard-section/cycle-fretboard-section.component';

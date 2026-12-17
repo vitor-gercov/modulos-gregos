@@ -121,7 +121,7 @@
     background: color-mix(in srgb, var(--color-accent) 20%, var(--bg-surface));
     color: var(--color-accent-light);
     font-size: 0.72rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     line-height: 1;
     box-shadow: 0 1px 3px var(--color-border-medium);
 }
@@ -140,7 +140,7 @@
 
 .neck__number {
     text-align: center;
-    font-family: 'Roboto Mono', monospace;
+    font-family: var(--font-family);
     font-size: 0.68rem;
     color: var(--color-text-muted);
 }
