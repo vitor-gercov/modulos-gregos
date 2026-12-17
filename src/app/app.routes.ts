@@ -21,20 +21,21 @@ export const routes: Routes = [
         children: [
             {
                 path: LESSONS_ROUTE,
+                data: { hideFooterNav: true },
                 loadComponent: () =>
                     import('pages/beginners/ui/beginners-page.component').then(m => m.BeginnersPageComponent)
             },
             // Uma rota estática por categoria de aulas (prerenderizável, sem getPrerenderParams)
             ...Object.values(LESSON_CATEGORY_SLUGS).map(slug => ({
                 path: `${LESSONS_ROUTE}/${LESSON_CATEGORY_ROUTE}/${slug}`,
-                data: { slug },
+                data: { slug, hideFooterNav: true },
                 loadComponent: () =>
                     import('pages/beginner-category/ui/beginner-category-page.component').then(m => m.BeginnerCategoryPageComponent)
             })),
             // Uma rota estática por aula (prerenderizável, sem getPrerenderParams)
             ...Object.values(LESSON_SLUGS).map(slug => ({
                 path: `${LESSONS_ROUTE}/${slug}`,
-                data: { slug },
+                data: { slug, hideFooterNav: true },
                 loadComponent: () =>
                     import('pages/lesson/ui/lesson-page.component').then(m => m.LessonPageComponent)
             })),
