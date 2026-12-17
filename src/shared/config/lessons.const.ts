@@ -21,6 +21,8 @@ export const LESSON_SLUGS = {
     intervals: 'intervalos',
     toneAndScale: 'tom-e-escala',
     scaleIntervals: 'intervalos-nas-escalas',
+    chords: 'como-se-monta-um-acorde',
+    harmonicField: 'campo-harmonico-e-funcoes',
     fifthsCycle: 'ciclo-das-quintas',
     fourthsCycle: 'ciclo-das-quartas',
     startFromOpen: 'partindo-da-corda-solta',

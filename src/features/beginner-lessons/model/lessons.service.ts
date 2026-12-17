@@ -2,6 +2,9 @@ import { Injectable } from '@angular/core';
 import {
   AccidentalsSectionComponent,
   AnchorNotesSectionComponent,
+  ChordBuildingSectionComponent,
+  ChordProgressionsSectionComponent,
+  ChordTypesSectionComponent,
   CycleFretboardSectionComponent,
   FifthsCycleSectionComponent,
   Fret12SectionComponent,
@@ -12,8 +15,11 @@ import {
   FretboardMethodSectionComponent,
   FourthsCycleSectionComponent,
   FretsSemitonesSectionComponent,
+  HarmonicFieldSectionComponent,
+  HarmonicFunctionsSectionComponent,
   IntervalsTableSectionComponent,
   KeySignaturesSectionComponent,
+  MajorMinorSectionComponent,
   NaturalNotesSectionComponent,
   OctaveShapesSectionComponent,
   OpenStringsSectionComponent,
@@ -69,7 +75,7 @@ export class LessonsService {
       slug: LESSON_CATEGORY_SLUGS.theory,
       icon: 'treble-clef',
       title: 'Teoria musical',
-      description: 'Notas, tons e semitons, intervalos, escalas e os ciclos das quintas e das quartas.'
+      description: 'Notas, tons e semitons, intervalos, escalas, acordes, campo harmônico e os ciclos das quintas e das quartas.'
     },
     {
       id: 'fretboard',
@@ -243,6 +249,28 @@ export class LessonsService {
         'Cada escala é formada por um conjunto de intervalos a partir da tônica. ' +
         'Veja quais são e como encontrá-los no braço usando um shape de 3 cordas.',
       sections: [ScaleIntervalsSectionComponent, IntervalShapesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.chords,
+      group: 'theory',
+      icon: 'shapes',
+      title: 'Como se monta um acorde',
+      summary: 'Tríades, acorde maior e menor e os tipos de acorde',
+      intro:
+        'Antes de falar em harmonia, você precisa saber o que é um acorde. Veja como ele é montado a partir de uma escala, ' +
+        'o que diferencia o maior do menor e quais são os tipos de acorde mais usados.',
+      sections: [ChordBuildingSectionComponent, MajorMinorSectionComponent, ChordTypesSectionComponent]
+    },
+    {
+      slug: LESSON_SLUGS.harmonicField,
+      group: 'theory',
+      icon: 'treble-clef',
+      title: 'Campo harmônico e funções',
+      summary: 'Tônica, subdominante e dominante, e como combinar acordes para dar o clima',
+      intro:
+        'Os acordes de uma música não aparecem ao acaso: eles formam uma família, o campo harmônico, e cada um tem um papel. ' +
+        'Entenda tônica, subdominante e dominante e veja como combiná-los para criar o clima que você quer.',
+      sections: [HarmonicFieldSectionComponent, HarmonicFunctionsSectionComponent, ChordProgressionsSectionComponent]
     },
     {
       slug: LESSON_SLUGS.fifthsCycle,

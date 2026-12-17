@@ -44,6 +44,7 @@ export const routes: Routes = [
             },
             {
                 path: 'notas-no-braco',
+                data: { hideFooterNav: true },
                 loadComponent: () =>
                     import('pages/fretboard-notes/ui/fretboard-notes-page.component').then(m => m.FretboardNotesPageComponent)
             },

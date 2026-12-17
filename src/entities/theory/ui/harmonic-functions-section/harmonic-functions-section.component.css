@@ -1,0 +1,38 @@
+:host {
+    display: block;
+}
+
+.functions__subtitle {
+    margin-top: 1.25rem;
+}
+
+.functions__note {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+}
+
+.functions__feeling {
+    font-size: 0.72rem;
+    color: var(--color-text-subtle);
+}
+
+.functions__flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.functions__step {
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--color-accent-border);
+    border-radius: 2rem;
+    background: var(--color-accent-tint);
+    font-size: 0.78rem;
+    font-weight: var(--font-weight);
+    color: var(--color-accent-light);
+}
+
+.functions__arrow {
+    color: var(--color-text-subtle);
+}

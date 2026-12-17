@@ -1,0 +1,10 @@
+<ul class="chord-notes" role="list">
+    @for (note of notes(); track $index) {
+    <li class="chord-notes__note" [class.chord-notes__note--accent]="accent().includes($index)">
+        @if (labels()[$index]; as label) {
+        <span class="chord-notes__label">{{ label }}</span>
+        }
+        <span class="chord-notes__name">{{ note }}</span>
+    </li>
+    }
+</ul>

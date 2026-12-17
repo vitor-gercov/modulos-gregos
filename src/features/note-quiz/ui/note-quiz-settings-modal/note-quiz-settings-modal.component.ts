@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { HelpModalComponent } from 'shared/ui/help-modal/help-modal.component';
+import { QuizQuestionKind } from '../../model/note-quiz.model';
 import { NoteQuizSetupService } from '../../model/note-quiz-setup.service';
 import { NoteQuizService } from '../../model/note-quiz.service';
 
@@ -22,6 +23,12 @@ export class NoteQuizSettingsModalComponent {
   protected readonly chosenStrings = this.setup.chosenStrings;
   protected readonly chosenFrets = this.setup.chosenFrets;
   protected readonly recordsEnabled = this.setup.recordsEnabled;
+  protected readonly chosenKinds = this.setup.chosenKinds;
+  protected readonly kinds = inject(NoteQuizService).questionKinds;
+
+  protected isKindSelected(kind: QuizQuestionKind): boolean {
+    return this.setup.selectedKinds().has(kind);
+  }
 
   protected isStringSelected(id: string): boolean {
     return this.setup.selectedStringIds().has(id);

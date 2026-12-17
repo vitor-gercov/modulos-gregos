@@ -7,6 +7,8 @@
     <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos uma corda.</p>
     } @else if (!chosenFrets().length) {
     <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos uma casa.</p>
+    } @else if (!chosenKinds().length) {
+    <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um tipo de pergunta.</p>
     }
     <button type="button" class="btn btn--primary" [disabled]="!canStart()" (click)="start()">
       Começar
@@ -31,6 +33,16 @@
   </div>
   <p class="quiz__counter">Pergunta {{ index() + 1 }} de {{ questions().length }}</p>
 
+  @if (isPosition()) {
+  <h3 class="question">
+    Onde fica a nota <span class="text--accent">{{ label(current().answer) }}</span>
+    na corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>?
+  </h3>
+
+  <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
+    [pickable]="chosen() === null" [marks]="marks()" (fretPick)="pickFret($event)" />
+  <p class="pick-hint">Toque na casa onde essa nota soa.</p>
+  } @else {
   <h3 class="question">
     Corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>,
     casa <span class="text--accent">{{ current().fret }}</span>
@@ -47,6 +59,7 @@
     </button>
     }
   </div>
+  }
 
   <div class="answer-bar" [class.answer-bar--correct]="lastAnswer()?.correct === true"
     [class.answer-bar--wrong]="lastAnswer()?.correct === false">
@@ -55,7 +68,12 @@
       @if (result.correct) {
       <strong>Correto!</strong>
       } @else {
-      <strong>Incorreto.</strong> A resposta é {{ label(result.question.answer) }}.
+      <strong>Incorreto.</strong>
+      @if (result.question.kind === 'position') {
+      A nota {{ label(result.question.answer) }} fica na {{ fretsText(correctFrets()) }}.
+      } @else {
+      A resposta é {{ label(result.question.answer) }}.
+      }
       }
       }
     </p>
@@ -112,9 +130,15 @@
   <ul class="mistakes">
     @for (item of mistakes(); track $index) {
     <li class="mistakes__item">
+      @if (item.question.kind === 'position') {
+      Nota {{ label(item.question.answer) }} na corda {{ stringNumber(item.question.string.number) }}:
+      <strong>{{ fretsText(fretsOf(item.question)) }}</strong>
+      <span class="mistakes__chosen">(você tocou a {{ fretsText([item.chosenFret ?? 0]) }})</span>
+      } @else {
       Corda {{ stringNumber(item.question.string.number) }}, casa {{ item.question.fret }}:
       <strong>{{ label(item.question.answer) }}</strong>
       <span class="mistakes__chosen">(você respondeu {{ label(item.chosen) }})</span>
+      }
     </li>
     }
   </ul>

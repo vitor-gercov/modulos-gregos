@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { PreferencesService } from 'shared/lib/preferences.service';
 
 const FRET_COUNT = 13; // casas 0 (corda solta) a 12
@@ -13,10 +13,21 @@ export interface FretboardPositionString {
   label: string;
 }
 
+/** Marcação extra na corda marcada, usada para revelar o resultado de uma escolha feita no braço. */
+export interface FretboardPositionMark {
+  fret: number;
+  /** Nota mostrada na bolinha. */
+  note: string;
+  state: 'correct' | 'wrong';
+}
+
 /**
  * Braço com **uma** posição marcada (corda + casa), no mesmo visual dos shapes e do mapa do braço.
  * Serve de apoio visual aos exercícios de encontrar a nota: a marcação mostra "?" até que a nota seja
  * informada em `note`. Segue a mão da preferência global (canhoto espelha o braço).
+ *
+ * Também serve ao exercício inverso (achar a casa de uma nota): sem `fret`, com `pickable` as casas da corda
+ * marcada viram botões (`fretPick` emite a casa tocada) e `marks` revela acertos e erros depois da resposta.
  */
 @Component({
   selector: 'app-fretboard-position',
@@ -30,10 +41,17 @@ export class FretboardPositionComponent {
   readonly strings = input.required<readonly FretboardPositionString[]>();
   /** Índice, em `strings`, da corda marcada. */
   readonly stringIndex = input.required<number>();
-  /** Casa marcada (0 = corda solta). */
-  readonly fret = input.required<number>();
+  /** Casa marcada (0 = corda solta); `null` quando a pergunta é justamente achar a casa. */
+  readonly fret = input<number | null>(null);
   /** Nota a mostrar na marcação; `null` mantém o "?". */
   readonly note = input<string | null>(null);
+  /** As casas da corda marcada podem ser tocadas para responder. */
+  readonly pickable = input(false);
+  /** Casas reveladas (acerto/erro) na corda marcada. */
+  readonly marks = input<readonly FretboardPositionMark[]>([]);
+
+  /** Casa tocada pelo usuário (só com `pickable`). */
+  readonly fretPick = output<number>();
 
   readonly fretCount = FRET_COUNT;
   readonly mirrored = computed(() => this.preferences.dominantHand() === 'left_handed');
@@ -44,9 +62,12 @@ export class FretboardPositionComponent {
     return this.mirrored() ? frets.reverse() : frets;
   });
 
+  readonly marksByFret = computed(() => new Map(this.marks().map(mark => [mark.fret, mark])));
+
   readonly ariaLabel = computed(() => {
     const string = this.strings()[this.stringIndex()];
     const fret = this.fret();
+    if (fret === null) return `Braço com a corda ${string?.number ?? ''} em destaque`;
     return `Braço com a posição marcada: corda ${string?.number ?? ''}, ${fret === 0 ? 'corda solta' : 'casa ' + fret}`;
   });
 

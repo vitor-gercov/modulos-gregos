@@ -1,0 +1,55 @@
+<section>
+    <h3 class="modal-section-label">Cada acorde tem um papel</h3>
+    <p class="modal-intro-small">
+        Os 7 acordes do campo harmônico não são todos iguais: cada um tem uma <strong class="text--accent">função</strong>,
+        um papel na hora de contar a história da música. São três funções, e quase toda progressão é uma conversa
+        entre elas. Os exemplos abaixo estão em C.
+    </p>
+
+    <div class="info-grid info-grid--3">
+        @for (card of cards; track card.tag) {
+        <div class="info-card">
+            <span class="info-card__tag">{{ card.tag }} · {{ card.roman }}</span>
+            <h4 class="info-card__title">{{ card.title }}</h4>
+            <span class="functions__feeling">{{ card.feeling }}</span>
+            <p class="info-card__text">{{ card.text }}</p>
+            <p class="info-card__text"><strong>Principal:</strong> {{ card.main }}</p>
+            <p class="info-card__text"><strong>Substitutos:</strong> {{ card.substitutes }}</p>
+        </div>
+        }
+    </div>
+    <p class="modal-intro-small functions__note">
+        Os substitutos têm notas em comum com o acorde principal, então cumprem um papel parecido, mas com outra cor. O
+        vi, por exemplo, divide duas notas com o I e funciona como uma "tônica mais triste".
+    </p>
+
+    <h3 class="modal-section-label functions__subtitle">De onde vêm os nomes</h3>
+    <ul class="info-list">
+        <li class="info-list__item"><span class="info-list__term">Tônica</span><span>É a nota-base do tom (o 1º grau), a que dá nome a ele. O acorde construído sobre ela é o ponto de repouso.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Dominante</span><span>É a nota que fica uma <strong>quinta acima</strong> da tônica (o 5º grau). Ela "domina" o tom: é a que mais puxa de volta para a tônica.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Subdominante</span><span>É a nota <strong>uma quinta abaixo</strong> da tônica (<em>sub</em> = abaixo), o 4º grau. Descer uma quinta a partir do C leva ao F, que é também o que se alcança subindo uma quarta.</span></li>
+    </ul>
+
+    <h3 class="modal-section-label functions__subtitle">Por que o dominante pede a tônica</h3>
+    <p class="modal-intro-small">
+        O {{ dominantSeventh }} tem as notas {{ dominantSeventhNotes.join(', ') }}. As notas B e F ficam a
+        <strong class="text--accent">3 tons de distância</strong> (6 semitons, o chamado <em>trítono</em>), um intervalo
+        instável. Para resolver, o B sobe um semitom até o C e o F desce um semitom até o E, e as duas notas caem dentro
+        do acorde de {{ tonic }} ({{ tonicNotes.join(', ') }}). Essa "tensão que se desfaz" é a base da harmonia.
+    </p>
+
+    <h3 class="modal-section-label functions__subtitle">O caminho de volta para casa</h3>
+    <div class="functions__flow" aria-label="Tônica, subdominante, dominante e volta à tônica">
+        <span class="functions__step">Tônica</span>
+        <span class="functions__arrow" aria-hidden="true">→</span>
+        <span class="functions__step">Subdominante</span>
+        <span class="functions__arrow" aria-hidden="true">→</span>
+        <span class="functions__step">Dominante</span>
+        <span class="functions__arrow" aria-hidden="true">→</span>
+        <span class="functions__step">Tônica</span>
+    </div>
+    <p class="modal-intro-small functions__note">
+        É o roteiro mais comum: sai de casa, se afasta, cria tensão e volta. Dá para pular etapas (da tônica direto ao
+        dominante) ou ficar mais tempo em uma delas, e é aí que mora o "jeito" de cada música.
+    </p>
+</section>

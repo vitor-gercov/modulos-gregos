@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ALL_NOTES, GUITAR_STRINGS, Note } from 'entities/theory/model/fretboard.const';
-import { NoteOption, QuizAnswer, QuizQuestion, QuizString, QuizSummary } from './note-quiz.model';
+import { NoteOption, QuizAnswer, QuizQuestion, QuizQuestionKind, QuizString, QuizSummary } from './note-quiz.model';
 
 /**
  * Regras do quiz "Notas no braço": quais cordas existem, quais notas ficam em cada casa,
@@ -36,6 +36,12 @@ export class NoteQuizService {
     { note: 'G#', abc: 'G#/Ab' }
   ];
 
+  /** Tipos de pergunta selecionáveis na configuração, com o texto do botão e a explicação (RN-QZ-15). */
+  readonly questionKinds: readonly { kind: QuizQuestionKind; label: string; hint: string }[] = [
+    { kind: 'note', label: 'Descobrir a nota', hint: 'Mostramos uma posição no braço e você diz qual é a nota.' },
+    { kind: 'position', label: 'Descobrir a posição', hint: 'Dizemos a nota e a corda e você toca no braço onde ela fica.' }
+  ];
+
   /** Todas as cordas disponíveis (6), da mais aguda à mais grave. */
   readonly allStrings: readonly QuizString[] = this.stringsFor(GUITAR_STRINGS.length);
 
@@ -57,30 +63,48 @@ export class NoteQuizService {
     return this.noteOptions.find(option => option.note === note)?.abc ?? note;
   }
 
-  /** Sorteia perguntas sem repetir a mesma posição (corda + casa) na sessão, só nas cordas e casas escolhidas. */
+  /** Casas (0–12) da corda onde soa a nota: duas (0 e 12, 1 e 13…) só nas pontas, senão uma. */
+  fretsOfNote(string: QuizString, note: Note): number[] {
+    return this.allFrets.filter(fret => this.noteAt(string, fret) === note);
+  }
+
+  /**
+   * Sorteia perguntas só nas cordas e casas escolhidas, sem repetir na sessão: em `note`, a mesma posição
+   * (corda + casa); em `position`, a mesma corda + nota (casas 0 e 12 são a mesma nota). Com mais de um tipo
+   * em `kinds`, o tipo de cada posição sorteada é aleatório.
+   */
   generateQuestions(
     strings: readonly QuizString[],
     frets: readonly number[] = this.allFrets,
-    total = this.questionsPerSession
+    total = this.questionsPerSession,
+    kinds: readonly QuizQuestionKind[] = ['note']
   ): QuizQuestion[] {
-    if (!strings.length || !frets.length) return [];
-    const count = Math.min(total, strings.length * frets.length);
-    const seen = new Set<string>();
-    const questions: QuizQuestion[] = [];
-
-    while (questions.length < count) {
-      const string = strings[Math.floor(Math.random() * strings.length)];
-      const fret = frets[Math.floor(Math.random() * frets.length)];
-      const key = `${string.id}-${fret}`;
-      if (seen.has(key)) continue;
-      seen.add(key);
-      questions.push({ string, fret, answer: this.noteAt(string, fret) });
+    if (!strings.length || !frets.length || !kinds.length) return [];
+    const pool = new Map<string, QuizQuestion>();
+    for (const string of strings) {
+      for (const fret of frets) {
+        const kind = kinds[Math.floor(Math.random() * kinds.length)];
+        const answer = this.noteAt(string, fret);
+        const key = kind === 'note' ? `${string.id}-${fret}` : `${string.id}-${answer}`;
+        if (!pool.has(key)) pool.set(key, { kind, string, fret, answer });
+      }
     }
-    return questions;
+    const candidates = [...pool.values()];
+    for (let i = candidates.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
+    }
+    return candidates.slice(0, Math.min(total, candidates.length));
   }
 
   evaluate(question: QuizQuestion, chosen: Note, seconds: number): QuizAnswer {
     return { question, chosen, correct: chosen === question.answer, seconds };
+  }
+
+  /** Avalia o toque numa casa da corda da pergunta (tipo `position`): acerta qualquer casa com a nota pedida. */
+  evaluatePosition(question: QuizQuestion, fret: number, seconds: number): QuizAnswer {
+    const chosen = this.noteAt(question.string, fret);
+    return { question, chosen, chosenFret: fret, correct: chosen === question.answer, seconds };
   }
 
   summarize(answers: readonly QuizAnswer[]): QuizSummary {

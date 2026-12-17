@@ -1,0 +1,23 @@
+:host {
+    display: block;
+}
+
+.chord-building__subtitle {
+    margin-top: 1.25rem;
+}
+
+.chord-building__figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+}
+
+.chord-building__caption {
+    font-size: 0.72rem;
+    color: var(--color-text-subtle);
+}
+
+.chord-building__caption:not(:first-child) {
+    margin-top: 0.5rem;
+}

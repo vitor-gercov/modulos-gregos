@@ -1,6 +1,6 @@
 import { Component, computed, effect, inject, output, signal } from '@angular/core';
 import { Note } from 'entities/theory/model/fretboard.const';
-import { FretboardPositionComponent } from 'entities/theory/ui';
+import { FretboardPositionComponent, FretboardPositionMark } from 'entities/theory/ui';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { RecordBadgeComponent } from './record-badge/record-badge.component';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
@@ -35,6 +35,7 @@ export class NoteQuizComponent {
   protected readonly availableStrings = this.setup.availableStrings;
   protected readonly chosenStrings = this.setup.chosenStrings;
   protected readonly chosenFrets = this.setup.chosenFrets;
+  protected readonly chosenKinds = this.setup.chosenKinds;
   protected readonly canStart = this.setup.canStart;
 
   // ── Sessão ────────────────────────────────────────────────────
@@ -53,6 +54,27 @@ export class NoteQuizComponent {
   protected readonly currentStringIndex = computed(() =>
     this.availableStrings().findIndex(s => s.id === this.current().string.id)
   );
+  /** Perguntas "onde fica a nota?": a resposta é tocar numa casa do braço, não escolher uma nota (RN-QZ-15). */
+  protected readonly isPosition = computed(() => this.current().kind === 'position');
+  /** Casas da corda onde soa a nota pedida (só em `position`; 0 e 12 são a mesma nota). */
+  protected readonly correctFrets = computed(() => {
+    const question = this.current();
+    return question.kind === 'position' ? this.quiz.fretsOfNote(question.string, question.answer) : [];
+  });
+  /** Depois de responder, o braço revela as casas certas e, se errou, a casa tocada. */
+  protected readonly marks = computed<FretboardPositionMark[]>(() => {
+    const last = this.lastAnswer();
+    if (!last || last.question.kind !== 'position') return [];
+    const marks: FretboardPositionMark[] = this.correctFrets().map(fret => ({
+      fret,
+      note: last.question.answer,
+      state: 'correct'
+    }));
+    if (!last.correct && last.chosenFret !== undefined) {
+      marks.push({ fret: last.chosenFret, note: last.chosen, state: 'wrong' });
+    }
+    return marks;
+  });
   protected readonly isLast = computed(() => this.index() === this.questions().length - 1);
   protected readonly progress = computed(() => {
     const total = this.questions().length;
@@ -72,7 +94,9 @@ export class NoteQuizComponent {
 
   protected start(): void {
     if (!this.canStart()) return;
-    this.questions.set(this.quiz.generateQuestions(this.chosenStrings(), this.chosenFrets()));
+    this.questions.set(
+      this.quiz.generateQuestions(this.chosenStrings(), this.chosenFrets(), this.quiz.questionsPerSession, this.setup.chosenKinds())
+    );
     this.index.set(0);
     this.answers.set([]);
     this.chosen.set(null);
@@ -88,6 +112,15 @@ export class NoteQuizComponent {
     const question = this.current();
     this.answers.update(list => [...list, this.quiz.evaluate(question, note, seconds)]);
     this.chosen.set(note);
+  }
+
+  /** Toque numa casa da corda da pergunta (tipo `position`). */
+  protected pickFret(fret: number): void {
+    if (this.chosen() || !this.isPosition()) return;
+    const seconds = (performance.now() - this.shownAt) / 1000;
+    const result = this.quiz.evaluatePosition(this.current(), fret, seconds);
+    this.answers.update(list => [...list, result]);
+    this.chosen.set(result.chosen);
   }
 
   protected next(): void {
@@ -120,6 +153,17 @@ export class NoteQuizComponent {
 
   protected label(note: Note): string {
     return this.quiz.noteLabel(note);
+  }
+
+  /** Casas certas de uma pergunta `position` (para a lista de erros no resultado). */
+  protected fretsOf(question: QuizQuestion): number[] {
+    return this.quiz.fretsOfNote(question.string, question.answer);
+  }
+
+  /** "casa 5", "casas 0 e 12"; a casa 0 é a corda solta. */
+  protected fretsText(frets: readonly number[]): string {
+    const text = frets.map(fret => (fret === 0 ? '0 (solta)' : String(fret)));
+    return frets.length === 1 ? `casa ${text[0]}` : `casas ${text.join(' e ')}`;
   }
 
   protected formatSeconds(value: number): string {

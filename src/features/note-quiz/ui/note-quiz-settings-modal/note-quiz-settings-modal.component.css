@@ -75,6 +75,16 @@
   transition: all 0.18s ease;
 }
 
+.settings__modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+
+.pill--wide {
+  padding: 0.55rem 0.75rem;
+}
+
 .pill:hover {
   border-color: var(--color-accent-border-strong);
   color: var(--color-text);

@@ -1,4 +1,5 @@
-<div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="fretCount" role="img" [attr.aria-label]="ariaLabel()">
+<div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="fretCount" [attr.role]="pickable() ? 'group' : 'img'"
+    [attr.aria-label]="ariaLabel()">
     <div class="neck__board">
         <div class="neck__grid neck__inlays" aria-hidden="true">
             <span class="neck__label-space"></span>
@@ -17,8 +18,17 @@
             @for (cell of frets(); track cell) {
             <span class="neck__cell" [class.neck__cell--open]="cell === 0"
                 [class.neck__cell--last]="cell === fretCount - 1">
-                @if (i === stringIndex() && cell === fret()) {
+                @if (i === stringIndex()) {
+                @let mark = marksByFret().get(cell);
+                @if (cell === fret()) {
                 <span class="neck__marker" [class.neck__marker--revealed]="note() !== null">{{ note() ?? '?' }}</span>
+                } @else if (mark) {
+                <span class="neck__marker neck__marker--revealed" [class.neck__marker--correct]="mark.state === 'correct'"
+                    [class.neck__marker--wrong]="mark.state === 'wrong'">{{ mark.note }}</span>
+                } @else if (pickable()) {
+                <button type="button" class="neck__pick" [attr.aria-label]="cell === 0 ? 'Corda solta' : 'Casa ' + cell"
+                    (click)="fretPick.emit(cell)"></button>
+                }
                 }
             </span>
             }

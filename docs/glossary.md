@@ -41,3 +41,14 @@ last_verified: 2026-12-17
 | Ciclo das quartas | O mesmo círculo lido no sentido anti-horário: quarta justa (5 semitons) a cada passo | `CycleService.fourths()` |
 | Armadura de clave | Sustenidos ou bemóis fixos de uma tonalidade (+1 por passo no círculo) | `CycleKey.signatures` |
 | Relativa menor | Tonalidade menor com as mesmas notas do tom maior; começa 3 semitons abaixo da tônica (C ↔ Am) | `CycleKey.minors` |
+| Acorde | Três ou mais notas tocadas ao mesmo tempo | `ChordService.notes()` |
+| Tríade | Acorde de 3 notas: 1ª, 3ª e 5ª de uma escala maior (ou equivalente), empilhadas em terças | `ChordService` |
+| Terça maior / menor | Nota 4 / 3 semitons acima da tônica; decide se o acorde é maior ou menor | `ChordTone.semitones` |
+| Tipo de acorde (fórmula) | Receita de graus que vale para qualquer tônica (maior `1 3 5`, menor `1 ♭3 5`, `7`, `maj7`…) | `ChordType`, `ChordService.types()` |
+| Power chord | Acorde só com tônica e quinta (cifra `5`), sem terça | `ChordTypeId` `power` |
+| Grau | Posição de uma nota na escala (1º, 2º… 7º) e, por extensão, do acorde construído sobre ela; escrito em numeral romano (I, ii, V…) | `FieldDegree.degree`, `.roman` |
+| Campo harmônico | Os 7 acordes que nascem de uma escala maior, um por grau (em C: C Dm Em F G Am Bdim) | `ChordService.harmonicField()` |
+| Função harmônica | Papel do acorde no tom: tônica (repouso), subdominante (afastamento) ou dominante (tensão) | `HarmonicFunction` |
+| Dominante / subdominante | Acordes do 5º grau (uma quinta acima da tônica) e do 4º grau (uma quinta abaixo, ou uma quarta acima) | `FieldDegree.function` |
+| Progressão | Sequência de acordes, em geral escrita em graus para valer em qualquer tom (I–V–vi–IV) | `ChordService.progression()` |
+| Trítono | Intervalo de 6 semitons (3 tons); forma a tensão do acorde dominante com sétima | — (aula "Campo harmônico e funções") |

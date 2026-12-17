@@ -1,0 +1,44 @@
+<section>
+    <h3 class="modal-section-label">O campo harmônico</h3>
+    <p class="modal-intro-small">
+        Se você montar uma tríade <strong class="text--accent">sobre cada nota de uma escala maior</strong>, usando só as
+        notas da própria escala, aparecem 7 acordes que combinam entre si. Esse conjunto é o
+        <strong class="text--accent">campo harmônico</strong> do tom: a "família" de acordes que pertence a ele. Os
+        acordes de uma música em C quase sempre saem dessa família.
+    </p>
+
+    <ol class="field" aria-label="Campo harmônico de C maior">
+        <li class="field__header" aria-hidden="true">
+            <span>Grau</span><span>Tríade</span><span>Notas</span><span>Com sétima</span>
+        </li>
+        @for (degree of field; track degree.degree) {
+        <li class="field__row" [class.field__row--main]="degree.main">
+            <span class="field__roman">{{ degree.roman }}</span>
+            <span class="field__chord">{{ degree.triad }}</span>
+            <span class="field__notes">{{ degree.triadNotes.join(' ') }}</span>
+            <span class="field__seventh">{{ degree.seventh }}</span>
+        </li>
+        }
+    </ol>
+    <p class="modal-intro-small field__legend">
+        Escala usada: {{ scale.join(' ') }}. Os acordes em destaque (I, IV e V) são os principais do tom.
+    </p>
+
+    <h3 class="modal-section-label field__subtitle">Como ler os números romanos</h3>
+    <ul class="info-list">
+        <li class="info-list__item"><span class="info-list__term">I, IV, V</span><span>Maiúsculo: acorde <strong>maior</strong>.</span></li>
+        <li class="info-list__item"><span class="info-list__term">ii, iii, vi</span><span>Minúsculo: acorde <strong>menor</strong>.</span></li>
+        <li class="info-list__item"><span class="info-list__term">vii°</span><span>Minúsculo com círculo: acorde <strong>diminuto</strong>.</span></li>
+    </ul>
+
+    <h3 class="modal-section-label field__subtitle">O padrão vale para qualquer tom</h3>
+    <div class="info-card">
+        <span class="info-card__tag">Macete</span>
+        <p class="info-card__text">
+            Em todo tom maior a ordem é a mesma:
+            <strong>maior, menor, menor, maior, maior, menor, diminuto</strong>. Isso acontece porque os intervalos da
+            escala maior são sempre os mesmos, só muda a tônica. Por isso músicos falam em graus (I, IV, V…) e não em
+            nomes de acordes: o "I – IV – V" em C é C – F – G, em G é G – C – D, e assim por diante.
+        </p>
+    </div>
+</section>

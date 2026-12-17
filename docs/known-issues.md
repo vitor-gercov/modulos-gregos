@@ -2,7 +2,7 @@
 title: Problemas conhecidos, dívidas e armadilhas
 scope: O que parece errado mas é intencional, o que está de fato defasado e o que não deve ser "consertado" sem confirmar
 read_when: Antes de remover código aparentemente morto, ao ver algo estranho, ou ao planejar refatoração
-last_verified: 2026-12-16
+last_verified: 2026-12-17
 ---
 
 # Problemas conhecidos
@@ -25,14 +25,14 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 ## Build, tema e configuração
 
 - **`src/styles.css` tem `@use '@angular/material' as mat;`**, mas `@angular/material` **não está** em `package.json` nem em `node_modules` (só `@angular/cdk`), e `mat` não é usado. O target `test` do `angular.json` também referencia `@angular/material/prebuilt-themes/cyan-orange.css`. Pode quebrar em instalação limpa. **A confirmar** antes de mexer (remoção provavelmente segura). O `<body>` ainda tem a classe `mat-typography`.
-- **Cores hardcoded (exceções à regra de tokens):** `ThemeService` e o script inline de `index.html` repetem `#1c1c1c`/`#f5f5f5` (fundo anti-flash, devem acompanhar `--bg-base`); `note-quiz.component.css` define `--quiz-correct`/`--quiz-wrong` com hex; `metronome.component.css` usa `#fff` em três pontos.
+- **Cores hardcoded (exceções à regra de tokens):** `ThemeService` e o script inline de `index.html` repetem `#1c1c1c`/`#f5f5f5` (fundo anti-flash, devem acompanhar `--bg-base`); `note-quiz.component.css` define `--quiz-correct`/`--quiz-wrong` com hex (e `fretboard-position.component.css` repete o mesmo verde/vermelho em `--position-correct`/`--position-wrong`; não há token de acerto/erro); `metronome.component.css` usa `#fff` em três pontos.
 - **`dist/` e `.angular/` ficam defasados:** `dist/.../prerendered-routes.json` lista só `/` e `/metronomo`, mas o prerender atual cobre todas as rotas estáticas (`**`). Confie em `src/`. Existe também `dist/_render/` (SVGs soltos de renderização).
 - **README.md** descrevia o Angular CLI genérico (19); foi substituído, mas o projeto roda Angular 20.
 - O build completo pode não rodar fora do Windows (esbuild em `node_modules`); `tsc`/`ngc` funcionam.
 
 ## Testes
 
-- Só existem specs "should create" (boilerplate do CLI) e alguns `describe` estão desatualizados (`ModuloComponent` em `shape.component.spec.ts`, `ModulosGregosComponent` em `shapes.component.spec.ts`); `app.component.spec.ts` verifica título/"render title" do template original. Não há testes de transposição, CAGED, quiz nem metrônomo.
+- Só existem specs "should create" (boilerplate do CLI) e alguns `describe` estão desatualizados (`ModuloComponent` em `shape.component.spec.ts`, `ModulosGregosComponent` em `shapes.component.spec.ts`); `app.component.spec.ts` verifica título/"render title" do template original. Não há testes de transposição, CAGED nem metrônomo; do quiz só há o spec de `NoteQuizService` (sorteio de perguntas e avaliação por posição, escrito mas ainda não rodado no Karma).
 
 ## Armadilhas de implementação
 

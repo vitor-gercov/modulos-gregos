@@ -50,7 +50,7 @@ src/
 │   ├── app.routes.ts                      # rotas (ver abaixo)
 │   ├── app.routes.server.ts               # RenderMode.Prerender para '**'
 │   ├── app.config.ts / app.config.server.ts
-│   └── layouts/tools-layout.component.ts  # <router-outlet/> + <app-footer-nav/> (barra inferior só nas sessões)
+│   └── layouts/tools-layout.component.ts  # <router-outlet/> + <app-footer-nav/> (barra inferior só nas sessões; `data.hideFooterNav` na rota a esconde, ex.: `/notas-no-braco`)
 ├── pages/
 │   ├── home/ui/                           # hub de cards (array `cards` no componente); mascote Plick acenando (`plick-waving.svg`) e o título como balão de fala (`appSpeechBubble`)
 │   ├── beginners/ui/                      # Leituras: escolha da categoria de aulas; Plick lendo (`plick-reading.svg`) abaixo do título, com o subtítulo como balão de fala (`appSpeechBubble`)
@@ -79,12 +79,14 @@ src/
 │   │   ├── ui/shape.component.*           #   diagrama de um shape (braço em CSS grid: trastes, cordas, notas e número das casas; inputs `mirror`, `showFretNumbers`, `alignTop` para shapes de exemplo)
 │   │   └── ui/interval-shapes-section/    #   seção da aula 15: shapes maior/menor em intervalos, desenhados com app-shape
 │   ├── theory/                            # conteúdo didático de teoria (fonte única dos textos)
-│   │   ├── model/{fretboard.const,intervals.const,fretboard-shortcuts.model,cycle.model}.ts
+│   │   ├── model/{fretboard.const,intervals.const,fretboard-shortcuts.model,cycle.model,chord.model}.ts
 │   │   ├── lib/fretboard-shortcuts.service.ts  #   ★ atalhos "se achando no braço" (catálogo + nota de cada posição, afinação padrão, saltos de quarta/quinta) + spec
 │   │   ├── lib/cycle.service.ts           #   ★ ciclo das quintas/quartas (12 tonalidades, armaduras, relativas menores) + spec
-│   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 18–22 e saltos de quarta/quinta das aulas 16–17)
-│   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 16–17)
-│   │   └── ui/*-section/                  #   22 seções reutilizáveis + index.ts
+│   │   ├── lib/chord.service.ts           #   ★ acordes (fórmulas, notas soletradas por letra), campo harmônico maior e progressões por graus + spec
+│   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 20–24 e saltos de quarta/quinta das aulas 18–19)
+│   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)
+│   │   ├── ui/chord-notes/                #   fileira de notas de um acorde/escala com o grau em cima (`notes`, `labels`, `accent`); usada nas aulas 16–17
+│   │   └── ui/*-section/                  #   28 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble}

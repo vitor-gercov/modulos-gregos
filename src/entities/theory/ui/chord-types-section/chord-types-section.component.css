@@ -1,0 +1,12 @@
+:host {
+    display: block;
+}
+
+.chord-types__subtitle {
+    margin-top: 1.25rem;
+}
+
+.chord-types__formula {
+    font-size: 0.72rem;
+    color: var(--color-text-subtle);
+}

@@ -2,10 +2,28 @@
   label="Configurações"
   triggerIcon="settings"
   [iconOnly]="true"
-  ariaLabel="Configurar cordas e casas do exercício"
+  ariaLabel="Configurar o exercício"
   title="Configurações"
-  subtitle="Escolha as cordas e as casas que quer treinar">
+  subtitle="Escolha o tipo de pergunta, as cordas e as casas que quer treinar">
   <section class="settings">
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Tipo de pergunta</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllKinds()">
+        {{ setup.allKindsSelected() ? 'Limpar' : 'Selecionar todas' }}
+      </button>
+    </div>
+    <div class="settings__modes" role="group" aria-label="Tipo de pergunta">
+      @for (option of kinds; track option.kind) {
+      <button type="button" class="pill pill--wide" [class.pill--active]="isKindSelected(option.kind)"
+        [attr.aria-pressed]="isKindSelected(option.kind)" (click)="setup.toggleKind(option.kind)">
+        {{ option.label }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">
+      Na nota, mostramos uma posição e você diz qual é. Na posição, dizemos a nota e a corda e você toca no braço onde
+      ela fica. Com os dois marcados, cada pergunta sorteia um tipo.
+    </p>
     <div class="settings__group-head">
       <h3 class="settings__subheading">Cordas</h3>
       <button type="button" class="link-btn" (click)="setup.toggleAllStrings()">
@@ -40,7 +58,12 @@
       </button>
       }
     </div>
-    <p class="settings__note">A casa 0 é a corda solta.</p>
+    <p class="settings__note">
+      A casa 0 é a corda solta.
+      @if (isKindSelected('position')) {
+      Nas perguntas de posição, as casas escolhidas definem quais notas serão pedidas; você pode tocar em qualquer casa da corda.
+      }
+    </p>
 
     @if (recordsEnabled()) {
     <div class="egg" role="status">
@@ -52,7 +75,7 @@
       </svg>
       <div class="egg__text">
         <strong class="egg__title">Easter egg encontrado!</strong>
-        <span class="egg__desc">Com tudo ligado, os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.</span>
+        <span class="egg__desc">Com tudo ligado (todas as cordas, todas as casas e os dois tipos de pergunta), os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.</span>
       </div>
       <span class="egg__spark egg__spark--a" aria-hidden="true"></span>
       <span class="egg__spark egg__spark--b" aria-hidden="true"></span>
@@ -64,6 +87,8 @@
     <p class="settings__warn" role="status">Selecione ao menos uma corda.</p>
     } @else if (!chosenFrets().length) {
     <p class="settings__warn" role="status">Selecione ao menos uma casa.</p>
+    } @else if (!chosenKinds().length) {
+    <p class="settings__warn" role="status">Selecione ao menos um tipo de pergunta.</p>
     }
   </section>
 </app-help-modal>

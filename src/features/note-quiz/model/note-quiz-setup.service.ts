@@ -1,6 +1,7 @@
 import { Injectable, PLATFORM_ID, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { PreferencesService } from 'shared/lib/preferences.service';
+import { QuizQuestionKind } from './note-quiz.model';
 import { NoteQuizService } from './note-quiz.service';
 
 const STORAGE_KEY = 'note-quiz-setup';
@@ -29,11 +30,20 @@ export class NoteQuizSetupService {
   readonly chosenFrets = computed(() => this.quiz.allFrets.filter(fret => this.selectedFrets().has(fret)));
   readonly allStringsSelected = computed(() => this.chosenStrings().length === this.availableStrings().length);
   readonly allFretsSelected = computed(() => this.chosenFrets().length === this.quiz.allFrets.length);
-  /** Só dá para começar com ao menos uma corda e uma casa (RN-QZ-04). */
-  readonly canStart = computed(() => this.chosenStrings().length > 0 && this.chosenFrets().length > 0);
+  readonly chosenKinds = computed(() => this.quiz.questionKinds.map(k => k.kind).filter(kind => this.selectedKinds().has(kind)));
+  readonly allKindsSelected = computed(() => this.chosenKinds().length === this.quiz.questionKinds.length);
+  /** Só dá para começar com ao menos uma corda, uma casa e um tipo de pergunta (RN-QZ-04, RN-QZ-15). */
+  readonly canStart = computed(
+    () => this.chosenStrings().length > 0 && this.chosenFrets().length > 0 && this.chosenKinds().length > 0
+  );
 
-  /** Easter egg: recordes só aparecem e são registrados com todas as cordas em uso e todas as casas ativas (RN-QZ-14). */
-  readonly recordsEnabled = computed(() => this.allStringsSelected() && this.allFretsSelected());
+  /** Easter egg: recordes só aparecem e são registrados com todas as cordas em uso, todas as casas e todos os tipos de pergunta ativos (RN-QZ-14). */
+  readonly recordsEnabled = computed(
+    () => this.allStringsSelected() && this.allFretsSelected() && this.allKindsSelected()
+  );
+
+  /** Tipos de pergunta selecionados (RN-QZ-15); inicialmente só o original: ver a posição e dizer a nota. */
+  readonly selectedKinds = signal<ReadonlySet<QuizQuestionKind>>(new Set<QuizQuestionKind>(['note']));
 
   /** Só persiste depois de ler o que já estava salvo (evita sobrescrever com o padrão). */
   private readonly restored = signal(false);
@@ -48,8 +58,23 @@ export class NoteQuizSetupService {
     effect(() => {
       const stringIds = [...this.selectedStringIds()];
       const frets = [...this.selectedFrets()];
-      if (this.isBrowser && this.restored()) this.save({ stringIds, frets });
+      const kinds = [...this.selectedKinds()];
+      if (this.isBrowser && this.restored()) this.save({ stringIds, frets, kinds });
     });
+  }
+
+  toggleKind(kind: QuizQuestionKind): void {
+    this.selectedKinds.update(current => {
+      const next = new Set(current);
+      if (next.has(kind)) next.delete(kind);
+      else next.add(kind);
+      return next;
+    });
+  }
+
+  /** Seleciona todos os tipos de pergunta; se já estão todos marcados, limpa a seleção. */
+  toggleAllKinds(): void {
+    this.selectedKinds.set(this.allKindsSelected() ? new Set() : new Set(this.quiz.questionKinds.map(k => k.kind)));
   }
 
   toggleString(id: string): void {
@@ -93,7 +118,7 @@ export class NoteQuizSetupService {
     try {
       const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
       if (typeof stored !== 'object' || stored === null) return;
-      const { stringIds, frets } = stored as Record<string, unknown>;
+      const { stringIds, frets, kinds } = stored as Record<string, unknown>;
       const validStrings = new Set(this.quiz.allStrings.map(s => s.id));
       const validFrets = new Set(this.quiz.allFrets);
       if (Array.isArray(stringIds)) {
@@ -102,12 +127,16 @@ export class NoteQuizSetupService {
       if (Array.isArray(frets)) {
         this.selectedFrets.set(new Set(frets.filter(fret => validFrets.has(fret))));
       }
+      if (Array.isArray(kinds)) {
+        const validKinds = new Set<unknown>(this.quiz.questionKinds.map(k => k.kind));
+        this.selectedKinds.set(new Set(kinds.filter(kind => validKinds.has(kind))));
+      }
     } catch {
       // armazenamento indisponível ou JSON inválido: mantém os padrões
     }
   }
 
-  private save(setup: { stringIds: string[]; frets: number[] }): void {
+  private save(setup: { stringIds: string[]; frets: number[]; kinds: QuizQuestionKind[] }): void {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(setup));
     } catch {

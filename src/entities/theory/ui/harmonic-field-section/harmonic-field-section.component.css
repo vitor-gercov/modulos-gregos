@@ -1,0 +1,67 @@
+:host {
+    display: block;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.field__header,
+.field__row {
+    display: grid;
+    grid-template-columns: 3rem 4.5rem 1fr auto;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.78rem;
+}
+
+.field__header {
+    padding-top: 0;
+    padding-bottom: 0;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-subtle);
+}
+
+.field__row {
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    background: var(--color-surface-tint);
+    color: var(--color-text-muted);
+}
+
+.field__row--main {
+    border-color: var(--color-accent-border);
+    background: var(--color-accent-tint);
+}
+
+.field__roman {
+    font-weight: var(--font-weight);
+    color: var(--color-accent-light);
+}
+
+.field__chord {
+    font-size: 0.9rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text);
+}
+
+.field__seventh {
+    text-align: right;
+}
+
+.field__legend {
+    margin-top: 0.6rem;
+    margin-bottom: 0;
+}
+
+.field__subtitle {
+    margin-top: 1.25rem;
+}
