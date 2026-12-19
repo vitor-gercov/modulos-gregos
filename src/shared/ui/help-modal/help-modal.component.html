@@ -31,6 +31,9 @@
         </div>
         <div class="help-modal__body">
             <ng-content />
+            @if (lessonPath(); as path) {
+                <app-help-modal-link [path]="path" (click)="close()" />
+            }
         </div>
     </div>
 </dialog>

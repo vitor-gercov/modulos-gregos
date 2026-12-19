@@ -6,12 +6,11 @@ const CHROMATIC_FLATS  = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 
 
 const FLAT_KEYS = new Set(['F', 'Bb', 'Eb', 'Ab', 'Db', 'Gb', 'Cb']);
 
-// Correções enarmônicas por tonalidade: notas que devem ser soletradas diferente
-// do padrão cromático para respeitar a regra de uma nota por nome de letra.
-// Ex: F# maior usa E# (enarmônico de F) como 7ª maior, não F natural.
-const ENHARMONIC_CORRECTIONS: Record<string, Record<string, string>> = {
-    'F#': { 'F': 'E#' },
-};
+const LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+/** Altura (0–11) de cada nota natural, na mesma ordem de `LETTERS`. */
+const NATURAL_PITCH = [0, 2, 4, 5, 7, 9, 11];
+/** Distância, em semitons, de cada grau da escala maior até a tônica. */
+const MAJOR_SCALE = [0, 2, 4, 5, 7, 9, 11];
 
 export const ALL_KEYS = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
 
@@ -31,6 +30,25 @@ export class TranspositionService {
     private semitoneToNote(semitone: number, preferFlat: boolean): string {
         const normalized = ((semitone % 12) + 12) % 12;
         return preferFlat ? CHROMATIC_FLATS[normalized] : CHROMATIC_SHARPS[normalized];
+    }
+
+    /**
+     * Soletra uma nota da escala maior de `tonic` com a letra certa para o grau (uma letra por grau),
+     * como na armadura de clave. Ex.: o 7º grau de F# é E#, não F; o 4º grau de Db é Gb, não F#.
+     * Devolve `null` se a distância não cai num grau da escala maior (ex.: a blue note da Penta Blues).
+     */
+    private spellMajorDegree(tonic: string, distance: number): string | null {
+        const degree = MAJOR_SCALE.indexOf(distance);
+        const tonicLetter = LETTERS.indexOf(tonic[0]);
+        const tonicPitch = this.noteToSemitone(tonic);
+        if (degree === -1 || tonicLetter === -1 || tonicPitch === -1) return null;
+
+        const letterIndex = (tonicLetter + degree) % 7;
+        const pitch = (tonicPitch + distance) % 12;
+        // Acidente necessário para chegar à altura desejada a partir da letra (−6 a +5 semitons).
+        const accidental = ((pitch - NATURAL_PITCH[letterIndex] + 18) % 12) - 6;
+        const symbol = accidental > 0 ? '#'.repeat(accidental) : 'b'.repeat(-accidental);
+        return LETTERS[letterIndex] + symbol;
     }
 
     semitoneDistance(from: string, to: string): number {
@@ -62,7 +80,6 @@ export class TranspositionService {
     transposeShapes(shapes: Shape[], targetKey: string): Shape[] {
         const semitones = this.noteToSemitone(targetKey);
         const preferFlat = FLAT_KEYS.has(targetKey);
-        const corrections = ENHARMONIC_CORRECTIONS[targetKey] ?? {};
 
         if (semitones === 0) return shapes;
 
@@ -74,8 +91,9 @@ export class TranspositionService {
                     guitarString: gs.guitarString,
                     notes: gs.notes.map(note => {
                         if (!note) return note;
-                        const transposed = this.transposeNote(note, semitones, preferFlat);
-                        return corrections[transposed] ?? transposed;
+                        // Os shapes são escritos em C: a distância até a tônica é a própria altura da nota.
+                        const spelled = this.spellMajorDegree(targetKey, this.noteToSemitone(note));
+                        return spelled ?? this.transposeNote(note, semitones, preferFlat);
                     })
                 }))
             )

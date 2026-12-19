@@ -13,7 +13,7 @@ export class ReadingShapesSectionComponent {
   private readonly preferences = inject(PreferencesService);
 
   protected readonly tonic = 'C';
-  protected readonly isLeft = computed(() => this.preferences.dominantHand() === 'left_handed');
+  protected readonly isLeft = this.preferences.isLeftHanded;
   /** Diagrama no sentido da mão escolhida: espelhado para canhotos. */
   protected readonly shape = computed(() => new CAGED('major', this.preferences.dominantHand()).shapes[0]);
   /** Sentido de leitura das colunas (traste mais perto da cabeça → mais perto do corpo). */

@@ -4,10 +4,11 @@ import { RouterLink } from '@angular/router';
 import { LESSONS_PATH, lessonCategoryPath, lessonPath } from 'shared/config';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { LessonsService } from 'features/beginner-lessons/model/lessons.service';
+import { LessonMiniQuizComponent } from './lesson-mini-quiz/lesson-mini-quiz.component';
 
 @Component({
   selector: 'app-lesson-page',
-  imports: [NgComponentOutlet, RouterLink, SectionTitleDirective],
+  imports: [NgComponentOutlet, RouterLink, SectionTitleDirective, LessonMiniQuizComponent],
   templateUrl: './lesson-page.component.html',
   styleUrl: './lesson-page.component.css'
 })

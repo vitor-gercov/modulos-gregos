@@ -10,7 +10,7 @@
         <select class="select-input" name="scale" id="scale_select" [ngModel]="state.scaleSelected()"
             (ngModelChange)="state.scaleSelected.set($event)">
             <option value="major">Maior</option>
-            <option value="penta">Penta</option>
+            <option value="penta">Pentatônica</option>
             <option value="penta_blues">Penta Blues</option>
         </select>
     </section>
@@ -26,7 +26,7 @@
                 <input class="radio-option__input" type="radio" id="penta_radio" name="scale" value="penta"
                     [ngModel]="state.scaleSelected()" (ngModelChange)="state.scaleSelected.set($event)">
                 <label class="radio-option__label" for="penta_radio"
-                    [class.radio-option__label--active]="state.scaleSelected() === 'penta'">Penta</label>
+                    [class.radio-option__label--active]="state.scaleSelected() === 'penta'">Pentatônica</label>
             </span>
             <span class="radio-option">
                 <input class="radio-option__input" type="radio" id="penta_blues_radio" name="scale" value="penta_blues"

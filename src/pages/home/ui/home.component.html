@@ -7,37 +7,15 @@
   <ul class="home__grid">
     @for (card of cards; track card.title) {
     <li class="home__item">
-      @if (card.path) {
-      <a class="home-card" [routerLink]="card.path">
-        <ng-container *ngTemplateOutlet="content; context: { $implicit: card }" />
-      </a>
-      } @else {
-      <div class="home-card home-card--disabled" aria-disabled="true">
-        <ng-container *ngTemplateOutlet="content; context: { $implicit: card }" />
-      </div>
-      }
+      <app-nav-card
+        variant="tile"
+        [headingLevel]="3"
+        [link]="card.path"
+        [icon]="card.icon"
+        [title]="card.title"
+        [description]="card.description"
+        [badge]="card.path ? undefined : 'Em breve'" />
     </li>
     }
   </ul>
 </section>
-
-<ng-template #content let-card>
-  <span class="home-card__icon-wrap">
-    <app-icon class="home-card__icon" [name]="card.icon" />
-  </span>
-
-  <span class="home-card__body">
-    <h3 class="home-card__title">{{ card.title }}</h3>
-    @if (!card.path) {
-    <span class="home-card__badge">Em breve</span>
-    }
-    <p class="home-card__description">{{ card.description }}</p>
-  </span>
-
-  @if (card.path) {
-  <svg class="home-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <path d="M9 6l6 6-6 6" />
-  </svg>
-  }
-</ng-template>

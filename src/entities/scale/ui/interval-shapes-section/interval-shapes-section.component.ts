@@ -15,7 +15,7 @@ const STRING_LABELS = ['e', 'B', 'G'];
 export class IntervalShapesSectionComponent {
   private readonly preferences = inject(PreferencesService);
 
-  readonly isLeft = computed(() => this.preferences.dominantHand() === 'left_handed');
+  readonly isLeft = this.preferences.isLeftHanded;
 
   /** Mesmo desenho de braço da página Shapes; canhotos veem o shape espelhado. */
   readonly shapes = computed(() => {

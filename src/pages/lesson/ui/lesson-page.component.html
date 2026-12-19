@@ -23,19 +23,23 @@
     }
   </div>
 
+  @if (lesson.miniQuiz; as miniQuiz) {
+  <app-lesson-mini-quiz [config]="miniQuiz" />
+  }
+
   <footer class="lesson-page__footer">
     <div class="lesson-page__actions">
       @if (previous(); as previous) {
-      <a class="lesson-page__button lesson-page__button--ghost" [routerLink]="pathOf(previous.slug)">Aula anterior</a>
+      <a class="btn lesson-page__button" [routerLink]="pathOf(previous.slug)">Aula anterior</a>
       } @else {
-      <a class="lesson-page__button lesson-page__button--ghost" [routerLink]="trailPath()">Voltar à trilha</a>
+      <a class="btn lesson-page__button" [routerLink]="trailPath()">Voltar à trilha</a>
       }
       @if (next(); as next) {
-      <a class="lesson-page__button lesson-page__button--primary" [routerLink]="pathOf(next.slug)">
+      <a class="btn btn--primary lesson-page__button" [routerLink]="pathOf(next.slug)">
         Próxima aula
       </a>
       } @else {
-      <a class="lesson-page__button lesson-page__button--primary" [routerLink]="trailPath()">Voltar à trilha</a>
+      <a class="btn btn--primary lesson-page__button" [routerLink]="trailPath()">Voltar à trilha</a>
       }
     </div>
   </footer>

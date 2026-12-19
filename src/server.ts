@@ -34,6 +34,12 @@ app.use(
     maxAge: '1y',
     index: false,
     redirect: false,
+    // O service worker e o manifesto precisam ser revalidados sempre (é assim que o app instalado atualiza).
+    setHeaders: (res, path) => {
+      if (/(ngsw-worker\.js|ngsw\.json|safety-worker\.js|manifest\.webmanifest)$/.test(path)) {
+        res.setHeader('Cache-Control', 'no-cache');
+      }
+    },
   }),
 );
 

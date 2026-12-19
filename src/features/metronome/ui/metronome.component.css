@@ -198,13 +198,13 @@
 .metronome__play-btn--active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .metronome__play-btn--active:hover {
   background: var(--color-accent-hover);
   border-color: var(--color-accent-hover);
-  color: #fff;
+  color: var(--on-accent);
   box-shadow: 0 0 24px var(--color-accent-glow);
 }
 
@@ -305,7 +305,7 @@
 .metronome__time-sig-btn--active {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 
 .metronome__time-sig-btn:focus-visible {

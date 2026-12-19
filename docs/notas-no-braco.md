@@ -2,7 +2,7 @@
 title: Sessão "Notas no braço" (quiz)
 scope: UX, estrutura de arquivos e evoluções futuras do quiz. As regras numeradas estão em business-rules.md (RN-QZ-01…08).
 read_when: Trabalhar em src/features/note-quiz ou src/pages/fretboard-notes
-sources: [src/features/note-quiz/model/note-quiz.service.spec.ts, src/features/note-quiz/model/note-quiz-record.service.ts, src/features/note-quiz/ui/record-badge/record-badge.component.ts, src/entities/theory/ui/fretboard-position/fretboard-position.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-cheat-sheet-modal/fretboard-notes-cheat-sheet-modal.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-help-modal/fretboard-notes-help-modal.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-find-notes-modal/fretboard-notes-find-notes-modal.component.ts, src/features/note-quiz/model/note-quiz-setup.service.ts, src/features/note-quiz/ui/note-quiz-settings-modal/note-quiz-settings-modal.component.ts, src/features/note-quiz/model/note-quiz.service.ts, src/features/note-quiz/model/note-quiz.model.ts, src/features/note-quiz/ui/note-quiz.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-page.component.ts]
+sources: [src/features/note-quiz/model/note-quiz.service.spec.ts, src/features/note-quiz/model/note-quiz-record.service.ts, src/shared/ui/record-badge/record-badge.component.ts, src/entities/theory/ui/fretboard-position/fretboard-position.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-cheat-sheet-modal/fretboard-notes-cheat-sheet-modal.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-help-modal/fretboard-notes-help-modal.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-find-notes-modal/fretboard-notes-find-notes-modal.component.ts, src/features/note-quiz/model/note-quiz-setup.service.ts, src/features/note-quiz/ui/note-quiz-settings-modal/note-quiz-settings-modal.component.ts, src/features/note-quiz/model/note-quiz.service.ts, src/features/note-quiz/model/note-quiz.model.ts, src/features/note-quiz/ui/note-quiz.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-page.component.ts]
 last_verified: 2026-12-17
 ---
 
@@ -40,7 +40,7 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
 | `features/note-quiz/model/note-quiz-setup.service.ts` | `NoteQuizSetupService`: signals de cordas/casas escolhidas e dos tipos de pergunta (`selectedKinds`), lógica de seleção (`toggle*`, `canStart`) e persistência em `localStorage` (`note-quiz-setup`) |
 | `features/note-quiz/ui/note-quiz-settings-modal/*` | `NoteQuizSettingsModalComponent`: modal da engrenagem com os tipos de pergunta, as cordas e as casas (RN-QZ-14, RN-QZ-15) |
 | `features/note-quiz/model/note-quiz-record.service.ts` | `NoteQuizRecordService`: recorde de tempo médio com persistência em `localStorage` (`note-quiz-record`) e `submit` da sessão |
-| `features/note-quiz/ui/record-badge/*` | `RecordBadgeComponent`: selo "Novo recorde!" da tela de resultado |
+| `shared/ui/record-badge/*` | `RecordBadgeComponent`: selo "Novo recorde!" da tela de resultado (compartilhado com o quiz de intervalos, RN-EAR-09) |
 | `features/note-quiz/ui/note-quiz.component.*` | Estado da sessão em andamento (signals, cronômetro) e interface das 3 fases: configuração, perguntas, resultado |
 | `pages/fretboard-notes/ui/*` | Página que hospeda o quiz e o botão de ajuda |
 | `pages/fretboard-notes/ui/fretboard-notes-help-modal/*` | Modal "Como treinar": descrição + `app-string-by-string-practice-section` |
@@ -62,9 +62,7 @@ Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade
    individual já existente e/ou número de perguntas por sessão; modo desafio com tempo limite por pergunta.
 4. **Atalhos de teclado.** Responder com as teclas C, D, E, F, G, A, B (com Shift para sustenido) e
    Enter para continuar, para ganhar velocidade no desktop.
-5. **Notação.** Permitir escolher entre notação cifrada (C, D, E), solfejo (Dó, Ré, Mi) ou ambas
-   nos botões, como preferência do usuário.
-6. **Acessibilidade e mobile.** As casas tocáveis do tipo posição são estreitas em telas pequenas (~20 px de largura em 375 px): avaliar. Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
+5. **Acessibilidade e mobile.** As casas tocáveis do tipo posição são estreitas em telas pequenas (~20 px de largura em 375 px): avaliar. Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
    e o tamanho dos botões de nota em telas pequenas.
-7. **Testes.** `generateQuestions` e `evaluatePosition` já têm spec; falta cobrir
+6. **Testes.** `generateQuestions` e `evaluatePosition` já têm spec; falta cobrir
    `stringsFor` (numeração com 4, 5 e 6 cordas) e o cálculo de acertos/tempo médio.

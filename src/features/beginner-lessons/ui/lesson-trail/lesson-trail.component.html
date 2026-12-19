@@ -1,25 +1,12 @@
 <ol class="trail__list" [attr.aria-label]="'Aulas: ' + group().title">
     @for (lesson of group().lessons; track lesson.slug) {
     <li class="trail__item">
-        <a class="trail-card" [routerLink]="pathOf(lesson.slug)">
-
-            <span class="trail-card__icon-wrap">
-                <app-icon class="trail-card__icon" [name]="lesson.icon" />
-            </span>
-
-            <span class="trail-card__body">
-                <span class="trail-card__meta">
-                    <span class="trail-card__number">Aula {{ lessons.numberOf(lesson.slug) }}</span>
-                </span>
-                <span class="trail-card__title">{{ lesson.title }}</span>
-                <span class="trail-card__summary">{{ lesson.summary }}</span>
-            </span>
-
-            <svg class="trail-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" />
-            </svg>
-        </a>
+        <app-nav-card
+            [link]="pathOf(lesson.slug)"
+            [icon]="lesson.icon"
+            [meta]="'Aula ' + lessons.numberOf(lesson.slug)"
+            [title]="lesson.title"
+            [description]="lesson.summary" />
     </li>
     }
 </ol>

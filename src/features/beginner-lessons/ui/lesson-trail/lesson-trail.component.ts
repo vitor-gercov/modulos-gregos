@@ -1,14 +1,13 @@
 import { Component, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { lessonPath } from 'shared/config';
-import { IconComponent } from 'shared/ui/icon/icon.component';
+import { NavCardComponent } from 'shared/ui/nav-card/nav-card.component';
 import { LessonGroupWithLessons } from '../../model/lesson.model';
 import { LessonsService } from '../../model/lessons.service';
 
 /** Trilha de aulas de uma categoria. */
 @Component({
   selector: 'app-lesson-trail',
-  imports: [RouterLink, IconComponent],
+  imports: [NavCardComponent],
   templateUrl: './lesson-trail.component.html',
   styleUrl: './lesson-trail.component.css'
 })

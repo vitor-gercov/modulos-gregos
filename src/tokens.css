@@ -60,6 +60,11 @@
   --gold-border: rgba(251, 191, 36, 0.55);
   --gold-glow:   rgba(251, 191, 36, 0.35);
 
+  /* Estado: acerto / erro e texto sobre accent */
+  --color-success: #22c55e;
+  --color-danger:  #ef4444;
+  --on-accent:     #ffffff;
+
   /* Hint de esquema de cores para controles nativos do browser */
   color-scheme: dark;
 }
@@ -119,6 +124,11 @@
   --gold-tint:   rgba(217, 119, 6, 0.10);
   --gold-border: rgba(180, 83, 9, 0.55);
   --gold-glow:   rgba(217, 119, 6, 0.30);
+
+  /* Estado: acerto / erro e texto sobre accent */
+  --color-success: #22c55e;
+  --color-danger:  #ef4444;
+  --on-accent:     #ffffff;
 
   color-scheme: light;
 }

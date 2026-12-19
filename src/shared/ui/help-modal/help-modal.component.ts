@@ -1,14 +1,14 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, ElementRef, OnDestroy, inject, input, viewChild } from '@angular/core';
+import { Component, ElementRef, input, viewChild } from '@angular/core';
+import { useDialogModal } from 'shared/lib/dialog-modal';
+import { HelpModalLinkComponent } from '../help-modal-link/help-modal-link.component';
 
 @Component({
   selector: 'app-help-modal',
+  imports: [HelpModalLinkComponent],
   templateUrl: './help-modal.component.html',
   styleUrl: './help-modal.component.css'
 })
-export class HelpModalComponent implements OnDestroy {
-  private readonly document = inject(DOCUMENT);
-
+export class HelpModalComponent {
   label = input.required<string>();
   ariaLabel = input<string>('');
   title = input.required<string>();
@@ -19,32 +19,15 @@ export class HelpModalComponent implements OnDestroy {
   triggerIcon = input<'help' | 'settings'>('help');
   /** Botão circular só com o ícone; o texto de `label` vira apenas o rótulo acessível (use `ariaLabel`). */
   iconOnly = input(false);
+  /** Rota da aula relacionada: mostra o link "Ver aula completa" no rodapé (e fecha o modal ao seguir). */
+  lessonPath = input<string | null>(null);
 
   private dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly modal = useDialogModal(this.dialog);
 
-  open(): void {
-    this.dialog()?.nativeElement.showModal();
-    document.body.style.overflow = 'hidden';
-  }
-
-  close(): void {
-    this.dialog()?.nativeElement.close();
-    document.body.style.overflow = '';
-  }
-
-  onBackdropClick(event: MouseEvent): void {
-    if (event.target === this.dialog()?.nativeElement) {
-      this.close();
-    }
-  }
-
+  open = this.modal.open;
+  close = this.modal.close;
+  onBackdropClick = this.modal.onBackdropClick;
   /** Disparado pelo evento nativo `close` do <dialog> (inclui fechar com ESC). */
-  onDialogClosed(): void {
-    this.document.body.style.overflow = '';
-  }
-
-  ngOnDestroy(): void {
-    // Evita deixar a página travada se o modal for destruído aberto (ex.: navegação por link interno).
-    this.document.body.style.overflow = '';
-  }
+  onDialogClosed = this.modal.onDialogClosed;
 }

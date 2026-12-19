@@ -1,5 +1,5 @@
-import { Injectable, PLATFORM_ID, afterNextRender, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable } from '@angular/core';
+import { persistedSignal } from 'shared/lib/persisted-state';
 import { QuizSummary } from './note-quiz.model';
 
 const STORAGE_KEY = 'note-quiz-record';
@@ -25,15 +25,15 @@ export interface QuizRecordOutcome {
  */
 @Injectable({ providedIn: 'root' })
 export class NoteQuizRecordService {
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-
   /** Melhor tempo médio, em segundos; `null` enquanto não houver sessão sem erros registrada. */
-  readonly bestAverageSeconds = signal<number | null>(null);
-
-  constructor() {
-    // Lê o localStorage só depois da hidratação, para o HTML do cliente bater com o do servidor.
-    afterNextRender(() => this.restore());
-  }
+  readonly bestAverageSeconds = persistedSignal<number | null>(STORAGE_KEY, null, {
+    parse: stored => {
+      const value = typeof stored === 'object' && stored !== null ? (stored as Record<string, unknown>)['bestAverageSeconds'] : null;
+      return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : undefined;
+    },
+    // Sem recorde ainda: não grava nada (o formato guardado continua `{ bestAverageSeconds }`).
+    serialize: best => (best === null ? undefined : { bestAverageSeconds: best })
+  });
 
   /**
    * Registra uma sessão concluída. A primeira sessão sem erros só define a marca inicial (não é
@@ -49,29 +49,6 @@ export class NoteQuizRecordService {
     }
 
     this.bestAverageSeconds.set(average);
-    this.save(average);
     return { average, eligible, previous: best, isRecord: best !== null, best: average };
-  }
-
-  private restore(): void {
-    try {
-      const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
-      if (typeof stored !== 'object' || stored === null) return;
-      const value = (stored as Record<string, unknown>)['bestAverageSeconds'];
-      if (typeof value === 'number' && Number.isFinite(value) && value > 0) {
-        this.bestAverageSeconds.set(value);
-      }
-    } catch {
-      // armazenamento indisponível ou JSON inválido: começa sem recorde
-    }
-  }
-
-  private save(bestAverageSeconds: number): void {
-    if (!this.isBrowser) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ bestAverageSeconds }));
-    } catch {
-      // armazenamento indisponível (modo privado, cota…): vale só até recarregar
-    }
   }
 }

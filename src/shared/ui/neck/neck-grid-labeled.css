@@ -1,0 +1,38 @@
+/*
+ * Braço em grade com coluna de rótulos (mapa do braço, destaque e posição): grade, pestana
+ * e espelhamento para canhotos. Vem depois de `neck-grid.css`.
+ */
+/* Primeira coluna = nome da corda; no modo canhoto ela vai para o lado da pestana (direita). */
+.neck__grid {
+    display: grid;
+    grid-template-columns: var(--label-w) repeat(var(--cols), minmax(0, 1fr));
+}
+
+.neck--mirrored .neck__grid {
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) var(--label-w);
+}
+
+.neck--mirrored .neck__label, .neck--mirrored .neck__label-space {
+    order: 1;
+}
+
+.neck--mirrored .neck__row::before {
+    left: 0;
+    right: var(--label-w);
+}
+
+/* Pestana: separa a corda solta (casa 0) do resto do braço. */
+.neck__cell--open {
+    border-right-width: 6px;
+    border-right-color: var(--color-text-muted);
+}
+
+.neck--mirrored .neck__cell--open {
+    border-right-width: 0;
+    border-left-width: 6px;
+    border-left-color: var(--color-text-muted);
+}
+
+.neck__cell--last, .neck--mirrored .neck__cell--last {
+    border-width: 0;
+}

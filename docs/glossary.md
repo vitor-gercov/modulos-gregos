@@ -2,7 +2,7 @@
 title: Glossário
 scope: Termos musicais e do projeto, com a grafia usada na UI (pt-BR) e o nome no código
 read_when: Dúvida de significado, de grafia em pt-BR ou de qual símbolo do código corresponde ao termo
-last_verified: 2026-12-17
+last_verified: 2026-12-18
 ---
 
 # Glossário
@@ -15,15 +15,16 @@ last_verified: 2026-12-17
 | Shape | Desenho de uma escala em uma região do braço (diagrama de um trecho do braço com trastes, cordas e notas) | classe `Shape`, `<app-shape>` |
 | CAGED | Sistema de posições do braço baseado nos formatos de acorde C-A-G-E-D; dá nome à classe que gera os shapes | `CAGED` em `caged.model.ts` |
 | Penta / Pentatônica | Escala de 5 notas; no projeto, a maior pentatônica (base C: C D E G A) | `penta` |
-| Penta Blues | Pentatônica com nota extra "blue" | `penta_blues` (ver known-issues sobre qual blue note) |
+| Penta Blues | Pentatônica com a nota extra "blue" (3ª menor sobre a pentatônica maior; blues maior) | `penta_blues` |
 | Oitava | Mesma nota em registro mais agudo/grave (12 semitons = casa 12 na mesma corda) | `FretboardShortcutsService` |
 | Atalho (no braço) | Regra para achar a mesma nota em outra corda/casa (casas 12, 5, 7; oitavas), válida na afinação padrão | `FretboardShortcutsService` |
 | Semitom / tom | Menor distância entre notas (1 casa) / dois semitons | `semitoneDistance` |
 | Intervalo | Distância entre duas notas; símbolos `T 2m 2M 3m 3M 4J TT 5J 6m 6M 7m 7M` | `INTERVAL_NAMES`, `INTERVALS_LIST` |
+| Treino de ouvido | Exercício de reconhecer intervalos só pelo som (duas notas em sequência, da grave para a aguda) | `features/interval-quiz`, rota `/treino-de-ouvido` |
 | Bemol / sustenido (acidentes) | ♭ abaixa / ♯ sobe a nota um semitom | `Db`, `F#` |
-| Enarmonia | Mesma altura com nomes diferentes (C# = Db) | `ENHARMONIC_CORRECTIONS`, `FLAT_KEYS` |
+| Enarmonia | Mesma altura com nomes diferentes (C# = Db) | `spellMajorDegree`, `FLAT_KEYS` |
 | Cifra americana | Notas por letra: C D E F G A B | notação interna |
-| Solfejo / notação latina | Dó Ré Mi Fá Sol Lá Si | `NOTE_TYPE_RELATIONS` (só citado na aula "Notas naturais" e no modal de ajuda) |
+| Solfejo / notação latina | Dó Ré Mi Fá Sol Lá Si | (só citado na aula "Notas naturais" e no modal de ajuda) |
 | Traste | Barra metálica no braço | — (aula "O braço: trastes e casas") |
 | Casa | Espaço entre dois trastes (e por onde se conta a posição no braço) | `fret`, `frets` |
 | Corda solta | Corda tocada sem pisar em casa nenhuma (casa 0) | `minFret = 0` |

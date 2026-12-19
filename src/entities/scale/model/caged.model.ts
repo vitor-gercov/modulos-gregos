@@ -1,4 +1,5 @@
 import { GuitarString } from "@types";
+import { DominantHand } from "shared/types/preferences.type";
 import { Shape } from "./shape.model";
 
 export class CAGED {
@@ -6,7 +7,7 @@ export class CAGED {
 
     constructor(
         private scale: string = 'major',
-        private dominantHand: string = 'right_handed'
+        private dominantHand: DominantHand = 'right_handed'
     ) {
         this.setShapes();
     }

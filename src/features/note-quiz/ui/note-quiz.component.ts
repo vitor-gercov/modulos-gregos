@@ -1,8 +1,9 @@
 import { Component, computed, effect, inject, output, signal } from '@angular/core';
 import { Note } from 'entities/theory/model/fretboard.const';
 import { FretboardPositionComponent, FretboardPositionMark } from 'entities/theory/ui';
+import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
+import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
-import { RecordBadgeComponent } from './record-badge/record-badge.component';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
 import { NoteQuizRecordService, QuizRecordOutcome } from '../model/note-quiz-record.service';
 import { NoteQuizSetupService } from '../model/note-quiz-setup.service';
@@ -18,6 +19,7 @@ export type QuizPhase = 'setup' | 'playing' | 'result';
 })
 export class NoteQuizComponent {
   private readonly quiz = inject(NoteQuizService);
+  private readonly feedback = inject(FeedbackSoundService);
   private readonly setup = inject(NoteQuizSetupService);
   private readonly records = inject(NoteQuizRecordService);
 
@@ -110,8 +112,10 @@ export class NoteQuizComponent {
     if (this.chosen()) return;
     const seconds = (performance.now() - this.shownAt) / 1000;
     const question = this.current();
-    this.answers.update(list => [...list, this.quiz.evaluate(question, note, seconds)]);
+    const result = this.quiz.evaluate(question, note, seconds);
+    this.answers.update(list => [...list, result]);
     this.chosen.set(note);
+    this.playFeedback(result.correct);
   }
 
   /** Toque numa casa da corda da pergunta (tipo `position`). */
@@ -121,6 +125,13 @@ export class NoteQuizComponent {
     const result = this.quiz.evaluatePosition(this.current(), fret, seconds);
     this.answers.update(list => [...list, result]);
     this.chosen.set(result.chosen);
+    this.playFeedback(result.correct);
+  }
+
+  /** Jingle de guitarra do acerto ou do erro (vem de um clique, então o navegador libera o áudio). */
+  private playFeedback(correct: boolean): void {
+    if (correct) this.feedback.playCorrect();
+    else this.feedback.playWrong();
   }
 
   protected next(): void {
@@ -128,6 +139,7 @@ export class NoteQuizComponent {
     if (this.isLast()) {
       this.record.set(this.recordsOnSession ? this.records.submit(this.summary(), this.answers().length) : null);
       this.phase.set('result');
+      this.feedback.playResult();
       return;
     }
     this.index.update(i => i + 1);

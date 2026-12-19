@@ -1,4 +1,4 @@
-<app-help-modal #modal ariaLabel="Guia de intervalos musicais" label="Intervalos" [alwaysShowLabel]="true" title="Intervalos Musicais"
+<app-help-modal [lessonPath]="lessonPath" ariaLabel="Guia de intervalos musicais" label="Intervalos" [alwaysShowLabel]="true" title="Intervalos Musicais"
     subtitle="Distância entre duas notas, medida em semitons">
     <section class="modal-intro-section">
         <p class="modal-intro">
@@ -11,38 +11,4 @@
     <app-intervals-table-section />
     <app-scale-intervals-section />
     <app-interval-shapes-section />
-    <!-- <section>
-        <h3 class="modal-section-label">Guia no instrumento</h3>
-        <p class="modal-intro-small">
-            Partindo da tônica <strong class="text--accent">(T)</strong> na 6ª corda em corda solta,
-            veja os intervalos em cada traste para todas as cordas — afinação padrão (E A D G B e).
-        </p>
-
-        <div class="fretboard-guide">
-            <table class="fretboard-guide__table">
-                <thead>
-                    <tr>
-                        <th class="fretboard-guide__cell fretboard-guide__cell--label"></th>
-                        @for (label of fretLabels(); track $index) {
-                        <th class="fretboard-guide__cell fretboard-guide__cell--fret-num">{{ label }}</th>
-                        }
-                    </tr>
-                </thead>
-                <tbody>
-                    @for (guitarString of fretboard(); track guitarString.label + $index) {
-                    <tr>
-                        <td class="fretboard-guide__cell fretboard-guide__cell--label">{{ guitarString.label }}</td>
-                        @for (interval of guitarString.frets; track $index) {
-                        <td class="fretboard-guide__cell fretboard-guide__cell--interval"
-                            [class.fretboard-guide__cell--tonic]="interval === 'T'">
-                            {{ interval }}
-                        </td>
-                        }
-                    </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </section> -->
-    <app-help-modal-link [path]="lessonPath" (click)="modal.close()" />
 </app-help-modal>

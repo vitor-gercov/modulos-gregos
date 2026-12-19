@@ -1,7 +1,39 @@
 /* You can add global styles to this file, and also import other style files */
-@use '@angular/material' as mat;
-
 /* ── Tipografia (estilo Duolingo) ─────────────────────────── */
+
+/* Nunito hospedada no próprio site (subconjunto latin, cobre o português): funciona offline (PWA) e sem pedir nada ao Google.
+   Fonte: @fontsource/nunito, licença OFL (assets/fonts/nunito/LICENSE.txt). */
+@font-face {
+  font-family: 'Nunito';
+  src: url('/assets/fonts/nunito/nunito-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/assets/fonts/nunito/nunito-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/assets/fonts/nunito/nunito-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Nunito';
+  src: url('/assets/fonts/nunito/nunito-latin-900-normal.woff2') format('woff2');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Feather Bold é fonte proprietária da Duolingo e não pode ser distribuída.
    Se houver licença, instale/hospede o arquivo e ele passa a ser usado.
@@ -18,15 +50,11 @@
   --font-weight: 800;
 }
 
-/* Tudo herda a fonte do projeto; Material Icons mantém a sua própria classe. */
+/* Tudo herda a fonte do projeto. */
 *,
 *::before,
 *::after {
   font-family: inherit;
-}
-
-.material-icons {
-  font-family: 'Material Icons';
 }
 
 html,
@@ -368,15 +396,56 @@ summary,
 .help-modal-link,
 .category__back,
 .lesson-page__back,
-.lesson-page__button,
-.home-card__title,
-.category-card__title,
-.trail-card__title {
+.btn,
+.nav-card__title {
   text-transform: uppercase;
+}
+
+/* ── Botão padrão (.btn) ──────────────────────────────────────
+   Um só estilo para todos os botões de ação: `<button>` ou `<a>`. `.btn` é o secundário (neutro) e
+   `.btn--primary` o principal (roxo). Não recrie esse visual em CSS de componente; o componente só
+   cuida de layout (largura, posição). */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--color-border-medium);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-2);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
 /* Botões cujo texto é nome de nota: mantêm a grafia original. */
 .tone-selector__key,
-.option {
+.option,
+.pill--interval {
   text-transform: none;
 }

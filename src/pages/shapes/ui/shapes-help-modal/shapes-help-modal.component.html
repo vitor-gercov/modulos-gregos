@@ -1,4 +1,4 @@
-<app-help-modal #modal
+<app-help-modal [lessonPath]="lessonPath"
     label="Posição no Braço"
     ariaLabel="Guia de posição no braço do instrumento"
     title="Posição no Braço"
@@ -14,5 +14,4 @@
     <app-open-strings-section />
     <app-frets-semitones-section />
     <app-fretboard-map-section />
-    <app-help-modal-link [path]="lessonPath" (click)="modal.close()" />
 </app-help-modal>

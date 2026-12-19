@@ -10,7 +10,7 @@ const DOUBLE_INLAYS = [12, 24];
   selector: 'app-shape',
   imports: [CardComponent],
   templateUrl: './shape.component.html',
-  styleUrl: './shape.component.css'
+  styleUrls: ['../../../shared/ui/neck/neck-grid.css', './shape.component.css']
 })
 export class ShapeComponent {
   @Input({ required: true }) shape!: Shape;
@@ -39,6 +39,24 @@ export class ShapeComponent {
   stringWidth(index: number): number {
     const fromTop = index + (this.alignTop ? 0 : 6 - this.strings.length);
     return 1 + fromTop * 0.4;
+  }
+
+  /**
+   * Texto alternativo do diagrama (o leitor de tela não enxerga a posição das notas): título do shape e, por corda,
+   * as notas com a casa. Com os números de casa visíveis as notas vêm da casa menor para a maior, também no espelhado.
+   */
+  get description(): string {
+    const strings = this.strings;
+    const firstNumber = this.alignTop ? 1 : 7 - strings.length;
+    const rows = strings.map((guitarString, index) => {
+      const notes = guitarString.notes
+        .map((note, column) => ({ note, fret: this.shape.frets[column] }))
+        .filter(item => item.note !== '');
+      if (this.showFretNumbers) notes.sort((a, b) => Number(a.fret) - Number(b.fret));
+      const text = notes.map(item => (this.showFretNumbers ? `${item.note} na casa ${item.fret}` : item.note));
+      return text.length > 0 ? `${firstNumber + index}ª corda: ${text.join(', ')}` : '';
+    });
+    return [`Braço com o ${this.shape.title}`, ...rows.filter(Boolean)].join('. ');
   }
 
   inlay(fret: string): 'single' | 'double' | null {

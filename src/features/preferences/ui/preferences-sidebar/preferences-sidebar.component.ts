@@ -1,5 +1,5 @@
-import { DOCUMENT } from '@angular/common';
-import { Component, ElementRef, OnDestroy, inject, viewChild } from '@angular/core';
+import { Component, ElementRef, inject, viewChild } from '@angular/core';
+import { useDialogModal } from 'shared/lib/dialog-modal';
 import { PreferencesService, STRING_COUNT_OPTIONS } from 'shared/lib/preferences.service';
 import { Theme, ThemeService } from 'shared/lib/theme.service';
 import { DominantHand } from 'shared/types/preferences.type';
@@ -10,8 +10,7 @@ import { DominantHand } from 'shared/types/preferences.type';
   templateUrl: './preferences-sidebar.component.html',
   styleUrl: './preferences-sidebar.component.css'
 })
-export class PreferencesSidebarComponent implements OnDestroy {
-  private readonly document = inject(DOCUMENT);
+export class PreferencesSidebarComponent {
   protected readonly preferences = inject(PreferencesService);
   protected readonly themeService = inject(ThemeService);
 
@@ -25,30 +24,12 @@ export class PreferencesSidebarComponent implements OnDestroy {
     { value: 'light', icon: '☀️', label: 'Claro' }
   ];
 
-  private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
+  private readonly modal = useDialogModal(this.dialog);
 
-  open(): void {
-    this.dialog().nativeElement.showModal();
-    this.document.body.style.overflow = 'hidden';
-  }
-
-  close(): void {
-    this.dialog().nativeElement.close();
-    this.document.body.style.overflow = '';
-  }
-
-  onBackdropClick(event: MouseEvent): void {
-    if (event.target === this.dialog().nativeElement) {
-      this.close();
-    }
-  }
-
+  open = this.modal.open;
+  close = this.modal.close;
+  onBackdropClick = this.modal.onBackdropClick;
   /** Disparado pelo evento nativo `close` do <dialog> (inclui fechar com ESC). */
-  onDialogClosed(): void {
-    this.document.body.style.overflow = '';
-  }
-
-  ngOnDestroy(): void {
-    this.document.body.style.overflow = '';
-  }
+  onDialogClosed = this.modal.onDialogClosed;
 }

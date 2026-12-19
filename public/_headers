@@ -1,0 +1,9 @@
+# Service worker e manifesto nunca ficam em cache: é por eles que o app instalado descobre versões novas.
+/ngsw-worker.js
+  Cache-Control: no-cache
+/ngsw.json
+  Cache-Control: no-cache
+/safety-worker.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache

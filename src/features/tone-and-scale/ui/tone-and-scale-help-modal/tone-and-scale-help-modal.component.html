@@ -1,4 +1,4 @@
-<app-help-modal #modal
+<app-help-modal [lessonPath]="lessonPath"
     label="O que é isso?"
     ariaLabel="Guia de tom e escala"
     title="Tom e Escala"
@@ -11,5 +11,4 @@
     </section>
     <app-tonic-section />
     <app-scale-concept-section />
-    <app-help-modal-link [path]="lessonPath" (click)="modal.close()" />
 </app-help-modal>

@@ -1,5 +1,5 @@
-import { Injectable, PLATFORM_ID, afterNextRender, computed, effect, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { persistState } from 'shared/lib/persisted-state';
 import { PreferencesService } from 'shared/lib/preferences.service';
 import { QuizQuestionKind } from './note-quiz.model';
 import { NoteQuizService } from './note-quiz.service';
@@ -13,7 +13,6 @@ const STORAGE_KEY = 'note-quiz-setup';
  */
 @Injectable({ providedIn: 'root' })
 export class NoteQuizSetupService {
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly quiz = inject(NoteQuizService);
   private readonly preferences = inject(PreferencesService);
 
@@ -45,21 +44,30 @@ export class NoteQuizSetupService {
   /** Tipos de pergunta selecionados (RN-QZ-15); inicialmente só o original: ver a posição e dizer a nota. */
   readonly selectedKinds = signal<ReadonlySet<QuizQuestionKind>>(new Set<QuizQuestionKind>(['note']));
 
-  /** Só persiste depois de ler o que já estava salvo (evita sobrescrever com o padrão). */
-  private readonly restored = signal(false);
-
   constructor() {
-    // Lê o localStorage só depois da hidratação, para o HTML do cliente bater com o do servidor.
-    afterNextRender(() => {
-      this.restore();
-      this.restored.set(true);
-    });
-
-    effect(() => {
-      const stringIds = [...this.selectedStringIds()];
-      const frets = [...this.selectedFrets()];
-      const kinds = [...this.selectedKinds()];
-      if (this.isBrowser && this.restored()) this.save({ stringIds, frets, kinds });
+    persistState({
+      key: STORAGE_KEY,
+      snapshot: () => ({
+        stringIds: [...this.selectedStringIds()],
+        frets: [...this.selectedFrets()],
+        kinds: [...this.selectedKinds()]
+      }),
+      restore: stored => {
+        if (typeof stored !== 'object' || stored === null) return;
+        const { stringIds, frets, kinds } = stored as Record<string, unknown>;
+        const validStrings = new Set(this.quiz.allStrings.map(s => s.id));
+        const validFrets = new Set(this.quiz.allFrets);
+        if (Array.isArray(stringIds)) {
+          this.selectedStringIds.set(new Set(stringIds.filter(id => validStrings.has(id))));
+        }
+        if (Array.isArray(frets)) {
+          this.selectedFrets.set(new Set(frets.filter(fret => validFrets.has(fret))));
+        }
+        if (Array.isArray(kinds)) {
+          const validKinds = new Set<unknown>(this.quiz.questionKinds.map(k => k.kind));
+          this.selectedKinds.set(new Set(kinds.filter(kind => validKinds.has(kind))));
+        }
+      }
     });
   }
 
@@ -112,35 +120,5 @@ export class NoteQuizSetupService {
   /** Seleciona todas as casas; se já estão todas marcadas, limpa a seleção. */
   toggleAllFrets(): void {
     this.selectedFrets.set(this.allFretsSelected() ? new Set() : new Set(this.quiz.allFrets));
-  }
-
-  private restore(): void {
-    try {
-      const stored: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
-      if (typeof stored !== 'object' || stored === null) return;
-      const { stringIds, frets, kinds } = stored as Record<string, unknown>;
-      const validStrings = new Set(this.quiz.allStrings.map(s => s.id));
-      const validFrets = new Set(this.quiz.allFrets);
-      if (Array.isArray(stringIds)) {
-        this.selectedStringIds.set(new Set(stringIds.filter(id => validStrings.has(id))));
-      }
-      if (Array.isArray(frets)) {
-        this.selectedFrets.set(new Set(frets.filter(fret => validFrets.has(fret))));
-      }
-      if (Array.isArray(kinds)) {
-        const validKinds = new Set<unknown>(this.quiz.questionKinds.map(k => k.kind));
-        this.selectedKinds.set(new Set(kinds.filter(kind => validKinds.has(kind))));
-      }
-    } catch {
-      // armazenamento indisponível ou JSON inválido: mantém os padrões
-    }
-  }
-
-  private save(setup: { stringIds: string[]; frets: number[]; kinds: QuizQuestionKind[] }): void {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(setup));
-    } catch {
-      // armazenamento indisponível (modo privado, cota…): vale só até recarregar
-    }
   }
 }

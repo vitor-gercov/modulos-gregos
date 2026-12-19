@@ -5,19 +5,19 @@
         como ponto de partida: cada linha mostra a distância entre a tônica C e outra nota. Em outro tom, a distância
         em semitons é a mesma; só os nomes das notas mudam (por exemplo, a 5J de D é A).
     </p>
-    <div class="intervals-table">
-        <div class="intervals-table__row intervals-table__row--header">
-            <span>Símbolo</span>
-            <span>Nome</span>
-            <span>½ Tons</span>
-            <span>Exemplo (em C)</span>
+    <div class="intervals-table" role="table" aria-label="Tabela de intervalos">
+        <div class="intervals-table__row intervals-table__row--header" role="row">
+            <span role="columnheader">Símbolo</span>
+            <span role="columnheader">Nome</span>
+            <span role="columnheader" aria-label="Semitons">½ Tons</span>
+            <span role="columnheader">Exemplo (em C)</span>
         </div>
         @for (item of intervalsList; track item.symbol) {
-        <div class="intervals-table__row" [class.intervals-table__row--tonic]="item.symbol === 'T'">
-            <span class="intervals-table__symbol">{{ item.symbol }}</span>
-            <span class="intervals-table__name">{{ item.name }}</span>
-            <span class="intervals-table__semitones">{{ item.semitones }}</span>
-            <span class="intervals-table__example">{{ item.example }}</span>
+        <div class="intervals-table__row" role="row" [class.intervals-table__row--tonic]="item.symbol === 'T'">
+            <span class="intervals-table__symbol" role="cell">{{ item.symbol }}</span>
+            <span class="intervals-table__name" role="cell">{{ item.name }}</span>
+            <span class="intervals-table__semitones" role="cell">{{ item.semitones }}</span>
+            <span class="intervals-table__example" role="cell">{{ item.example }}</span>
         </div>
         }
     </div>

@@ -1,0 +1,20 @@
+<app-help-modal #modal
+    label="Os intervalos"
+    [alwaysShowLabel]="true"
+    ariaLabel="Tabela e explicação dos intervalos"
+    title="Os intervalos"
+    subtitle="A distância entre duas notas, em semitons">
+    <app-tones-semitones-section />
+    <div>
+        <app-intervals-table-section />
+        <section class="modal-intro-section ear-training-intervals-modal__octave">
+            <p class="modal-intro">
+                O exercício também tem a <strong class="text--accent">oitava justa (8J)</strong>: 12 semitons, a mesma
+                nota uma oitava acima. Soa "igual", só que mais aguda. A linha <strong class="text--accent">T</strong>
+                (tônica) da tabela não é sorteada, porque seria a mesma nota repetida.
+            </p>
+        </section>
+    </div>
+    <app-major-minor-section />
+    <app-help-modal-link [path]="lessonPath" label="Ver a aula de intervalos" (click)="modal.close()" />
+</app-help-modal>

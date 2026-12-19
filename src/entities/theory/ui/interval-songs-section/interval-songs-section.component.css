@@ -1,0 +1,22 @@
+:host {
+    display: block;
+}
+
+/* Símbolo (3m x 3M) precisa manter a caixa como escrita: nunca em maiúsculas. */
+.interval-songs__term {
+    text-transform: none;
+}
+
+.interval-songs__name {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: normal;
+    color: var(--color-text-subtle);
+}
+
+.interval-songs__note {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.7rem;
+    color: var(--color-text-subtle);
+}

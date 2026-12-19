@@ -1,62 +1,17 @@
 .neck {
     --neck-fret: var(--color-text-subtle);
     --neck-pad: 0.45rem;
+    --neck-line-left: 0;
+    --neck-line-opacity: 0.75;
+    --neck-cell-h: 2.15rem;
+    --neck-inlay: 0.7rem;
+    --neck-numbers-gap: 0.35rem;
+    --neck-number-size: 0.68rem;
 }
 
-/* ── Espelho: madeira, cordas, trastes ──────────────────────── */
-
-.neck__board {
-    position: relative;
-    padding: var(--neck-pad) 0;
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-sm);
-    background: linear-gradient(180deg,
-            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)),
-            var(--bg-surface-2) 50%,
-            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)));
-    box-shadow: inset 0 1px 0 var(--color-surface-hover), inset 0 -2px 6px var(--color-border-subtle);
-    overflow: hidden;
-}
-
-.neck__row,
-.neck__inlays,
-.neck__numbers {
+.neck__row, .neck__inlays, .neck__numbers {
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
-}
-
-.neck__row {
-    position: relative;
-    z-index: 1;
-}
-
-/* Corda: linha que atravessa o centro da linha, com leve brilho de metal. */
-.neck__row::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: var(--string-w);
-    transform: translateY(-50%);
-    border-radius: 1px;
-    background: linear-gradient(180deg, var(--color-text-secondary), var(--color-text-subtle));
-    opacity: 0.75;
-}
-
-/* Traste: barra à direita da casa (à esquerda no modo canhoto). */
-.neck__cell {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.15rem;
-    border-right: 3px solid var(--neck-fret);
-}
-
-.neck--mirrored .neck__cell {
-    border-right: 0;
-    border-left: 3px solid var(--neck-fret);
 }
 
 .neck__cell:last-child {
@@ -69,42 +24,6 @@
 
 .neck--mirrored .neck__cell:last-child {
     border-left-width: 3px;
-}
-
-/* ── Marcações do espelho ───────────────────────────────────── */
-
-.neck__inlays {
-    position: absolute;
-    inset: 0;
-}
-
-.neck__inlay {
-    position: relative;
-}
-
-.neck__inlay--single::after,
-.neck__inlay--double::before,
-.neck__inlay--double::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    width: 0.7rem;
-    height: 0.7rem;
-    border-radius: 50%;
-    background: var(--color-border-medium);
-    transform: translate(-50%, -50%);
-}
-
-.neck__inlay--single::after {
-    top: 50%;
-}
-
-.neck__inlay--double::before {
-    top: 33%;
-}
-
-.neck__inlay--double::after {
-    top: 67%;
 }
 
 /* ── Notas ──────────────────────────────────────────────────── */
@@ -130,19 +49,6 @@
     background: var(--color-accent);
     color: white;
     box-shadow: 0 0 0 3px var(--color-accent-glow), 0 1px 3px var(--color-border-medium);
-}
-
-/* ── Numeração das casas ────────────────────────────────────── */
-
-.neck__numbers {
-    margin-top: 0.35rem;
-}
-
-.neck__number {
-    text-align: center;
-    font-family: var(--font-family);
-    font-size: 0.68rem;
-    color: var(--color-text-muted);
 }
 
 @media screen and (max-width: 480px) {

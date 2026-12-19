@@ -10,12 +10,12 @@ const STRING_Y = [21, 31.8, 42.6, 53.4, 64.2, 75];
 @Component({
   selector: 'app-hands-section',
   templateUrl: './hands-section.component.html',
-  styleUrl: './hands-section.component.css'
+  styleUrls: ['../../../../shared/ui/neck/neck-svg.css', './hands-section.component.css']
 })
 export class HandsSectionComponent {
   private readonly preferences = inject(PreferencesService);
 
-  readonly isLeft = computed(() => this.preferences.dominantHand() === 'left_handed');
+  readonly isLeft = this.preferences.isLeftHanded;
   /** Mão que pisa nas cordas (a do braço) e mão que toca (a da palheta). */
   readonly armHand = computed(() => (this.isLeft() ? 'direita' : 'esquerda'));
   readonly pickHand = computed(() => (this.isLeft() ? 'esquerda' : 'direita'));

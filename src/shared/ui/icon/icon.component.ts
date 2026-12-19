@@ -7,7 +7,7 @@ import { Component, computed, input } from '@angular/core';
 export type IconName =
   | 'guitar' | 'guitar-head' | 'neck' | 'pickup' | 'bridge' | 'hand' | 'book'
   | 'note' | 'ruler' | 'strings' | 'shapes' | 'stopwatch' | 'treble-clef'
-  | 'metronome' | 'fretboard-diagram' | 'ear' | 'cycle';
+  | 'metronome' | 'fretboard-diagram' | 'ear' | 'cycle' | 'chevron-right';
 
 /**
  * Ícone em traço vindo de `assets/icons`. É desenhado como máscara sobre `currentColor`,

@@ -22,7 +22,7 @@ interface PlacedMark {
 @Component({
   selector: 'app-fretboard-highlight',
   templateUrl: './fretboard-highlight.component.html',
-  styleUrl: './fretboard-highlight.component.css'
+  styleUrls: ['../../../../shared/ui/neck/neck-grid.css', '../../../../shared/ui/neck/neck-grid-labeled.css', './fretboard-highlight.component.css']
 })
 export class FretboardHighlightComponent {
   private readonly preferences = inject(PreferencesService);
@@ -36,7 +36,7 @@ export class FretboardHighlightComponent {
   readonly lastFret = input(12);
 
   readonly strings = STRINGS;
-  readonly mirrored = computed(() => this.preferences.dominantHand() === 'left_handed');
+  readonly mirrored = this.preferences.isLeftHanded;
   readonly cols = computed(() => this.lastFret() + 1);
 
   /** Casas na ordem de exibição: crescente para destros, decrescente (espelhada) para canhotos. */

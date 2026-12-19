@@ -12,9 +12,8 @@ export * from './string-by-string-practice-section/string-by-string-practice-sec
 export * from './fretboard-position/fretboard-position.component';
 export * from './fretboard-highlight/fretboard-highlight.component';
 export * from './fretboard-method-section/fretboard-method-section.component';
-export * from './fret-12-section/fret-12-section.component';
-export * from './fret-5-section/fret-5-section.component';
-export * from './fret-7-section/fret-7-section.component';
+export * from './fret-shortcut-section/fret-shortcut-section.component';
+export * from './fret-shortcut-section/fret-shortcut-wrappers';
 export * from './octave-shapes-section/octave-shapes-section.component';
 export * from './anchor-notes-section/anchor-notes-section.component';
 export * from './find-any-note-section/find-any-note-section.component';
@@ -30,3 +29,4 @@ export * from './chord-types-section/chord-types-section.component';
 export * from './harmonic-field-section/harmonic-field-section.component';
 export * from './harmonic-functions-section/harmonic-functions-section.component';
 export * from './chord-progressions-section/chord-progressions-section.component';
+export * from './interval-songs-section/interval-songs-section.component';

@@ -17,6 +17,19 @@ export interface LessonGroup {
   description: string;
 }
 
+/**
+ * Mini-quiz "Teste o que aprendeu" no fim de uma aula de braço (F2). Reaproveita o motor do quiz "Notas no braço"
+ * (mostra uma posição, a pessoa diz a nota), só com as cordas e casas que a aula ensinou.
+ */
+export interface LessonMiniQuiz {
+  /** Casas sorteadas (0 = corda solta). */
+  frets: readonly number[];
+  /** Cordas sorteadas, pelo id da corda (`'1ª'`…`'6ª'`, numeração de 6 cordas); sem isso, todas. */
+  stringIds?: readonly string[];
+  /** Quantidade de perguntas; padrão 5. */
+  total?: number;
+}
+
 export interface Lesson {
   slug: string;
   group: LessonGroupId;
@@ -28,6 +41,8 @@ export interface Lesson {
   intro: string;
   /** Seções de conteúdo, na ordem em que aparecem. */
   sections: Type<unknown>[];
+  /** Mini-quiz no fim da aula (opcional). */
+  miniQuiz?: LessonMiniQuiz;
 }
 
 /** Categoria já com as aulas que pertencem a ela. */

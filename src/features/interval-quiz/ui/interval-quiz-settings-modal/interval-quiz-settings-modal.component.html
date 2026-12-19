@@ -1,0 +1,58 @@
+<app-help-modal
+  label="Configurações"
+  triggerIcon="settings"
+  [iconOnly]="true"
+  ariaLabel="Configurar o exercício"
+  title="Configurações"
+  subtitle="Escolha os intervalos e a tônica que quer praticar">
+  <section class="settings">
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Intervalos</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAll()">
+        {{ setup.allSelected() ? 'Limpar' : 'Selecionar todos' }}
+      </button>
+    </div>
+    <div class="settings__intervals" role="group" aria-label="Intervalos">
+      @for (option of options; track option.semitones) {
+      <button type="button" class="pill pill--interval" [class.pill--active]="isSelected(option.semitones)"
+        [attr.aria-pressed]="isSelected(option.semitones)" [attr.aria-label]="option.name" [attr.title]="option.name"
+        (click)="setup.toggle(option.semitones)">
+        {{ option.symbol }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">
+      Só os intervalos marcados soam e aparecem como resposta. A sessão tem sempre {{ questionsPerSession }} perguntas:
+      com menos de {{ questionsPerSession }} intervalos marcados, eles se repetem. Os escolhidos ficam salvos para a
+      próxima prática.
+    </p>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Tônica</h3>
+    </div>
+    <div class="settings__modes" role="group" aria-label="Tônica">
+      <button type="button" class="pill pill--wide" [class.pill--active]="setup.varyRoot()"
+        [attr.aria-pressed]="setup.varyRoot()" (click)="setup.setVaryRoot(true)">
+        Variar a tônica
+      </button>
+      <button type="button" class="pill pill--wide" [class.pill--active]="!setup.varyRoot()"
+        [attr.aria-pressed]="!setup.varyRoot()" (click)="setup.setVaryRoot(false)">
+        Sempre a mesma
+      </button>
+    </div>
+    <p class="settings__note">
+      A tônica é a nota de onde o intervalo parte (a primeira que você ouve). Variando, ela muda a cada pergunta;
+      fixa, é sempre o Dó, para você se acostumar com o som de cada intervalo a partir da mesma nota.
+    </p>
+
+    @if (setup.recordsEnabled()) {
+    <app-records-egg>
+      Com todos os intervalos marcados e a tônica variando, os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.
+    </app-records-egg>
+    }
+
+    @if (!setup.canStart()) {
+    <p class="settings__warn" role="status">Selecione ao menos um intervalo.</p>
+    }
+  </section>
+</app-help-modal>

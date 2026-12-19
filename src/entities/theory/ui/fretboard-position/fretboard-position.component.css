@@ -1,6 +1,6 @@
 :host {
-    --position-correct: #22c55e; /* mesmos verde e vermelho do quiz (não há token de acerto/erro) */
-    --position-wrong: #ef4444;
+    --position-correct: var(--color-success);
+    --position-wrong: var(--color-danger);
     display: block;
     margin: 0.75rem 0 1.25rem;
 }
@@ -9,60 +9,6 @@
     --neck-fret: var(--color-text-subtle);
     --neck-pad: 0.4rem;
     --label-w: 2.2rem;
-}
-
-/* ── Espelho: madeira, cordas, trastes ──────────────────────── */
-
-.neck__board {
-    position: relative;
-    padding: var(--neck-pad) 0;
-    border: 1px solid var(--color-border-medium);
-    border-radius: var(--radius-sm);
-    background: linear-gradient(180deg,
-            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)),
-            var(--bg-surface-2) 50%,
-            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)));
-    box-shadow: inset 0 1px 0 var(--color-surface-hover), inset 0 -2px 6px var(--color-border-subtle);
-    overflow: hidden;
-}
-
-/* Primeira coluna = nome da corda; no modo canhoto ela vai para o lado da pestana (direita). */
-.neck__grid {
-    display: grid;
-    grid-template-columns: var(--label-w) repeat(var(--cols), minmax(0, 1fr));
-}
-
-.neck--mirrored .neck__grid {
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr)) var(--label-w);
-}
-
-.neck--mirrored .neck__label,
-.neck--mirrored .neck__label-space {
-    order: 1;
-}
-
-.neck__row {
-    position: relative;
-    z-index: 1;
-}
-
-/* Corda: linha que atravessa a fileira, com leve brilho de metal (fica fora da coluna do nome). */
-.neck__row::before {
-    content: '';
-    position: absolute;
-    left: var(--label-w);
-    right: 0;
-    top: 50%;
-    height: var(--string-w);
-    transform: translateY(-50%);
-    border-radius: 1px;
-    background: linear-gradient(180deg, var(--color-text-secondary), var(--color-text-subtle));
-    opacity: 0.6;
-}
-
-.neck--mirrored .neck__row::before {
-    left: 0;
-    right: var(--label-w);
 }
 
 /* A corda da pergunta fica mais visível que as outras. */
@@ -90,76 +36,6 @@
 
 .neck__row--target .neck__label-num {
     color: var(--color-accent-light);
-}
-
-/* ── Casas e trastes ────────────────────────────────────────── */
-
-/* Traste: barra no fim da casa, do lado das casas mais altas (esquerda no modo canhoto). */
-.neck__cell {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2rem;
-    border-right: 3px solid var(--neck-fret);
-}
-
-.neck--mirrored .neck__cell {
-    border-right: 0;
-    border-left: 3px solid var(--neck-fret);
-}
-
-/* Pestana: separa a corda solta (casa 0) do resto do braço. */
-.neck__cell--open {
-    border-right-width: 6px;
-    border-right-color: var(--color-text-muted);
-}
-
-.neck--mirrored .neck__cell--open {
-    border-right-width: 0;
-    border-left-width: 6px;
-    border-left-color: var(--color-text-muted);
-}
-
-.neck__cell--last,
-.neck--mirrored .neck__cell--last {
-    border-width: 0;
-}
-
-/* ── Marcações do espelho ───────────────────────────────────── */
-
-.neck__inlays {
-    position: absolute;
-    inset: 0;
-}
-
-.neck__inlay {
-    position: relative;
-}
-
-.neck__inlay--single::after,
-.neck__inlay--double::before,
-.neck__inlay--double::after {
-    content: '';
-    position: absolute;
-    left: 50%;
-    width: 0.65rem;
-    height: 0.65rem;
-    border-radius: 50%;
-    background: var(--color-border-medium);
-    transform: translate(-50%, -50%);
-}
-
-.neck__inlay--single::after {
-    top: 50%;
-}
-
-.neck__inlay--double::before {
-    top: 33%;
-}
-
-.neck__inlay--double::after {
-    top: 67%;
 }
 
 /* ── Posição da pergunta ────────────────────────────────────── */
@@ -226,19 +102,6 @@
 .neck__pick:focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: -2px;
-}
-
-/* ── Numeração das casas ────────────────────────────────────── */
-
-.neck__numbers {
-    margin-top: 0.3rem;
-}
-
-.neck__number {
-    text-align: center;
-    font-family: var(--font-family);
-    font-size: 0.66rem;
-    color: var(--color-text-muted);
 }
 
 .neck__number--target {

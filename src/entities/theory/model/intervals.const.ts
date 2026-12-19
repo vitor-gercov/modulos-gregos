@@ -16,5 +16,5 @@ export const INTERVALS_LIST = [
 export const SCALE_INTERVALS = [
   { name: 'Maior', intervals: ['T', '2M', '3M', '4J', '5J', '6M', '7M'] },
   { name: 'Pentatônica', intervals: ['T', '2M', '3M', '5J', '6M'] },
-  { name: 'Penta Blues', intervals: ['T', '3m', '4J', 'TT', '5J', '7m'] },
+  { name: 'Penta Blues', intervals: ['T', '2M', '3m', '3M', '5J', '6M'] },
 ];

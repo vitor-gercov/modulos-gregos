@@ -303,7 +303,8 @@ export class LessonsService {
       intro:
         'Decorar o braço inteiro não é o caminho. Aqui você aprende a achar qualquer nota partindo da corda solta, ' +
         'e vê o primeiro atalho: a casa 12 repete a corda solta.',
-      sections: [FretboardMethodSectionComponent, Fret12SectionComponent]
+      sections: [FretboardMethodSectionComponent, Fret12SectionComponent],
+      miniQuiz: { frets: [0, 12] }
     },
     {
       slug: LESSON_SLUGS.fifthAndSeventh,
@@ -314,7 +315,8 @@ export class LessonsService {
       intro:
         'Cada corda tem duas vizinhas: uma mais aguda e uma mais grave. Duas casas guardam a nota da corda solta ' +
         'de cada uma delas: a 5 e a 7.',
-      sections: [Fret5SectionComponent, Fret7SectionComponent]
+      sections: [Fret5SectionComponent, Fret7SectionComponent],
+      miniQuiz: { frets: [5, 7] }
     },
     {
       slug: LESSON_SLUGS.octaves,
@@ -336,7 +338,8 @@ export class LessonsService {
       intro:
         'Com os atalhos, basta conhecer bem duas cordas para se achar em todas as outras. ' +
         'Veja quais notas decorar e em que casas elas ficam.',
-      sections: [AnchorNotesSectionComponent]
+      sections: [AnchorNotesSectionComponent],
+      miniQuiz: { stringIds: ['6ª', '5ª'], frets: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
     },
     {
       slug: LESSON_SLUGS.combineShortcuts,
@@ -347,7 +350,8 @@ export class LessonsService {
       intro:
         'Hora de combinar tudo: um roteiro simples para encontrar qualquer nota no braço, com dois exemplos resolvidos. ' +
         'Lembre que os atalhos valem para a afinação padrão.',
-      sections: [FindAnyNoteSectionComponent]
+      sections: [FindAnyNoteSectionComponent],
+      miniQuiz: { frets: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
     }
   ];
 

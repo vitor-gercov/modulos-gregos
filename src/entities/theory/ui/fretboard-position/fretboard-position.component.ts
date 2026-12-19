@@ -32,7 +32,7 @@ export interface FretboardPositionMark {
 @Component({
   selector: 'app-fretboard-position',
   templateUrl: './fretboard-position.component.html',
-  styleUrl: './fretboard-position.component.css'
+  styleUrls: ['../../../../shared/ui/neck/neck-grid.css', '../../../../shared/ui/neck/neck-grid-labeled.css', './fretboard-position.component.css']
 })
 export class FretboardPositionComponent {
   private readonly preferences = inject(PreferencesService);
@@ -54,7 +54,7 @@ export class FretboardPositionComponent {
   readonly fretPick = output<number>();
 
   readonly fretCount = FRET_COUNT;
-  readonly mirrored = computed(() => this.preferences.dominantHand() === 'left_handed');
+  readonly mirrored = this.preferences.isLeftHanded;
 
   /** Casas na ordem de exibição: crescente para destros, decrescente (espelhada) para canhotos. */
   readonly frets = computed(() => {

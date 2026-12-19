@@ -1,7 +1,7 @@
 @if(shape) {
 <app-card [title]="shape.title">
     <div class="neck" [class.neck--mirrored]="mirrored" [style.--cols]="shape.frets.length"
-        role="group" [attr.aria-label]="'Braço com o ' + shape.title">
+        role="img" [attr.aria-label]="description">
         <div class="neck__board">
             <div class="neck__inlays" aria-hidden="true">
                 @for(fret of shape.frets; track $index) {

@@ -1,0 +1,33 @@
+@if (link(); as path) {
+<a class="nav-card" [class.nav-card--tile]="variant() === 'tile'" [routerLink]="path">
+  <ng-container *ngTemplateOutlet="content" />
+</a>
+} @else {
+<div class="nav-card nav-card--disabled" [class.nav-card--tile]="variant() === 'tile'" aria-disabled="true">
+  <ng-container *ngTemplateOutlet="content" />
+</div>
+}
+
+<ng-template #content>
+  <span class="nav-card__icon-wrap">
+    <app-icon class="nav-card__icon" [name]="icon()" />
+  </span>
+
+  <span class="nav-card__body">
+    @if (meta()) {
+    <span class="nav-card__meta">{{ meta() }}</span>
+    }
+    <span class="nav-card__title" [attr.role]="headingLevel() ? 'heading' : null"
+      [attr.aria-level]="headingLevel() ?? null">{{ title() }}</span>
+    @if (badge()) {
+    <span class="nav-card__badge">{{ badge() }}</span>
+    }
+    @if (description()) {
+    <span class="nav-card__description">{{ description() }}</span>
+    }
+  </span>
+
+  @if (link()) {
+  <app-icon class="nav-card__chevron" name="chevron-right" />
+  }
+</ng-template>

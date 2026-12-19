@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { HelpModalComponent } from 'shared/ui/help-modal/help-modal.component';
+import { RecordsEggComponent } from 'shared/ui/records-egg/records-egg.component';
 import { QuizQuestionKind } from '../../model/note-quiz.model';
 import { NoteQuizSetupService } from '../../model/note-quiz-setup.service';
 import { NoteQuizService } from '../../model/note-quiz.service';
@@ -10,7 +11,7 @@ import { NoteQuizService } from '../../model/note-quiz.service';
  */
 @Component({
   selector: 'app-note-quiz-settings-modal',
-  imports: [HelpModalComponent],
+  imports: [HelpModalComponent, RecordsEggComponent],
   templateUrl: './note-quiz-settings-modal.component.html',
   styleUrl: './note-quiz-settings-modal.component.css'
 })

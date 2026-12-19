@@ -1,24 +1,12 @@
 <ul class="categories__list">
   @for (group of groups; track group.id) {
   <li class="categories__item">
-    <a class="category-card" [routerLink]="pathOf(group.slug)">
-      <span class="category-card__icon-wrap">
-        <app-icon class="category-card__icon" [name]="group.icon" />
-      </span>
-
-      <span class="category-card__body">
-        <span class="category-card__count">
-          {{ group.lessons.length }} {{ group.lessons.length === 1 ? 'aula' : 'aulas' }}
-        </span>
-        <span class="category-card__title">{{ group.title }}</span>
-        <span class="category-card__description">{{ group.description }}</span>
-      </span>
-
-      <svg class="category-card__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M9 6l6 6-6 6" />
-      </svg>
-    </a>
+    <app-nav-card
+      [link]="pathOf(group.slug)"
+      [icon]="group.icon"
+      [meta]="group.lessons.length + (group.lessons.length === 1 ? ' aula' : ' aulas')"
+      [title]="group.title"
+      [description]="group.description" />
   </li>
   }
 </ul>

@@ -10,13 +10,13 @@ const DOUBLE_INLAYS = [12];
 @Component({
   selector: 'app-fretboard-map-section',
   templateUrl: './fretboard-map-section.component.html',
-  styleUrl: './fretboard-map-section.component.css'
+  styleUrls: ['../../../../shared/ui/neck/neck-grid.css', '../../../../shared/ui/neck/neck-grid-labeled.css', './fretboard-map-section.component.css']
 })
 export class FretboardMapSectionComponent {
   private readonly preferences = inject(PreferencesService);
 
   readonly fretCount = FRET_COUNT;
-  readonly mirrored = computed(() => this.preferences.dominantHand() === 'left_handed');
+  readonly mirrored = this.preferences.isLeftHanded;
 
   /** Casas na ordem de exibição: crescente para destros, decrescente (espelhada) para canhotos. */
   readonly frets = computed(() => {
