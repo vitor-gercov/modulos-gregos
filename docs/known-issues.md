@@ -18,6 +18,7 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 - **Fundo anti-flash em `index.html`:** o script inline repete `#1c1c1c`/`#f5f5f5` de propósito (roda antes do CSS, então `var()` não existe). Se mudar `--bg-base` em `tokens.css`, atualize o script. O `ThemeService` já usa o token.
 - **`dist/` e `.angular/` ficam defasados:** `dist/.../prerendered-routes.json` lista só `/` e `/metronomo`, mas o prerender atual cobre todas as rotas estáticas (`**`). Confie em `src/`. Existe também `dist/_render/` (SVGs soltos de renderização).
 - **PWA sem verificação em build real:** o service worker só existe no build de produção. Confirme no Windows (`npm run build` + servir `dist/.../browser` ou o deploy do Netlify) que `ngsw.json` lista `/index.csr.html`, que o app instala, que offline abre uma rota nunca visitada e que o aviso de atualização aparece depois de um novo deploy. Em DevTools > Application > Service Workers, "Update on reload" ajuda nos testes.
+- **`src/server.ts` precisa ficar no formato padrão do Angular:** o `@netlify/angular-runtime` compara o arquivo com os modelos conhecidos e falha o build do Netlify ("server.ts doesn't seem to be Netlify compatible") se ele for alterado. Cabeçalhos de cache vão em `public/_headers`.
 - **`package-lock.json`:** `@angular/service-worker` foi adicionado com `npm install --package-lock-only`; rode `npm install` uma vez no Windows para sincronizar o `node_modules`.
 - O build completo pode não rodar fora do Windows (esbuild em `node_modules`); `tsc`/`ngc` funcionam.
 
