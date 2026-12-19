@@ -1,0 +1,31 @@
+:host {
+    display: block;
+}
+
+.strings {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.strings__line {
+    stroke: var(--color-text-secondary);
+    stroke-linecap: round;
+}
+
+.strings__num {
+    fill: var(--color-accent-light);
+    font-family: var(--font-family);
+    font-size: 10px;
+    font-weight: var(--font-weight);
+    text-anchor: middle;
+}
+
+.strings__note {
+    fill: var(--color-text-muted);
+    font-size: 9px;
+}
+
+.string-numbers__note {
+    margin-top: 0.85rem;
+}

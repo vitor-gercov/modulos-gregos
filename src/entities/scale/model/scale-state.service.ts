@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { Shape } from './shape.model';
 import { CAGED } from './caged.model';
 import { TranspositionService } from '../lib/transposition.service';
+import { PreferencesService } from 'shared/lib/preferences.service';
 
 const SCALE_LABELS: Record<string, string> = {
   major: 'Maior',
@@ -17,14 +18,13 @@ const INTERVAL_NAMES: Record<number, string> = {
 @Injectable({ providedIn: 'root' })
 export class ScaleStateService {
   private readonly transposition = inject(TranspositionService);
+  private readonly preferences = inject(PreferencesService);
 
   readonly key = signal('C');
   readonly scaleSelected = signal('major');
-  readonly dominantHand = signal('right_handed');
-  readonly stringCount = signal<number>(6);
 
   readonly caged = computed<Shape[]>(() => {
-    const shapes = new CAGED(this.scaleSelected(), this.dominantHand()).shapes;
+    const shapes = new CAGED(this.scaleSelected(), this.preferences.dominantHand()).shapes;
     return this.transposition.transposeShapes(shapes, this.key());
   });
 

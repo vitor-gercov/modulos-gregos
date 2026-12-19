@@ -1,0 +1,107 @@
+/*
+ * Base compartilhada do braço em grade (shape, mapa do braço, destaque e posição).
+ * Carregada por `styleUrls` antes do CSS do componente (mesma encapsulação e especificidade).
+ * As diferenças entre os componentes vêm de variáveis definidas na regra `.neck` de cada um:
+ *   --neck-cell-h        altura mínima da casa (padrão 2rem)
+ *   --neck-inlay         diâmetro das marcações 3, 5, 7, 9 e 12 (padrão 0.65rem)
+ *   --neck-line-left     início da linha da corda (padrão: largura da coluna de rótulos)
+ *   --neck-line-opacity  opacidade da corda (padrão 0.6)
+ *   --neck-number-size   fonte do número da casa (padrão 0.66rem)
+ *   --neck-numbers-gap   espaço acima da fileira de números (padrão 0.3rem)
+ * Regras em @media e as exclusivas de cada componente ficam no CSS dele.
+ */
+/* ── Espelho: madeira, cordas, trastes ──────────────────────── */
+
+.neck__board {
+    position: relative;
+    padding: var(--neck-pad) 0;
+    border: 1px solid var(--color-border-medium);
+    border-radius: var(--radius-sm);
+    background: linear-gradient(180deg,
+            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)),
+            var(--bg-surface-2) 50%,
+            color-mix(in srgb, var(--bg-surface-2) 82%, var(--bg-base)));
+    box-shadow: inset 0 1px 0 var(--color-surface-hover), inset 0 -2px 6px var(--color-border-subtle);
+    overflow: hidden;
+}
+
+.neck__row {
+    position: relative;
+    z-index: 1;
+}
+
+/* Corda: linha que atravessa o centro da linha, com leve brilho de metal. */
+.neck__row::before {
+    content: '';
+    position: absolute;
+    left: var(--neck-line-left, var(--label-w));
+    right: 0;
+    top: 50%;
+    height: var(--string-w);
+    transform: translateY(-50%);
+    border-radius: 1px;
+    background: linear-gradient(180deg, var(--color-text-secondary), var(--color-text-subtle));
+    opacity: var(--neck-line-opacity, 0.6);
+}
+
+/* Traste: barra à direita da casa (à esquerda no modo canhoto). */
+.neck__cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--neck-cell-h, 2rem);
+    border-right: 3px solid var(--neck-fret);
+}
+
+.neck--mirrored .neck__cell {
+    border-right: 0;
+    border-left: 3px solid var(--neck-fret);
+}
+
+/* ── Marcações do espelho ───────────────────────────────────── */
+
+.neck__inlays {
+    position: absolute;
+    inset: 0;
+}
+
+.neck__inlay {
+    position: relative;
+}
+
+.neck__inlay--single::after, .neck__inlay--double::before, .neck__inlay--double::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    width: var(--neck-inlay, 0.65rem);
+    height: var(--neck-inlay, 0.65rem);
+    border-radius: 50%;
+    background: var(--color-border-medium);
+    transform: translate(-50%, -50%);
+}
+
+.neck__inlay--single::after {
+    top: 50%;
+}
+
+.neck__inlay--double::before {
+    top: 33%;
+}
+
+.neck__inlay--double::after {
+    top: 67%;
+}
+
+/* ── Numeração das casas ────────────────────────────────────── */
+
+.neck__numbers {
+    margin-top: var(--neck-numbers-gap, 0.3rem);
+}
+
+.neck__number {
+    text-align: center;
+    font-family: var(--font-family);
+    font-size: var(--neck-number-size, 0.66rem);
+    color: var(--color-text-muted);
+}

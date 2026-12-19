@@ -1,0 +1,14 @@
+<div class="hand-toggle" role="group" aria-label="Mão dominante">
+    <button class="hand-toggle__btn" type="button"
+        [class.hand-toggle__btn--active]="hand() === 'right_handed'"
+        [attr.aria-pressed]="hand() === 'right_handed'"
+        (click)="hand.set('right_handed')">
+        👉 Destro
+    </button>
+    <button class="hand-toggle__btn" type="button"
+        [class.hand-toggle__btn--active]="hand() === 'left_handed'"
+        [attr.aria-pressed]="hand() === 'left_handed'"
+        (click)="hand.set('left_handed')">
+        👈 Canhoto
+    </button>
+</div>

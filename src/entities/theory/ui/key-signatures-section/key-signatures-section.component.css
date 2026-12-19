@@ -1,0 +1,68 @@
+:host {
+    display: block;
+}
+
+.keys__subtitle {
+    margin-top: 1.25rem;
+}
+
+.keys__note {
+    margin-top: 0.85rem;
+}
+
+.keys__order {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.keys__order-item {
+    padding: 0.2rem 0.55rem;
+    border: 1px solid var(--color-border);
+    border-radius: 2rem;
+    background: var(--color-surface-tint);
+    font-family: var(--font-family);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text-muted);
+}
+
+.keys__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+}
+
+.keys__table th,
+.keys__table td {
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+}
+
+.keys__table thead th {
+    font-size: 0.62rem;
+    font-weight: var(--font-weight);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+}
+
+.keys__table tbody tr:last-child th,
+.keys__table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.keys__table td {
+    font-family: var(--font-family);
+}
+
+.keys__major {
+    font-family: var(--font-family);
+    font-weight: var(--font-weight);
+    color: var(--color-accent-light);
+}

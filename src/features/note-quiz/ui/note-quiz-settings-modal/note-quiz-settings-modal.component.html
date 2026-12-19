@@ -1,0 +1,82 @@
+<app-help-modal
+  label="Configurações"
+  triggerIcon="settings"
+  [iconOnly]="true"
+  ariaLabel="Configurar o exercício"
+  title="Configurações"
+  subtitle="Escolha o tipo de pergunta, as cordas e as casas que quer treinar">
+  <section class="settings">
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Tipo de pergunta</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllKinds()">
+        {{ setup.allKindsSelected() ? 'Limpar' : 'Selecionar todas' }}
+      </button>
+    </div>
+    <div class="settings__modes" role="group" aria-label="Tipo de pergunta">
+      @for (option of kinds; track option.kind) {
+      <button type="button" class="pill pill--wide" [class.pill--active]="isKindSelected(option.kind)"
+        [attr.aria-pressed]="isKindSelected(option.kind)" (click)="setup.toggleKind(option.kind)">
+        {{ option.label }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">
+      Na nota, mostramos uma posição e você diz qual é. Na posição, dizemos a nota e a corda e você toca no braço onde
+      ela fica. Com os dois marcados, cada pergunta sorteia um tipo.
+    </p>
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Cordas</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllStrings()">
+        {{ setup.allStringsSelected() ? 'Limpar' : 'Selecionar todas' }}
+      </button>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Cordas">
+      @for (string of stringsLowToHigh(); track string.id) {
+      <button type="button" class="pill" [class.pill--active]="isStringSelected(string.id)"
+        [attr.aria-pressed]="isStringSelected(string.id)" [attr.aria-label]="'Corda ' + stringNumber(string.number)"
+        (click)="setup.toggleString(string.id)">
+        {{ stringNumber(string.number) }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">
+      Da mais grave (6ª) à mais aguda (1ª); a numeração segue a quantidade de cordas escolhida nas preferências.
+    </p>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Casas</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllFrets()">
+        {{ setup.allFretsSelected() ? 'Limpar' : 'Selecionar todas' }}
+      </button>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Casas">
+      @for (fret of allFrets; track fret) {
+      <button type="button" class="pill" [class.pill--active]="isFretSelected(fret)"
+        [attr.aria-pressed]="isFretSelected(fret)"
+        [attr.aria-label]="fret === 0 ? 'Casa 0 (corda solta)' : 'Casa ' + fret" (click)="setup.toggleFret(fret)">
+        {{ fret }}
+      </button>
+      }
+    </div>
+    <p class="settings__note">
+      A casa 0 é a corda solta.
+      @if (isKindSelected('position')) {
+      Nas perguntas de posição, as casas escolhidas definem quais notas serão pedidas; você pode tocar em qualquer casa da corda.
+      }
+    </p>
+
+    @if (recordsEnabled()) {
+    <app-records-egg>
+      Com tudo ligado (todas as cordas, todas as casas e os dois tipos de pergunta), os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.
+    </app-records-egg>
+    }
+
+    @if (!chosenStrings().length) {
+    <p class="settings__warn" role="status">Selecione ao menos uma corda.</p>
+    } @else if (!chosenFrets().length) {
+    <p class="settings__warn" role="status">Selecione ao menos uma casa.</p>
+    } @else if (!chosenKinds().length) {
+    <p class="settings__warn" role="status">Selecione ao menos um tipo de pergunta.</p>
+    }
+  </section>
+</app-help-modal>

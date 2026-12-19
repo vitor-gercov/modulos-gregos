@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+.major-minor__subtitle {
+    margin-top: 1.25rem;
+}
+
+.major-minor__tip {
+    margin-top: 0.85rem;
+}

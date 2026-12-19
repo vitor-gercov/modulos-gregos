@@ -1,0 +1,74 @@
+:host {
+    display: block;
+}
+
+.fretboard-map {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.25rem;
+}
+
+.neck {
+    --neck-fret: var(--color-text-subtle);
+    --neck-pad: 0.45rem;
+    --label-w: 3.1rem;
+    min-width: 34rem;
+    --neck-line-opacity: 0.75;
+    --neck-cell-h: 2.15rem;
+    --neck-inlay: 0.7rem;
+    --neck-numbers-gap: 0.35rem;
+    --neck-number-size: 0.68rem;
+}
+
+/* ── Nome da corda ──────────────────────────────────────────── */
+
+.neck__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    background: var(--color-surface-tint);
+    font-family: var(--font-family);
+}
+
+.neck__label-num {
+    font-size: 0.58rem;
+    letter-spacing: 0.04em;
+    color: var(--color-text-subtle);
+}
+
+.neck__label-letter {
+    font-size: 0.8rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text-muted);
+}
+
+/* ── Notas ──────────────────────────────────────────────────── */
+
+.neck__note {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.55rem;
+    height: 1.55rem;
+    border-radius: 50%;
+    border: 1px solid var(--color-border-medium);
+    background: var(--bg-surface);
+    color: var(--color-text-subtle);
+    font-size: 0.6rem;
+    line-height: 1;
+}
+
+.neck__note--natural {
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1.5px solid var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 20%, var(--bg-surface));
+    color: var(--color-accent-light);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight);
+    box-shadow: 0 1px 3px var(--color-border-medium);
+}

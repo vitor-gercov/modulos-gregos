@@ -1,0 +1,47 @@
+<section>
+    <h3 class="modal-section-label">Mapa do braço</h3>
+    <p class="modal-intro-small">
+        Referência das notas nos primeiros 12 trastes em afinação padrão.
+        <strong class="text--accent">Notas naturais</strong> estão destacadas. Use
+        este mapa para localizar a tônica antes de aplicar o shape.
+    </p>
+
+    <div class="fretboard-map">
+        <div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="fretCount" role="table"
+            aria-label="Mapa das notas no braço, da casa 0 à casa 12">
+            <div class="neck__board">
+                <div class="neck__grid neck__inlays" aria-hidden="true">
+                    <span class="neck__label-space"></span>
+                    @for (fret of frets(); track fret) {
+                    <span class="neck__inlay" [class.neck__inlay--single]="inlay(fret) === 'single'"
+                        [class.neck__inlay--double]="inlay(fret) === 'double'"></span>
+                    }
+                </div>
+
+                @for (guitarString of strings(); track guitarString.number; let i = $index) {
+                <div class="neck__grid neck__row" role="row" [style.--string-w.px]="1 + i * 0.4">
+                    <span class="neck__label" role="rowheader"
+                        [attr.aria-label]="'Corda ' + guitarString.number + ', ' + guitarString.label">
+                        <span class="neck__label-num">{{ guitarString.number }}</span>
+                        <span class="neck__label-letter">{{ guitarString.label }}</span>
+                    </span>
+                    @for (cell of guitarString.cells; track cell.fret) {
+                    <span class="neck__cell" role="cell" [class.neck__cell--open]="cell.fret === 0"
+                        [class.neck__cell--last]="cell.fret === fretCount - 1">
+                        <span class="neck__note" [class.neck__note--natural]="cell.natural">{{ cell.note }}</span>
+                    </span>
+                    }
+                </div>
+                }
+            </div>
+
+            <div class="neck__grid neck__numbers" role="row">
+                <span class="neck__label-space" aria-hidden="true"></span>
+                @for (fret of frets(); track fret) {
+                <span class="neck__number" role="columnheader"
+                    [attr.aria-label]="fret === 0 ? 'Corda solta' : 'Casa ' + fret">{{ fret }}</span>
+                }
+            </div>
+        </div>
+    </div>
+</section>

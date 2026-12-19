@@ -33,7 +33,7 @@
     background: var(--color-accent);
     border-color: var(--color-accent);
     color: white;
-    font-weight: 500;
+    font-weight: var(--font-weight);
 }
 
 .tone-selector__key:focus-visible {

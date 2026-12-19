@@ -1,0 +1,106 @@
+:host {
+    display: block;
+}
+
+.cycle {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0 0 0.85rem;
+}
+
+.cycle__svg {
+    display: block;
+    width: 100%;
+    max-width: 22rem;
+    margin: 0 auto;
+}
+
+.cycle__arrow-line {
+    fill: none;
+    stroke: var(--color-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.8;
+}
+
+.cycle__arrow-head {
+    fill: var(--color-accent);
+    opacity: 0.8;
+}
+
+.cycle__title {
+    font-size: 11px;
+    font-weight: var(--font-weight);
+    fill: var(--color-accent-light);
+}
+
+.cycle__step {
+    font-family: var(--font-family);
+    font-size: 9px;
+    fill: var(--color-text-subtle);
+}
+
+.cycle__signature {
+    font-family: var(--font-family);
+    font-size: 9.5px;
+    fill: var(--color-text-subtle);
+}
+
+.cycle__node-circle {
+    fill: var(--color-surface-tint);
+    stroke: var(--color-border);
+    stroke-width: 1.5;
+}
+
+.cycle__node--start .cycle__node-circle {
+    fill: var(--color-accent-tint);
+    stroke: var(--color-accent);
+}
+
+.cycle__note {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: var(--font-weight);
+    fill: var(--color-text);
+}
+
+.cycle__note--small {
+    font-size: 10.5px;
+}
+
+.cycle__sequence {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.3rem 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.cycle__sequence-item {
+    font-family: var(--font-family);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text-muted);
+}
+
+.cycle__sequence-item:first-child {
+    color: var(--color-accent-light);
+}
+
+.cycle__sequence-item:not(:last-child)::after {
+    content: '→';
+    margin: 0 0.4rem;
+    color: var(--color-text-subtle);
+    font-weight: var(--font-weight);
+}
+
+.cycle__caption {
+    margin: 0;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: var(--color-text-subtle);
+    text-align: center;
+}

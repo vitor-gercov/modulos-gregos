@@ -1,0 +1,79 @@
+<button class="preferences-sidebar__trigger" type="button" aria-label="Abrir preferências"
+    aria-haspopup="dialog" (click)="open()">
+    <svg class="preferences-sidebar__trigger-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0" />
+        <circle cx="16" cy="6" r="2" />
+        <circle cx="10" cy="12" r="2" />
+        <circle cx="18" cy="18" r="2" />
+    </svg>
+</button>
+
+<dialog #dialog class="preferences-sidebar__dialog" aria-labelledby="preferences-sidebar-title"
+    (click)="onBackdropClick($event)" (close)="onDialogClosed()">
+    <div class="preferences-sidebar__panel">
+        <div class="preferences-sidebar__header">
+            <div>
+                <h2 class="preferences-sidebar__title" id="preferences-sidebar-title">Preferências</h2>
+                <p class="preferences-sidebar__subtitle">Valem para todas as páginas nesta sessão</p>
+            </div>
+            <button class="preferences-sidebar__close" type="button" (click)="close()" aria-label="Fechar preferências">
+                <svg class="preferences-sidebar__close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="preferences-sidebar__body">
+            <fieldset class="fieldset">
+                <legend class="fieldset__legend">Mão dominante</legend>
+                @for (hand of hands; track hand.value) {
+                <span class="radio-option">
+                    <input class="radio-option__input" type="radio" name="preferences_dominant_hand"
+                        [id]="'preferences_hand_' + hand.value" [value]="hand.value"
+                        [checked]="preferences.dominantHand() === hand.value"
+                        (change)="preferences.dominantHand.set(hand.value)">
+                    <label class="radio-option__label" [for]="'preferences_hand_' + hand.value"
+                        [class.radio-option__label--active]="preferences.dominantHand() === hand.value">
+                        <span aria-hidden="true">{{ hand.icon }}</span> {{ hand.label }}
+                    </label>
+                </span>
+                }
+            </fieldset>
+
+            <fieldset class="fieldset">
+                <legend class="fieldset__legend">Quantidade de cordas</legend>
+                @for (count of stringCounts; track count) {
+                <span class="radio-option">
+                    <input class="radio-option__input" type="radio" name="preferences_string_count"
+                        [id]="'preferences_strings_' + count" [value]="count"
+                        [checked]="preferences.stringCount() === count"
+                        (change)="preferences.stringCount.set(count)">
+                    <label class="radio-option__label" [for]="'preferences_strings_' + count"
+                        [class.radio-option__label--active]="preferences.stringCount() === count">
+                        {{ count }} cordas
+                    </label>
+                </span>
+                }
+            </fieldset>
+
+            <fieldset class="fieldset">
+                <legend class="fieldset__legend">Tema</legend>
+                @for (theme of themes; track theme.value) {
+                <span class="radio-option">
+                    <input class="radio-option__input" type="radio" name="preferences_theme"
+                        [id]="'preferences_theme_' + theme.value" [value]="theme.value"
+                        [checked]="themeService.theme() === theme.value"
+                        (change)="themeService.theme.set(theme.value)">
+                    <label class="radio-option__label" [for]="'preferences_theme_' + theme.value"
+                        [class.radio-option__label--active]="themeService.theme() === theme.value">
+                        <span aria-hidden="true">{{ theme.icon }}</span> {{ theme.label }}
+                    </label>
+                </span>
+                }
+            </fieldset>
+        </div>
+    </div>
+</dialog>

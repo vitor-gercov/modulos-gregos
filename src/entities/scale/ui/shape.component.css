@@ -1,41 +1,64 @@
-.shape-table {
-    width: 100%;
-    border-collapse: collapse;
+.neck {
+    --neck-fret: var(--color-text-subtle);
+    --neck-pad: 0.45rem;
+    --neck-line-left: 0;
+    --neck-line-opacity: 0.75;
+    --neck-cell-h: 2.15rem;
+    --neck-inlay: 0.7rem;
+    --neck-numbers-gap: 0.35rem;
+    --neck-number-size: 0.68rem;
 }
 
-.shape-table__cell {
-    border: 1px solid var(--color-border);
-    padding: 6px 8px;
-    font-size: 0.82rem;
-    text-align: center;
+.neck__row, .neck__inlays, .neck__numbers {
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 }
 
-.shape-table__header-cell {
-    background-color: var(--bg-surface-2);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--color-text-muted);
-    font-weight: 500;
+.neck__cell:last-child {
+    border-right-width: 0;
 }
 
-.shape-table__row-header {
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
-    font-weight: 400;
-    white-space: nowrap;
-    background-color: rgba(0, 0, 0, 0.15);
+.neck--mirrored .neck__cell:first-child {
+    border-left-width: 0;
 }
 
-.shape-table__cell--nota {
-    box-shadow: inset 0 0 0 1px var(--color-accent);
-    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
-    color: var(--color-accent);
-    font-weight: 500;
+.neck--mirrored .neck__cell:last-child {
+    border-left-width: 3px;
 }
 
-.shape-table__cell--tonic {
+/* ── Notas ──────────────────────────────────────────────────── */
+
+.neck__note {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 20%, var(--bg-surface));
+    color: var(--color-accent-light);
+    font-size: 0.72rem;
+    font-weight: var(--font-weight);
+    line-height: 1;
+    box-shadow: 0 1px 3px var(--color-border-medium);
+}
+
+.neck__note--tonic {
     background: var(--color-accent);
-    box-shadow: none;
     color: white;
+    box-shadow: 0 0 0 3px var(--color-accent-glow), 0 1px 3px var(--color-border-medium);
+}
+
+@media screen and (max-width: 480px) {
+    .neck__note {
+        width: 1.5rem;
+        height: 1.5rem;
+        font-size: 0.65rem;
+    }
+
+    .neck__cell {
+        min-height: 1.9rem;
+    }
 }

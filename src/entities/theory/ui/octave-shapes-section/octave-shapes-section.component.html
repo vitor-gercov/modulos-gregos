@@ -1,0 +1,20 @@
+<section>
+    <h3 class="modal-section-label">Oitavas: duas cordas acima, duas casas à frente</h3>
+    <p class="modal-intro-small">
+        Pegue uma nota e suba duas cordas, em direção às mais agudas: a mesma nota está
+        <strong class="text--accent">duas casas à frente</strong>, uma oitava acima. Vale para os saltos da 6ª para a
+        4ª corda e da 5ª para a 3ª.
+    </p>
+    <app-fretboard-highlight [shortcuts]="twoFrets" [lastFret]="7" />
+
+    <h3 class="modal-section-label fb-section__subtitle">A exceção da corda B</h3>
+    <p class="modal-intro-small">
+        Quando o salto passa entre a G (3ª) e a B (2ª), são <strong class="text--accent">três casas</strong> à frente.
+        É a mesma diferença da casa 5: entre a G e a B há 4 casas, não 5. Isso vale para os saltos da 4ª para a 2ª
+        corda e da 3ª para a 1ª.
+    </p>
+    <app-fretboard-highlight [shortcuts]="threeFrets" [lastFret]="7" />
+    <p class="modal-intro-small">
+        Funciona nos dois sentidos: descendo duas cordas, volte duas casas (ou três, se o salto passar pela B).
+    </p>
+</section>

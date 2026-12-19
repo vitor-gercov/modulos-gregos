@@ -1,0 +1,34 @@
+.fret-basics__legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin: 0.5rem 0 0.85rem;
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+}
+
+.fret-basics__swatch {
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.3rem;
+}
+
+.fret-basics__swatch--casa {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 0.2rem;
+    background: var(--color-accent-glow);
+    border: 1px solid var(--color-accent-border);
+}
+
+.fret-basics__swatch--fret {
+    width: 0.2rem;
+    height: 1rem;
+    border-radius: 0.1rem;
+    background: var(--color-accent-light);
+}
+
+.info-list {
+    margin-bottom: 0.85rem;
+}

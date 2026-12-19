@@ -1,0 +1,66 @@
+:host {
+    display: block;
+}
+
+.parts {
+    display: grid;
+    gap: 1rem;
+    align-items: center;
+}
+
+@media screen and (min-width: 560px) {
+    .parts {
+        grid-template-columns: 19rem 1fr;
+    }
+}
+
+.parts__figure {
+    align-self: start;
+}
+
+.parts__list .info-list__item {
+    grid-template-columns: 6.5rem 1fr;
+}
+
+.guitar {
+    display: block;
+    width: 100%;
+    max-width: 18rem;
+    height: auto;
+    margin: 0 auto;
+}
+
+.guitar__outline {
+    fill: none;
+    stroke: var(--color-guitar-outline);
+    stroke-width: 2;
+    stroke-linejoin: round;
+}
+
+.guitar__body {
+    fill: var(--color-guitar-body);
+}
+
+.guitar__frets {
+    stroke: var(--color-guitar-frets);
+    stroke-width: 0.85;
+}
+
+.guitar__leaders {
+    stroke: var(--color-accent);
+    stroke-width: 0.8;
+    stroke-linecap: round;
+}
+
+.guitar__dots,
+.guitar__markers {
+    fill: var(--color-accent);
+}
+
+.guitar__numbers {
+    fill: white;
+    font-family: var(--font-family);
+    font-size: 8.8px;
+    font-weight: var(--font-weight);
+    text-anchor: middle;
+}

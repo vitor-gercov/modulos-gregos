@@ -1,0 +1,36 @@
+<section>
+    <h3 class="modal-section-label">Os tipos de acorde</h3>
+    <p class="modal-intro-small">
+        Todo tipo de acorde é uma <strong class="text--accent">fórmula</strong>: quais graus da escala entram e se algum
+        deles é abaixado ou levantado (<strong class="text--accent">♭</strong> abaixa um semitom,
+        <strong class="text--accent">♯</strong> sobe um). A fórmula vale para qualquer tônica; os exemplos abaixo estão
+        em C.
+    </p>
+
+    @for (group of groups; track group.title) {
+    <h3 class="modal-section-label chord-types__subtitle">{{ group.title }}</h3>
+    <p class="modal-intro-small">{{ group.description }}</p>
+    <div class="info-grid info-grid--2">
+        @for (chord of group.chords; track chord.symbol) {
+        <div class="info-card">
+            <span class="info-card__tag">{{ chord.tag }}</span>
+            <h4 class="info-card__title">{{ chord.symbol }}</h4>
+            <span class="chord-types__formula">Fórmula: {{ chord.formula }}</span>
+            <app-chord-notes [notes]="chord.notes" [labels]="chord.labels" />
+            <p class="info-card__text">{{ chord.sound }}.</p>
+        </div>
+        }
+    </div>
+    }
+
+    <h3 class="modal-section-label chord-types__subtitle">Cuidado com o "7"</h3>
+    <div class="info-card">
+        <span class="info-card__tag">Atenção</span>
+        <p class="info-card__text">
+            <strong>C7</strong> e <strong>Cmaj7</strong> não são o mesmo acorde. Na cifra, o 7 sozinho significa
+            <strong>sétima menor</strong> (♭7, 10 semitons acima da tônica), o tipo "dominante". A sétima maior (7, 11
+            semitons) precisa do <strong>maj</strong> escrito. Na próxima aula você vai ver que o acorde
+            com sétima menor sobre o 5º grau (o dominante) é o que mais pede para voltar à tônica.
+        </p>
+    </div>
+</section>

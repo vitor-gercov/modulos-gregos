@@ -16,9 +16,14 @@ export class ThemeService {
       effect(() => {
         const theme = this.theme();
         document.documentElement.setAttribute('data-theme', theme);
-        document.documentElement.style.backgroundColor =
-          theme === 'dark' ? '#1c1c1c' : '#f5f5f5';
-        localStorage.setItem(STORAGE_KEY, theme);
+        // O CSS já carregou aqui: o fundo segue o token do tema.
+        document.documentElement.style.backgroundColor = 'var(--bg-base)';
+        // Texto puro (não JSON): o script de `index.html` lê a mesma chave antes do Angular carregar.
+        try {
+          localStorage.setItem(STORAGE_KEY, theme);
+        } catch {
+          // armazenamento indisponível: vale só até recarregar
+        }
       });
     }
   }
@@ -29,7 +34,12 @@ export class ThemeService {
 
   private getInitialTheme(): Theme {
     if (!this.isBrowser) return 'dark';
-    const stored = localStorage.getItem(STORAGE_KEY) as Theme | null;
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // armazenamento indisponível: segue a preferência do sistema
+    }
     if (stored === 'light' || stored === 'dark') return stored;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }

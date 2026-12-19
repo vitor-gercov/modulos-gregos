@@ -1,0 +1,48 @@
+<section>
+    <h3 class="modal-section-label">Maior ou menor: tudo está na terça</h3>
+    <p class="modal-intro-small">
+        As duas tríades mais usadas têm a <strong class="text--accent">tônica e a quinta iguais</strong>. A única nota
+        que muda é a <strong class="text--accent">terça</strong>: no acorde maior ela fica
+        <strong class="text--accent">4 semitons</strong> acima da tônica (terça maior); no menor, fica
+        <strong class="text--accent">3 semitons</strong> (terça menor), uma casa mais baixa.
+    </p>
+
+    <div class="info-grid info-grid--2">
+        <div class="info-card">
+            <span class="info-card__tag">Maior</span>
+            <h4 class="info-card__title">{{ majorName }}</h4>
+            <app-chord-notes [notes]="majorNotes" [labels]="majorLabels" [accent]="[1]" />
+            <p class="info-card__text">Terça maior (4 semitons). Som claro, estável e aberto.</p>
+        </div>
+        <div class="info-card">
+            <span class="info-card__tag">Menor</span>
+            <h4 class="info-card__title">{{ minorName }}</h4>
+            <app-chord-notes [notes]="minorNotes" [labels]="minorLabels" [accent]="[1]" />
+            <p class="info-card__text">Terça menor (3 semitons). Som mais sombrio e introspectivo.</p>
+        </div>
+    </div>
+
+    <h3 class="modal-section-label major-minor__subtitle">Duas terças empilhadas</h3>
+    <p class="modal-intro-small">
+        Uma tríade são duas terças empilhadas, e a quinta fica sempre a 7 semitons da tônica. O que muda é a ordem:
+    </p>
+    <ul class="info-list">
+        <li class="info-list__item"><span class="info-list__term">Maior</span><span>terça maior embaixo e menor em cima: <strong>4 + 3 = 7 semitons</strong>.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Menor</span><span>terça menor embaixo e maior em cima: <strong>3 + 4 = 7 semitons</strong>.</span></li>
+    </ul>
+
+    <h3 class="modal-section-label major-minor__subtitle">O que isso muda no som</h3>
+    <p class="modal-intro-small">
+        O acorde maior tende a soar <strong class="text--accent">alegre, brilhante e resolvido</strong>; o menor, mais
+        <strong class="text--accent">triste, sério ou melancólico</strong>. É uma tendência, não uma regra: o
+        andamento, o ritmo e os acordes ao redor também pesam muito.
+    </p>
+    <div class="info-card major-minor__tip">
+        <span class="info-card__tag">Macete</span>
+        <p class="info-card__text">
+            Para transformar um acorde maior em menor, <strong>abaixe a terça um semitom</strong> (uma casa) e mantenha
+            o resto. Para fazer o contrário, suba a terça uma casa. Em cifra, o menor ganha um
+            <strong>m</strong> depois da letra: C é maior, Cm é menor.
+        </p>
+    </div>
+</section>

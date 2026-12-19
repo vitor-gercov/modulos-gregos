@@ -1,0 +1,12 @@
+<ol class="trail__list" [attr.aria-label]="'Aulas: ' + group().title">
+    @for (lesson of group().lessons; track lesson.slug) {
+    <li class="trail__item">
+        <app-nav-card
+            [link]="pathOf(lesson.slug)"
+            [icon]="lesson.icon"
+            [meta]="'Aula ' + lessons.numberOf(lesson.slug)"
+            [title]="lesson.title"
+            [description]="lesson.summary" />
+    </li>
+    }
+</ol>

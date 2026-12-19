@@ -1,0 +1,102 @@
+.lesson-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.5rem 0 1rem;
+}
+
+/* ── Cabeçalho ───────────────────────────────────────────────── */
+
+.lesson-page__header {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lesson-page__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 50%;
+  color: var(--color-accent-hover);
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.lesson-page__back:hover {
+  background: var(--color-accent-muted);
+  border-color: var(--color-accent-border-strong);
+  color: var(--color-accent-light);
+}
+
+.lesson-page__back:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.lesson-page__back-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.lesson-page__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.lesson-page__step {
+  font-size: 0.72rem;
+  color: var(--color-text-subtle);
+  letter-spacing: 0.04em;
+}
+
+/* ── Conteúdo ────────────────────────────────────────────────── */
+
+.lesson-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* ── Rodapé ──────────────────────────────────────────────────── */
+
+.lesson-page__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.lesson-page__actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.lesson-page__button {
+  flex: 1;
+}
+
+@media screen and (min-width: 700px) {
+  .lesson-page__actions {
+    justify-content: flex-end;
+  }
+
+  .lesson-page__button {
+    flex: 0 0 auto;
+    min-width: 12rem;
+  }
+}
+
+@media screen and (min-width: 700px) {
+  .lesson-page {
+    padding-top: 2rem;
+  }
+}

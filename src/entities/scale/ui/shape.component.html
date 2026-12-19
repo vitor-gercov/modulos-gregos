@@ -1,20 +1,35 @@
 @if(shape) {
 <app-card [title]="shape.title">
-    <table class="shape-table">
-        <tbody>
-            @for(guitarString of shape.guitarStrings.slice(-stringCount); track $index) {
-            <tr>
-                @for(note of guitarString.notes; track $index) {
-                <td class="shape-table__cell" [ngClass]="{
-                    'shape-table__cell--nota': note !== '',
-                    'shape-table__cell--tonic': note !== '' && note === tonic
-                }">
-                    {{ note }}
-                </td>
+    <div class="neck" [class.neck--mirrored]="mirrored" [style.--cols]="shape.frets.length"
+        role="img" [attr.aria-label]="description">
+        <div class="neck__board">
+            <div class="neck__inlays" aria-hidden="true">
+                @for(fret of shape.frets; track $index) {
+                <span class="neck__inlay" [class.neck__inlay--single]="inlay(fret) === 'single'"
+                    [class.neck__inlay--double]="inlay(fret) === 'double'"></span>
                 }
-            </tr>
+            </div>
+
+            @for(guitarString of strings; track $index) {
+            <div class="neck__row" [style.--string-w.px]="stringWidth($index)">
+                @for(note of guitarString.notes; track $index) {
+                <span class="neck__cell">
+                    @if(note !== '') {
+                    <span class="neck__note" [class.neck__note--tonic]="note === tonic">{{ note }}</span>
+                    }
+                </span>
+                }
+            </div>
             }
-        </tbody>
-    </table>
+        </div>
+
+        @if(showFretNumbers) {
+        <div class="neck__numbers" aria-hidden="true">
+            @for(fret of shape.frets; track $index) {
+            <span class="neck__number">{{ fret }}</span>
+            }
+        </div>
+        }
+    </div>
 </app-card>
 }

@@ -1,0 +1,12 @@
+:host {
+    display: block;
+}
+
+.caged-benefits__subtitle {
+    margin-top: 1.25rem;
+}
+
+.caged-benefits__link {
+    display: block;
+    margin-top: 1.25rem;
+}

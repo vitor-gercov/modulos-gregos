@@ -1,0 +1,138 @@
+:host {
+    display: block;
+    margin: 0.75rem 0 1.25rem;
+}
+
+.neck {
+    --neck-fret: var(--color-text-subtle);
+    --neck-pad: 0.4rem;
+    --label-w: 2.2rem;
+}
+
+.neck__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-tint);
+    font-family: var(--font-family);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text-muted);
+}
+
+/* ── Linhas dos atalhos (cobrem só as colunas das casas; cada corda ocupa 1/6 da altura) ── */
+
+.neck__links {
+    position: absolute;
+    top: var(--neck-pad);
+    bottom: var(--neck-pad);
+    left: var(--label-w);
+    right: 0;
+    width: calc(100% - var(--label-w));
+    height: calc(100% - 2 * var(--neck-pad));
+    pointer-events: none;
+}
+
+.neck--mirrored .neck__links {
+    left: 0;
+    right: var(--label-w);
+}
+
+.neck__link {
+    stroke: var(--color-accent-light);
+    stroke-width: 2;
+    stroke-dasharray: 5 4;
+    vector-effect: non-scaling-stroke;
+}
+
+/* ── Marcações ──────────────────────────────────────────────── */
+
+.neck__marker {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    font-size: 0.68rem;
+    font-weight: var(--font-weight);
+    line-height: 1;
+}
+
+.neck__marker--origin {
+    background: var(--color-accent);
+    color: white;
+    box-shadow: 0 0 0 3px var(--color-accent-glow);
+}
+
+.neck__marker--target {
+    background: var(--bg-surface);
+    border: 2px solid var(--gold);
+    color: var(--color-text);
+    box-shadow: 0 0 0 3px var(--gold-tint);
+}
+
+.neck__marker--neutral {
+    background: var(--bg-surface);
+    border: 1px solid var(--color-border-medium);
+    color: var(--color-text-secondary);
+}
+
+.neck__number--marked {
+    font-weight: var(--font-weight);
+    color: var(--color-accent-light);
+}
+
+.neck__legend {
+    display: flex;
+    gap: 1rem;
+    margin: 0.6rem 0 0;
+    font-size: 0.72rem;
+    color: var(--color-text-muted);
+}
+
+.neck__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.neck__legend-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    box-sizing: border-box;
+    border-radius: 50%;
+}
+
+.neck__legend-dot--origin {
+    background: var(--color-accent);
+}
+
+.neck__legend-dot--target {
+    background: var(--bg-surface);
+    border: 2px solid var(--gold);
+}
+
+@media screen and (max-width: 480px) {
+    .neck {
+        --label-w: 2rem;
+    }
+
+    .neck__cell {
+        min-height: 1.75rem;
+    }
+
+    .neck__marker {
+        width: 1.35rem;
+        height: 1.35rem;
+        font-size: 0.58rem;
+    }
+
+    .neck__number {
+        font-size: 0.58rem;
+    }
+}

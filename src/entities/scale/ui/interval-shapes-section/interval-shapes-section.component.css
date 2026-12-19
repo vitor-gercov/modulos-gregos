@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+.interval-shapes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.85rem;
+}
+
+.interval-shapes app-shape {
+    flex: 1 1 15rem;
+    min-width: 0;
+}

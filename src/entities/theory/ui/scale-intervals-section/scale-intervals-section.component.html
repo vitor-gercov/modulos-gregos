@@ -1,0 +1,17 @@
+<section>
+    <h3 class="modal-section-label">Intervalos por escala</h3>
+    <div class="scale-intervals">
+        @for (scale of scaleIntervals; track scale.name) {
+        <div class="scale-intervals__row">
+            <span class="scale-intervals__name">{{ scale.name }}</span>
+            <div class="scale-intervals__chips">
+                @for (interval of scale.intervals; track interval) {
+                <span class="interval-chip" [class.interval-chip--tonic]="interval === 'T'">
+                    {{ interval }}
+                </span>
+                }
+            </div>
+        </div>
+        }
+    </div>
+</section>

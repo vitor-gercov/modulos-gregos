@@ -1,0 +1,46 @@
+<section>
+    @if (shortcut() === 5) {
+        <h3 class="modal-section-label">Casa 5: a corda vizinha mais aguda</h3>
+        <p class="modal-intro-small">
+            Na <strong class="text--accent">casa 5</strong> de uma corda você encontra a nota da corda solta vizinha mais
+            aguda (a que fica logo acima no diagrama). É o mesmo truque usado para afinar por comparação, na aula
+            Cordas e afinação.
+        </p>
+        <app-fretboard-highlight [shortcuts]="shortcuts()" [lastFret]="5" />
+        <div class="modal-intro-section">
+            <p class="modal-intro">
+                <strong class="text--accent">Exceção:</strong> na 3ª corda (G) a nota da 2ª corda solta (B) está na
+                <strong>casa 4</strong>, e não na 5. Entre a G e a B a distância é de 4 casas; entre as outras cordas
+                vizinhas é de 5.
+            </p>
+        </div>
+    }
+    @else if (shortcut() === 7) {
+        <h3 class="modal-section-label">Casa 7: a corda vizinha mais grave</h3>
+        <p class="modal-intro-small">
+            O caminho inverso também funciona: na <strong class="text--accent">casa 7</strong> de uma corda você encontra
+            a nota da corda solta vizinha mais grave (a que fica logo abaixo no diagrama), uma oitava acima. É o mesmo
+            fato visto do outro lado: 5 casas para um lado e 7 para o outro somam 12, uma oitava.
+        </p>
+        <app-fretboard-highlight [shortcuts]="shortcuts()" [lastFret]="8" />
+        <div class="modal-intro-section">
+            <p class="modal-intro">
+                <strong class="text--accent">Exceção:</strong> na 2ª corda (B) a nota da 3ª corda solta (G) está na
+                <strong>casa 8</strong>, e não na 7, pela mesma razão da casa 5.
+            </p>
+        </div>
+    }
+    @else if (shortcut() === 12) {
+        <h3 class="modal-section-label">Casa 12: a corda solta de novo</h3>
+        <p class="modal-intro-small">
+            Na <strong class="text--accent">casa 12</strong> de qualquer corda você encontra a mesma nota da corda solta,
+            uma oitava acima. Depois dela o braço se repete: a casa 13 é a nota da casa 1, a 14 é a da casa 2, e assim por
+            diante.
+        </p>
+        <app-fretboard-highlight [shortcuts]="shortcuts()" />
+        <p class="modal-intro-small">
+            Por isso basta conhecer as casas de 0 a 11 de cada corda. E o caminho inverso também ajuda: a casa 11 é sempre
+            um semitom <strong class="text--accent">abaixo</strong> da corda solta.
+        </p>
+    }
+</section>

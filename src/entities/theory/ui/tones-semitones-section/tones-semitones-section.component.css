@@ -1,0 +1,52 @@
+:host {
+    display: block;
+}
+
+.tones-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+}
+
+.tone-def {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-surface-tint);
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+}
+
+.tone-def__header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tone-def__symbol {
+    font-size: 1rem;
+    font-weight: var(--font-weight);
+    color: var(--color-accent-light);
+    font-family: var(--font-family);
+    min-width: 2rem;
+}
+
+.tone-def__name {
+    font-size: 0.82rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text);
+}
+
+.tone-def__desc {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+.tone-def__example {
+    font-size: 0.72rem;
+    color: var(--color-text-subtle);
+    font-family: var(--font-family);
+}

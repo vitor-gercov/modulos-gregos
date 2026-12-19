@@ -1,0 +1,22 @@
+<section>
+    <h3 class="modal-section-label">Músicas de referência</h3>
+    <p class="modal-intro-small">
+        Um truque clássico é <strong class="text--accent">associar cada intervalo a uma música que você já conhece</strong>:
+        ao ouvir duas notas, cante mentalmente o começo da música e veja qual combina. Em quase todas, o intervalo está
+        nas duas primeiras notas e <strong class="text--accent">sobe</strong>, como no exercício. Se alguma não for
+        familiar para você, troque por outra: o que vale é a que você reconhece de cara.
+    </p>
+    <ul class="info-list">
+        @for (item of intervalSongs; track item.symbol) {
+        <li class="info-list__item">
+            <strong class="info-list__term interval-songs__term">{{ item.symbol }} <span class="interval-songs__name">{{ item.name }}</span></strong>
+            <span>
+                {{ item.songs.join(' · ') }}
+                @if (item.note) {
+                <small class="interval-songs__note">{{ item.note }}</small>
+                }
+            </span>
+        </li>
+        }
+    </ul>
+</section>

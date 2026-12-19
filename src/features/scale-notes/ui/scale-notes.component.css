@@ -4,8 +4,14 @@
     gap: 0.5rem;
 }
 
+.scale-notes__help,
 .scale-notes__help-row {
     display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.scale-notes__help-row {
     justify-content: flex-end;
 }
 
@@ -33,7 +39,7 @@
 
 .scale-note__name {
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: var(--font-weight);
     color: var(--color-accent);
     line-height: 1;
 }

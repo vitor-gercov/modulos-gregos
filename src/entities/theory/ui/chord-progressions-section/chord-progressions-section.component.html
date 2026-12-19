@@ -1,0 +1,43 @@
+<section>
+    <h3 class="modal-section-label">Combinando acordes</h3>
+    <p class="modal-intro-small">
+        Uma <strong class="text--accent">progressão</strong> é uma sequência de acordes. Escrevê-la em graus (I, IV, V…)
+        a torna "portátil": você aprende uma vez e toca em qualquer tom. Veja algumas das mais comuns, mostradas em C:
+    </p>
+
+    <div class="info-grid info-grid--2">
+        @for (progression of progressions; track progression.numerals) {
+        <div class="info-card">
+            <span class="info-card__tag">{{ progression.style }}</span>
+            <h4 class="info-card__title">{{ progression.numerals }}</h4>
+            <span class="progressions__chords">{{ progression.inC }}</span>
+            <p class="info-card__text">{{ progression.text }}</p>
+        </div>
+        }
+    </div>
+    <p class="modal-intro-small progressions__note">
+        Em G, a progressão I – V – vi – IV vira <strong>{{ popInG }}</strong>; em C, é <strong>{{ popInC }}</strong>. Mudou
+        o tom, mas a sensação é a mesma.
+    </p>
+
+    <h3 class="modal-section-label progressions__subtitle">Como dar o clima que você quer</h3>
+    <ul class="info-list">
+        <li class="info-list__item"><span class="info-list__term">Estabilidade</span><span>Começar e terminar na tônica (I) dá sensação de casa, de algo resolvido.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Resolução forte</span><span>Do dominante para a tônica (V → I) é a chegada mais conclusiva: a tensão se desfaz de uma vez.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Resolução suave</span><span>Da subdominante para a tônica (IV → I) também fecha, mas de um jeito mais calmo e aberto, como um "amém".</span></li>
+        <li class="info-list__item"><span class="info-list__term">Suspense</span><span>Terminar no dominante (V) deixa uma pergunta no ar, como se a frase pedisse continuação.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Surpresa</span><span>Do dominante ir para o vi, em vez do I, quebra a expectativa e soa mais melancólico.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Brilho x melancolia</span><span>Mais acordes maiores (I, IV, V) deixam o clima aberto e direto. Mais acordes menores (ii, iii, vi) deixam mais introspectivo.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Mudar o centro</span><span>Se a música começa e descansa no vi (menor), ela passa a soar como no tom menor relativo, mesmo usando os acordes do tom maior.</span></li>
+    </ul>
+
+    <h3 class="modal-section-label progressions__subtitle">Para experimentar</h3>
+    <div class="info-card">
+        <span class="info-card__tag">Exercício</span>
+        <p class="info-card__text">
+            Toque a progressão I – IV – V em C e depois em G, sentindo que ela soa igual. Em seguida troque um acorde
+            maior por menor (por exemplo, o IV por Fm em C) e perceba como o clima muda na hora, sem trocar mais nada. Por
+            fim, mude só o acorde em que a música termina e escute a diferença entre fechar no I, no IV ou no V.
+        </p>
+    </div>
+</section>

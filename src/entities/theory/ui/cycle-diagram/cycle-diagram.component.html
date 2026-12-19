@@ -1,0 +1,32 @@
+<figure class="cycle info-figure">
+    <svg class="cycle__svg" [attr.viewBox]="'0 0 ' + size + ' ' + size" role="img" [attr.aria-label]="ariaLabel()">
+        <g class="cycle__center" [attr.transform]="arrow().transform || null">
+            <path class="cycle__arrow-line" [attr.d]="arrow().line" />
+            <polygon class="cycle__arrow-head" [attr.points]="arrow().head" />
+        </g>
+        <text class="cycle__title" [attr.x]="size / 2" [attr.y]="size / 2 - 2" text-anchor="middle">{{ title() }}</text>
+        <text class="cycle__step" [attr.x]="size / 2" [attr.y]="size / 2 + 11" text-anchor="middle">{{ step() }}</text>
+
+        @for (node of nodes(); track node.noteLines[0]) {
+        <text class="cycle__signature" [attr.x]="node.signatureX" [attr.y]="node.signatureY" text-anchor="middle"
+            dominant-baseline="central">{{ node.signature }}</text>
+        <g class="cycle__node" [class.cycle__node--start]="node.start">
+            <circle class="cycle__node-circle" [attr.cx]="node.x" [attr.cy]="node.y" [attr.r]="noteRadius" />
+            @for (line of node.noteLines; track line; let index = $index) {
+            <text class="cycle__note" [class.cycle__note--small]="node.noteLines.length > 1" [attr.x]="node.x"
+                [attr.y]="node.noteLines.length > 1 ? node.y - 4 + index * 11 : node.y" text-anchor="middle"
+                dominant-baseline="central">{{ line }}</text>
+            }
+        </g>
+        }
+    </svg>
+    <ol class="cycle__sequence" [attr.aria-label]="'Sequência de notas'">
+        @for (note of sequence(); track note) {
+        <li class="cycle__sequence-item">{{ note }}</li>
+        }
+    </ol>
+    <figcaption class="cycle__caption">
+        Os números dentro do círculo são a armadura de clave: quantos sustenidos (#) ou bemóis (b) a tonalidade maior
+        tem. A seta mostra o sentido de leitura, a partir do C.
+    </figcaption>
+</figure>

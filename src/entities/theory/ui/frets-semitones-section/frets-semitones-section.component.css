@@ -1,0 +1,107 @@
+:host {
+    display: block;
+}
+
+.semitone-rule {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-surface-tint);
+    border: 1px solid var(--color-border);
+    border-radius: 0.65rem;
+    margin-bottom: 0.85rem;
+}
+
+.semitone-rule__equation {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.semitone-rule__pill {
+    padding: 0.25rem 0.7rem;
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border: 1px solid var(--color-accent-border);
+    border-radius: 2rem;
+    font-size: 0.8rem;
+    font-weight: var(--font-weight);
+    color: var(--color-accent-light);
+    font-family: var(--font-family);
+}
+
+.semitone-rule__eq {
+    font-size: 0.9rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text-subtle);
+}
+
+.semitone-rule__desc {
+    margin: 0;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+    line-height: 1.55;
+}
+
+.fret-example {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.fret-example__label {
+    font-size: 0.65rem;
+    font-weight: var(--font-weight);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-subtle);
+}
+
+.fret-example__row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+}
+
+.fret-example__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.4rem 0.6rem;
+    background: var(--color-surface-tint);
+    border: 1px solid var(--color-border);
+    border-radius: 0.5rem;
+    min-width: 2.2rem;
+}
+
+.fret-example__item--open {
+    border-color: var(--color-accent-border);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+}
+
+.fret-example__note {
+    font-size: 0.82rem;
+    font-weight: var(--font-weight);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    line-height: 1;
+}
+
+.fret-example__item--open .fret-example__note {
+    color: var(--color-accent-light);
+}
+
+.fret-example__num {
+    font-size: 0.6rem;
+    color: var(--color-text-subtle);
+    font-family: var(--font-family);
+}
+
+.fret-example__arrow {
+    font-size: 0.9rem;
+    color: var(--color-text-subtle);
+    flex-shrink: 0;
+}

@@ -41,7 +41,7 @@
 
 .footer-nav__label {
   font-size: 0.68rem;
-  font-weight: 500;
+  font-weight: var(--font-weight);
   letter-spacing: 0.03em;
 }
 

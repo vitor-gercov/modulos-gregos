@@ -1,0 +1,16 @@
+<section>
+    <h3 class="modal-section-label">Shape no instrumento</h3>
+    <p class="modal-intro-small">
+        Shape de 3 cordas e 3 notas por corda. Replique o padrão abaixo a partir da
+        <strong class="text--accent">tônica (T)</strong> em qualquer posição do braço para encontrar os intervalos
+        respectivos. <strong class="text--accent">Atenção:</strong> Esses shapes valem apenas partindo das duas
+        primeiras cordas do instrumento, por conta da diferença de intervalo que existe entre a corda G e a B.
+    </p>
+
+    <div class="interval-shapes">
+        @for (shape of shapes(); track shape.title) {
+        <app-shape [shape]="shape" tonic="T" [stringCount]="3" [mirror]="isLeft()" [showFretNumbers]="false"
+            [alignTop]="true" />
+        }
+    </div>
+</section>

@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.categories__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

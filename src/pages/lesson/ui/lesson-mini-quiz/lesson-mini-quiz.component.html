@@ -1,0 +1,74 @@
+<section class="mini-quiz" aria-labelledby="mini-quiz-title">
+  <h3 id="mini-quiz-title" class="modal-section-label">Teste o que aprendeu</h3>
+
+  @switch (phase()) {
+  @case ('idle') {
+  <p class="modal-intro-small">
+    Algumas perguntas rápidas com o que esta aula mostrou: veja a posição no braço e diga a nota. Sem tempo e sem
+    nota, é só para fixar.
+  </p>
+  <button type="button" class="btn btn--primary mini-quiz__start" (click)="start()">Começar</button>
+  }
+
+  @case ('playing') {
+  <p class="mini-quiz__counter">Pergunta {{ index() + 1 }} de {{ questions().length }}</p>
+  <p class="mini-quiz__question">
+    Corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>,
+    casa <span class="text--accent">{{ current().fret }}</span>
+  </p>
+
+  <app-fretboard-position [strings]="strings" [stringIndex]="currentStringIndex()" [fret]="current().fret"
+    [note]="chosen() ? current().answer : null" />
+
+  <div class="mini-quiz__options">
+    @for (option of options; track option.note) {
+    <button type="button" class="mini-quiz__option" [disabled]="chosen() !== null"
+      [attr.data-state]="optionState(option.note)" (click)="answer(option.note)">
+      {{ option.abc }}
+    </button>
+    }
+  </div>
+
+  <div class="mini-quiz__bar" [class.mini-quiz__bar--correct]="lastAnswer()?.correct === true"
+    [class.mini-quiz__bar--wrong]="lastAnswer()?.correct === false">
+    <p class="mini-quiz__feedback" aria-live="polite">
+      @if (lastAnswer(); as result) {
+      @if (result.correct) {
+      <strong>Correto!</strong>
+      } @else {
+      <strong>Incorreto.</strong> A resposta é {{ label(result.question.answer) }}.
+      }
+      }
+    </p>
+    <button type="button" class="btn btn--primary" [disabled]="chosen() === null" (click)="next()">
+      {{ isLast() ? 'Ver resultado' : 'Continuar' }}
+    </button>
+  </div>
+  }
+
+  @case ('result') {
+  <p class="mini-quiz__score">
+    <span class="mini-quiz__score-value">{{ correctCount() }}/{{ answers().length }}</span> acertos
+  </p>
+
+  @if (mistakes().length) {
+  <ul class="mini-quiz__mistakes">
+    @for (item of mistakes(); track $index) {
+    <li>
+      Corda {{ stringNumber(item.question.string.number) }}, casa {{ item.question.fret }}:
+      <strong>{{ label(item.question.answer) }}</strong>
+      <span class="mini-quiz__chosen">(você respondeu {{ label(item.chosen) }})</span>
+    </li>
+    }
+  </ul>
+  } @else {
+  <p class="mini-quiz__success">Nenhum erro. Ótimo trabalho!</p>
+  }
+
+  <div class="mini-quiz__actions">
+    <button type="button" class="btn btn--primary" (click)="start()">Tentar de novo</button>
+    <a class="btn" [routerLink]="practicePath">Praticar mais</a>
+  </div>
+  }
+  }
+</section>

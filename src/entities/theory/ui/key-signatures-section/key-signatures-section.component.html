@@ -1,0 +1,64 @@
+<section>
+    <h3 class="modal-section-label">Armadura de clave: sustenidos e bemóis</h3>
+    <p class="modal-intro-small">
+        A <strong class="text--accent">armadura de clave</strong> é o conjunto de sustenidos ou bemóis que uma
+        tonalidade usa o tempo todo. No círculo ela cresce um acidente por passo: cada quinta
+        <strong class="text--accent">acima</strong> (sentido horário) acrescenta
+        <strong class="text--accent">um sustenido</strong>, e cada quinta <strong class="text--accent">abaixo</strong>
+        (sentido anti-horário) acrescenta <strong class="text--accent">um bemol</strong>.
+    </p>
+
+    <div class="info-grid info-grid--2">
+        <div class="info-card">
+            <h4 class="info-card__title">Ordem dos sustenidos</h4>
+            <ol class="keys__order" aria-label="Ordem dos sustenidos">
+                @for (note of sharps; track note) {
+                <li class="keys__order-item">{{ note }}</li>
+                }
+            </ol>
+            <p class="info-card__text">É o ciclo das quintas começando no F.</p>
+        </div>
+        <div class="info-card">
+            <h4 class="info-card__title">Ordem dos bemóis</h4>
+            <ol class="keys__order" aria-label="Ordem dos bemóis">
+                @for (note of flats; track note) {
+                <li class="keys__order-item">{{ note }}</li>
+                }
+            </ol>
+            <p class="info-card__text">É o ciclo das quartas começando no B, a ordem inversa dos sustenidos.</p>
+        </div>
+    </div>
+
+    <h3 class="modal-section-label keys__subtitle">Tonalidades, armaduras e relativas menores</h3>
+    <div class="info-figure">
+        <table class="keys__table">
+            <thead>
+                <tr>
+                    <th scope="col">Tom maior</th>
+                    <th scope="col">Armadura</th>
+                    <th scope="col">Relativa menor</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (key of keys; track key.majors[0]) {
+                <tr>
+                    <th scope="row" class="keys__major">{{ key.majors.join(' / ') }}</th>
+                    <td>{{ key.signatures.join(' / ') }}</td>
+                    <td>{{ key.minors.join(' / ') }}</td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="modal-intro-small keys__note">
+        A <strong class="text--accent">relativa menor</strong> usa exatamente as mesmas notas do tom maior e começa na
+        sexta nota dele (3 semitons abaixo da tônica). Por isso C maior e A menor têm a mesma armadura.
+    </p>
+
+    <h3 class="modal-section-label keys__subtitle">Descobrindo o tom pela armadura</h3>
+    <ul class="info-list">
+        <li class="info-list__item"><span class="info-list__term">Com sustenidos</span><span>A tônica fica meio tom (1 semitom) acima do <strong>último sustenido</strong>. Com F# e C#, o último é C#, e o tom é D.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Com bemóis</span><span>A tônica é o <strong>penúltimo bemol</strong>. Com Bb, Eb e Ab, o penúltimo é Eb, e o tom é Eb. A exceção é o F, que tem um bemol só.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Tons vizinhos</span><span>Tonalidades lado a lado no círculo diferem em <strong>uma única nota</strong>. C e G, por exemplo, só se distinguem pelo F (em G ele vira F#). Por isso a modulação para um tom vizinho soa tão natural.</span></li>
+    </ul>
+</section>

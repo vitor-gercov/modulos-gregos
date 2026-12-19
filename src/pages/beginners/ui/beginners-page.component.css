@@ -1,0 +1,27 @@
+.beginners {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 1.5rem 0 1rem;
+}
+
+.beginners__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.beginners__mascot {
+  display: block;
+  width: 6.5rem;
+  height: auto;
+  margin-top: 0.25rem;
+}
+
+@media screen and (min-width: 700px) {
+  .beginners {
+    padding-top: 2rem;
+  }
+}

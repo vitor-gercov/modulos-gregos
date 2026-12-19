@@ -1,0 +1,25 @@
+.fingers {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.fingers__dot {
+    fill: var(--color-accent);
+}
+
+.fingers__number {
+    fill: white;
+    font-family: var(--font-family);
+    font-size: 10px;
+    font-weight: var(--font-weight);
+    text-anchor: middle;
+}
+
+.hands__list {
+    margin-top: 0.85rem;
+}
+
+.info-list__item {
+    grid-template-columns: minmax(6.5rem, 8rem) 1fr;
+}

@@ -1,0 +1,39 @@
+<section>
+    <h3 class="modal-section-label">Para que serve o CAGED</h3>
+    <p class="modal-intro-small">
+        O CAGED não é uma escala nem um acorde novo: é um <strong class="text--accent">método de organização</strong>.
+        Estes são os principais benefícios de estudar com ele:
+    </p>
+    <div class="info-grid info-grid--2">
+        @for (benefit of benefits; track benefit.title) {
+        <div class="info-card">
+            <span class="info-card__tag">{{ benefit.tag }}</span>
+            <h4 class="info-card__title">{{ benefit.title }}</h4>
+            <p class="info-card__text">{{ benefit.text }}</p>
+        </div>
+        }
+    </div>
+
+    <h3 class="modal-section-label caged-benefits__subtitle">O que ele não resolve sozinho</h3>
+    <div class="info-card">
+        <span class="info-card__tag">Atenção</span>
+        <p class="info-card__text">
+            O CAGED não é a única forma de percorrer o braço (existem outros sistemas, como as posições de três notas por
+            corda) e não substitui saber onde estão as notas. Você precisa achar a tônica para encaixar a forma
+            certa, e é aí que as aulas anteriores desta categoria ajudam. Ele também parte do acorde maior; para o menor,
+            valem as formas equivalentes do acorde menor.
+        </p>
+    </div>
+
+    <h3 class="modal-section-label caged-benefits__subtitle">Como começar a estudar</h3>
+    <ol class="info-steps">
+        <li class="info-steps__item"><span>Escolha um tom, por exemplo <strong class="text--accent">C</strong>.</span></li>
+        <li class="info-steps__item"><span>Toque as cinco formas em ordem, subindo o braço: C, A, G, E, D.</span></li>
+        <li class="info-steps__item"><span>Em cada forma, encontre a <strong class="text--accent">tônica</strong> e diga em
+                voz alta em que corda e casa ela está.</span></li>
+        <li class="info-steps__item"><span>Na tela de Shapes, escolha a pentatônica no mesmo tom e toque cada shape
+                olhando onde caem as notas do acorde.</span></li>
+        <li class="info-steps__item"><span>Repita tudo em outro tom: a ordem é a mesma, só a casa muda.</span></li>
+    </ol>
+    <app-help-modal-link class="caged-benefits__link" path="/shapes" label="Ver os shapes" />
+</section>

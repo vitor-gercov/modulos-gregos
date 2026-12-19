@@ -1,41 +1,20 @@
 <header class="header">
-  <div class="header__brand">
-    <img ngSrc="assets/images/logo.png" priority width="40" height="40" alt="Scales and Shapes logo">
+  <a class="header__brand" routerLink="/" aria-label="Scales and Shapes — ir para o início">
     <h1 class="header__title">Scales and Shapes.com</h1>
-  </div>
+  </a>
 
   <nav class="header__nav" aria-label="Navegação principal">
     @for (item of navItems; track item.path) {
       <a
         class="header__nav-link"
         [routerLink]="item.path"
-        routerLinkActive="header__nav-link--active"
-        [routerLinkActiveOptions]="{ exact: true }"
-        [attr.aria-current]="item.path === '/' ? 'page' : null">
+        routerLinkActive="header__nav-link--active">
         {{ item.label }}
       </a>
     }
   </nav>
 
   <div class="header__actions">
-    <button class="header__theme-toggle" type="button" (click)="themeService.toggle()"
-      [attr.aria-label]="themeService.theme() === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'">
-      @if (themeService.theme() === 'dark') {
-      <svg class="header__theme-toggle-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4" />
-        <path
-          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-      </svg>
-      } @else {
-      <svg class="header__theme-toggle-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18"
-        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-        stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-      </svg>
-      }
-    </button>
-    <app-notes-help-modal></app-notes-help-modal>
+    <app-preferences-sidebar />
   </div>
 </header>

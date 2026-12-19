@@ -1,0 +1,21 @@
+<section class="home" aria-labelledby="home-title">
+  <header class="home__header">
+    <img class="home__mascot" src="assets/images/plick/plick-waving.svg" width="904" height="684" alt="">
+    <h2 id="home-title" appSpeechBubble tail="responsive">Oi, eu sou o Plick! O que vamos estudar hoje?</h2>
+  </header>
+
+  <ul class="home__grid">
+    @for (card of cards; track card.title) {
+    <li class="home__item">
+      <app-nav-card
+        variant="tile"
+        [headingLevel]="3"
+        [link]="card.path"
+        [icon]="card.icon"
+        [title]="card.title"
+        [description]="card.description"
+        [badge]="card.path ? undefined : 'Em breve'" />
+    </li>
+    }
+  </ul>
+</section>

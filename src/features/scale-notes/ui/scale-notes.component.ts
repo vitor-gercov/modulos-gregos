@@ -5,10 +5,11 @@ import { CardHelpDirective } from 'shared/ui/card/card-help.directive';
 import { AccordionComponent } from 'shared/ui/accordion/accordion.component';
 import { ScaleStateService } from 'entities/scale/model/scale-state.service';
 import { ScaleNotesHelpModalComponent } from './scale-notes-help-modal/scale-notes-help-modal.component';
+import { NotesHelpModalComponent } from './notes-help-modal/notes-help-modal.component';
 
 @Component({
   selector: 'app-scale-notes',
-  imports: [CardComponent, CardHelpDirective, AccordionComponent, ScaleNotesHelpModalComponent],
+  imports: [CardComponent, CardHelpDirective, AccordionComponent, ScaleNotesHelpModalComponent, NotesHelpModalComponent],
   templateUrl: './scale-notes.component.html',
   styleUrl: './scale-notes.component.css'
 })

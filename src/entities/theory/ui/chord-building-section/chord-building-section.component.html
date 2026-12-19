@@ -1,0 +1,44 @@
+<section>
+    <h3 class="modal-section-label">O que é um acorde</h3>
+    <p class="modal-intro-small">
+        Um <strong class="text--accent">acorde</strong> são <strong class="text--accent">três ou mais notas tocadas ao
+            mesmo tempo</strong>. Na melodia, as notas soam uma de cada vez; no acorde, elas soam juntas e formam o
+        "chão" harmônico da música. É o acorde que dá a sensação de alegria, tristeza ou tensão por trás da melodia.
+    </p>
+
+    <h3 class="modal-section-label chord-building__subtitle">Montando uma tríade</h3>
+    <p class="modal-intro-small">
+        O acorde mais básico é a <strong class="text--accent">tríade</strong>: três notas empilhadas de duas em duas na
+        escala. O passo a passo vale para qualquer tom (aqui, em C):
+    </p>
+    <ol class="info-steps">
+        <li class="info-steps__item"><span>Escolha a <strong class="text--accent">tônica</strong>. É ela que dá nome ao
+                acorde: partindo do C, o acorde é um C.</span></li>
+        <li class="info-steps__item"><span>Escreva a <strong class="text--accent">escala maior</strong> a partir dela
+                (você viu os intervalos na aula "Intervalos nas escalas").</span></li>
+        <li class="info-steps__item"><span>Pegue uma nota, pule uma, pegue outra, pule outra e pegue a seguinte: a
+                <strong class="text--accent">1ª, a 3ª e a 5ª</strong> notas da escala.</span></li>
+    </ol>
+
+    <div class="info-figure chord-building__figure">
+        <span class="chord-building__caption">Escala de C maior, com a 1ª, a 3ª e a 5ª em destaque</span>
+        <app-chord-notes [notes]="scale" [labels]="scaleLabels" [accent]="[0, 2, 4]" />
+        <span class="chord-building__caption">Tríade de C (acorde de C maior)</span>
+        <app-chord-notes [notes]="triad" [labels]="triadLabels" [accent]="[0, 1, 2]" />
+    </div>
+
+    <h3 class="modal-section-label chord-building__subtitle">O papel de cada nota</h3>
+    <ul class="info-list">
+        <li class="info-list__item"><span class="info-list__term">Tônica (1)</span><span>A nota que dá nome ao acorde e serve de base. Um acorde de C tem o C como centro.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Terça (3)</span><span>A nota que decide o <strong>caráter</strong> do acorde: se ele é maior ou menor. É a nota mais importante da tríade.</span></li>
+        <li class="info-list__item"><span class="info-list__term">Quinta (5)</span><span>Dá firmeza e "volume" ao acorde. Quase sempre é uma <strong>quinta justa</strong> (7 semitons acima da tônica).</span></li>
+    </ul>
+
+    <h3 class="modal-section-label chord-building__subtitle">E na guitarra?</h3>
+    <p class="modal-intro-small">
+        Um acorde no braço costuma ter quatro, cinco ou seis cordas soando, mas só <strong class="text--accent">três
+            notas diferentes</strong>: as mesmas notas se repetem em oitavas diferentes. O C aberto, por exemplo, toca
+        C, E e G espalhados por várias cordas. Mudar a forma dos dedos muda a posição das notas, mas não o acorde, desde
+        que as notas continuem sendo as mesmas.
+    </p>
+</section>

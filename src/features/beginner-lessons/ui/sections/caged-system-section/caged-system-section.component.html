@@ -1,0 +1,66 @@
+<section>
+    <h3 class="modal-section-label">O que é o sistema CAGED</h3>
+    <p class="modal-intro-small">
+        <strong class="text--accent">CAGED</strong> é um jeito de enxergar o braço inteiro a partir de cinco formas de
+        acorde que você já conhece: <strong class="text--accent">C, A, G, E e D</strong>. Cada letra é o nome do acorde
+        aberto que dá origem à forma, não a nota que você está tocando.
+    </p>
+    <p class="modal-intro-small">
+        A ideia central: qualquer uma dessas formas pode ser levada para outra região do braço, usando a pestana
+        (a "barra" com o dedo indicador) no lugar da corda solta. O desenho continua o mesmo e o acorde continua sendo
+        o mesmo, só que em outro lugar.
+    </p>
+
+    <h3 class="modal-section-label caged-system__subtitle">Cinco formas, o mesmo acorde</h3>
+    <p class="modal-intro-small">
+        Veja como ficam as cinco formas quando todas tocam <strong class="text--accent">C maior</strong>, da corda solta
+        até a casa 12. Os símbolos são os mesmos dos intervalos que aparecem nos shapes de escala.
+    </p>
+    <div class="caged-system__grid">
+        @for (diagram of diagrams(); track diagram.form.letter; let index = $index) {
+        <div class="caged-system__item">
+            <app-shape [shape]="diagram.shape" tonic="T" [stringCount]="6" [mirror]="isLeft()" />
+            <p class="caged-system__caption">
+                <strong class="text--accent">{{ index + 1 }}ª forma:</strong> tônica mais grave na
+                {{ diagram.form.rootString }}ª corda, casa {{ diagram.form.rootFret }}.
+            </p>
+        </div>
+        }
+    </div>
+    <ul class="info-list">
+        <li class="info-list__item"><strong class="info-list__term">T</strong>
+            <span>Tônica: a nota C, que dá nome ao acorde (em destaque).</span></li>
+        <li class="info-list__item"><strong class="info-list__term">3M</strong>
+            <span>Terça maior: a nota que define o acorde como maior.</span></li>
+        <li class="info-list__item"><strong class="info-list__term">5J</strong>
+            <span>Quinta justa: a nota que dá estabilidade ao acorde.</span></li>
+        <li class="info-list__item"><strong class="info-list__term">Célula vazia</strong>
+            <span>Corda que não se toca nessa forma (ou casa fora dela).</span></li>
+    </ul>
+
+    <h3 class="modal-section-label caged-system__subtitle">Elas se encadeiam</h3>
+    <p class="modal-intro-small">
+        Subindo o braço, as formas aparecem sempre na mesma ordem, e cada uma se encaixa na seguinte:
+    </p>
+    <div class="info-card">
+        <span class="info-card__tag">Ordem</span>
+        <p class="caged-system__sequence" aria-label="Ordem das formas: C, A, G, E, D, e depois C de novo">
+            {{ sequence }} → C
+        </p>
+        <p class="info-card__text">
+            A sequência é um círculo: depois do D volta a forma de C, uma oitava acima (na casa 12). Por isso o braço
+            todo se resume a cinco posições que se repetem.
+        </p>
+    </div>
+
+    <h3 class="modal-section-label caged-system__subtitle">Funciona em qualquer tom</h3>
+    <p class="modal-intro-small">
+        A ordem (C, A, G, E, D) nunca muda. O que muda de tom para tom é <strong class="text--accent">por qual forma a
+        sequência começa</strong> e em que casa ela cai. Em C, o primeiro acorde é o próprio C aberto; em outros tons,
+        o acorde aberto de partida é outro, mas o encadeamento é idêntico.
+    </p>
+    <p class="modal-intro-small">
+        A mesma lógica aparece nos shapes do site: a pentatônica tem 5 shapes, que seguem essa ideia de cinco posições
+        encadeadas, e a escala maior tem 7.
+    </p>
+</section>
