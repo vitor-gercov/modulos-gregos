@@ -1,0 +1,33 @@
+:host {
+    display: block;
+}
+
+.caged-system__subtitle {
+    margin-top: 1.25rem;
+}
+
+.caged-system__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.75rem 0.75rem;
+    margin: 0.85rem 0;
+}
+
+.caged-system__item {
+    flex: 1 1 16rem;
+    min-width: 0;
+}
+
+.caged-system__caption {
+    /* O app-card tem 1,5rem de margem embaixo: compensa para a legenda ficar colada no diagrama dela. */
+    margin: -1.1rem 0 0;
+    font-size: 0.85rem;
+    color: var(--color-text-subtle);
+}
+
+.caged-system__sequence {
+    margin: 0.25rem 0 0.5rem;
+    font-size: 1.4rem;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+}

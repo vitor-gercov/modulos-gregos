@@ -30,3 +30,4 @@ export * from './harmonic-field-section/harmonic-field-section.component';
 export * from './harmonic-functions-section/harmonic-functions-section.component';
 export * from './chord-progressions-section/chord-progressions-section.component';
 export * from './interval-songs-section/interval-songs-section.component';
+export * from './caged-benefits-section/caged-benefits-section.component';

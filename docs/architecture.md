@@ -31,7 +31,7 @@ app  →  pages  →  widgets  →  features  →  entities  →  shared
 
 Estrutura interna de um slice: `ui/` (componentes), `model/` (estado, classes de domínio), `lib/` (helpers/serviços puros), `config/` (constantes). Subcomponentes ficam em subpastas do slice.
 
-Exceção consciente: `features/beginner-lessons/ui/sections/` guarda seções de aula que usam `app-shape` (camada `entities/scale/ui`, acima de `entities/theory`), por isso não podem morar em `entities/theory`. A seção `interval-shapes-section` (também usada no modal de ajuda de notas da escala) mora dentro do próprio slice `entities/scale/ui/`, ao lado do `ShapeComponent`.
+Exceção consciente: `features/beginner-lessons/ui/sections/` guarda seções de aula que usam `app-shape` (camada `entities/scale/ui`, acima de `entities/theory`), por isso não podem morar em `entities/theory`. A seção `interval-shapes-section` (também usada no modal de ajuda de notas da escala) mora dentro do próprio slice `entities/scale/ui/`, ao lado do `ShapeComponent`. A seção `caged-system-section` (aula 25, diagramas das cinco formas CAGED) fica em `features/beginner-lessons/ui/sections/` pelo mesmo motivo.
 
 ### Path aliases (`tsconfig.json`, `baseUrl: src`)
 
@@ -83,10 +83,12 @@ src/
 │   │   ├── ui/shape.component.*           #   diagrama de um shape (braço em CSS grid: trastes, cordas, notas e número das casas; inputs `mirror`, `showFretNumbers`, `alignTop` para shapes de exemplo)
 │   │   └── ui/interval-shapes-section/    #   seção da aula 15: shapes maior/menor em intervalos, desenhados com app-shape
 │   ├── theory/                            # conteúdo didático de teoria (fonte única dos textos)
-│   │   ├── model/{fretboard.const,intervals.const,fretboard-shortcuts.model,cycle.model,chord.model}.ts
+│   │   ├── model/{fretboard.const,intervals.const,fretboard-shortcuts.model,cycle.model,chord.model,caged.model}.ts
 │   │   ├── lib/fretboard-shortcuts.service.ts  #   ★ atalhos "se achando no braço" (catálogo + nota de cada posição, afinação padrão, saltos de quarta/quinta) + spec
 │   │   ├── lib/cycle.service.ts           #   ★ ciclo das quintas/quartas (12 tonalidades, armaduras, relativas menores) + spec
 │   │   ├── lib/chord.service.ts           #   ★ acordes (fórmulas, notas soletradas por letra), campo harmônico maior e progressões por graus + spec
+│   │   ├── lib/caged.service.ts           #   ★ sistema CAGED: as 5 formas de acorde (C A G E D) em C, ordem e casas; dados didáticos da aula 25 (notas por corda de cada forma) + spec
+│   │   ├── ui/caged-benefits-section/     #   seção da aula 25: benefícios, limites e como estudar
 │   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 20–24 e saltos de quarta/quinta das aulas 18–19)
 │   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)
 │   │   ├── ui/chord-notes/                #   fileira de notas de um acorde/escala com o grau em cima (`notes`, `labels`, `accent`); usada nas aulas 16–17

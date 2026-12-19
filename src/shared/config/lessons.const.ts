@@ -29,7 +29,8 @@ export const LESSON_SLUGS = {
     fifthAndSeventh: 'casas-5-e-7',
     octaves: 'oitavas-entre-cordas',
     anchors: 'notas-ancora',
-    combineShortcuts: 'juntando-os-atalhos'
+    combineShortcuts: 'juntando-os-atalhos',
+    caged: 'sistema-caged'
 } as const;
 
 export const lessonPath = (slug: string): string => `${LESSONS_PATH}/${slug}`;

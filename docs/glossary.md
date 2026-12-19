@@ -2,7 +2,7 @@
 title: Glossário
 scope: Termos musicais e do projeto, com a grafia usada na UI (pt-BR) e o nome no código
 read_when: Dúvida de significado, de grafia em pt-BR ou de qual símbolo do código corresponde ao termo
-last_verified: 2026-12-18
+last_verified: 2026-12-19
 ---
 
 # Glossário
@@ -13,7 +13,7 @@ last_verified: 2026-12-18
 | Tom / tonalidade | Tônica escolhida pelo usuário | `key`, `ALL_KEYS` |
 | Escala | Conjunto de notas a partir da tônica (Maior, Pentatônica, Penta Blues) | `scaleSelected`: `major` / `penta` / `penta_blues` |
 | Shape | Desenho de uma escala em uma região do braço (diagrama de um trecho do braço com trastes, cordas e notas) | classe `Shape`, `<app-shape>` |
-| CAGED | Sistema de posições do braço baseado nos formatos de acorde C-A-G-E-D; dá nome à classe que gera os shapes | `CAGED` em `caged.model.ts` |
+| CAGED | Sistema de posições do braço baseado nos formatos de acorde C-A-G-E-D; dá nome à classe que gera os shapes. A aula 25 explica o sistema (cinco formas encadeadas) | `CAGED` em `entities/scale/model/caged.model.ts` (shapes); `CagedService` (aula) |
 | Penta / Pentatônica | Escala de 5 notas; no projeto, a maior pentatônica (base C: C D E G A) | `penta` |
 | Penta Blues | Pentatônica com a nota extra "blue" (3ª menor sobre a pentatônica maior; blues maior) | `penta_blues` |
 | Oitava | Mesma nota em registro mais agudo/grave (12 semitons = casa 12 na mesma corda) | `FretboardShortcutsService` |

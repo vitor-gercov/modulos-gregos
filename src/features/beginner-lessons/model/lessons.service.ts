@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import {
   AccidentalsSectionComponent,
   AnchorNotesSectionComponent,
+  CagedBenefitsSectionComponent,
   ChordBuildingSectionComponent,
   ChordProgressionsSectionComponent,
   ChordTypesSectionComponent,
@@ -48,6 +49,7 @@ import {
   TuningSectionComponent
 } from 'entities/instrument/ui';
 import { LESSON_CATEGORY_SLUGS, LESSON_SLUGS } from 'shared/config';
+import { CagedSystemSectionComponent } from '../ui/sections/caged-system-section/caged-system-section.component';
 import { ReadingShapesSectionComponent } from '../ui/sections/reading-shapes-section/reading-shapes-section.component';
 import { UsingShapesSectionComponent } from '../ui/sections/using-shapes-section/using-shapes-section.component';
 import { Lesson, LessonGroup, LessonGroupWithLessons } from './lesson.model';
@@ -82,7 +84,7 @@ export class LessonsService {
       slug: LESSON_CATEGORY_SLUGS.fretboard,
       icon: 'fretboard-diagram',
       title: 'Se achando no braço',
-      description: 'Atalhos para encontrar qualquer nota sem decorar o braço inteiro: casas 12, 5 e 7, oitavas e notas âncora.'
+      description: 'Atalhos para encontrar qualquer nota sem decorar o braço inteiro: casas 12, 5 e 7, oitavas e notas âncora, e o sistema CAGED.'
     }
   ];
 
@@ -352,6 +354,17 @@ export class LessonsService {
         'Lembre que os atalhos valem para a afinação padrão.',
       sections: [FindAnyNoteSectionComponent],
       miniQuiz: { frets: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] }
+    },
+    {
+      slug: LESSON_SLUGS.caged,
+      group: 'fretboard',
+      icon: 'shapes',
+      title: 'Sistema CAGED',
+      summary: 'Cinco formas de acorde que mapeiam o braço inteiro, e o que você ganha com isso',
+      intro:
+        'Com os atalhos você acha qualquer nota. O CAGED vai além: organiza o braço em cinco posições encadeadas, ' +
+        'nascidas dos acordes C, A, G, E e D. Veja como funciona e por que vale a pena estudá-lo.',
+      sections: [CagedSystemSectionComponent, CagedBenefitsSectionComponent]
     }
   ];
 
