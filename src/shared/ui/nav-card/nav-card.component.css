@@ -1,5 +1,8 @@
 :host {
   display: flex;
+  /* Em um contêiner flex (ex.: item da grade da Home) o card ocupa toda a largura da célula. */
+  flex: 1;
+  min-width: 0;
 }
 
 .nav-card {
