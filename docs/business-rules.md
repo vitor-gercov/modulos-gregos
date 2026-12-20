@@ -25,7 +25,7 @@ sources:
   - src/features/beginner-lessons/model/lessons.service.ts
   - src/entities/theory/lib/fretboard-shortcuts.service.ts
   - src/app/app.routes.ts
-last_verified: 2026-12-19
+last_verified: 2026-12-20
 ---
 
 # Regras de negócio
@@ -111,13 +111,13 @@ Regras em `IntervalQuizService` e `IntervalAudioService` (`features/interval-qui
 
 ## Feedback sonoro dos quizzes (RN-FBK)
 
-Regras em `FeedbackSoundService` (`shared/lib/feedback-sound.service.ts`), no mesmo timbre de guitarra do treino de ouvido (`shared/lib/guitar-synth.ts`, RN-EAR-02). Chamado por `NoteQuizComponent` e `IntervalQuizComponent`.
+Regras em `FeedbackSoundService` (`shared/lib/feedback-sound.service.ts`), que toca arquivos `.wav` pré-gravados em `public/audio/` (`correct.wav`, `wrong.wav`, `result.wav`) com `Audio()`. Chamado por `NoteQuizComponent`, `IntervalQuizComponent` e `LessonMiniQuizComponent`.
 
-- **RN-FBK-01** — Ao responder uma pergunta (nota ou casa no quiz de notas; intervalo no treino de ouvido) toca um jingle curto. **Acerto** (`CORRECT_JINGLE`): arpejo de Mi maior subindo rápido (G#4 → B4 → E5, uma palhetada a cada 80 ms). **Erro** (`WRONG_JINGLE`): duas notas descendo em trítono (D4 → G#3, 140 ms entre elas), a última com a alavanca de tremolo mergulhando 350 cents.
-- **RN-FBK-04** — Ao terminar a sessão (fase `result`, depois de "Continuar"/"Ver resultado" nos dois quizzes) toca `RESULT_JINGLE`: corrida rápida de pentatônica de Mi menor (E4 G4 A4 B4, 70 ms entre as notas) terminando num Mi5 que ressoa ~1,4 s, tanto com 100% de acertos quanto com erros.
-- **RN-FBK-05** — Todas as notas são cordas palhetadas (`synthesizePluck`, `shared/lib/guitar-synth.ts`), cada uma com a própria cadeia de amplificador (`createGuitarAmp`, volume base 0,2 × `level`). Os jingles são dados puros (`JingleNote`: nota MIDI, instante, mergulho, duração, nível), com teste. Um harmônico artificial (pinch harmonic) foi testado no acerto e descartado a pedido do dono.
-- **RN-FBK-02** — O som vem do clique da resposta, então o navegador libera o áudio. No treino de ouvido, responder **interrompe** o intervalo que estiver soando antes do jingle ("Ouvir de novo" continua disponível). Um jingle novo corta o anterior (`stop()`), inclusive o de resposta ao entrar o de resultado.
-- **RN-FBK-03** — SSR: nenhum `AudioContext` é criado no servidor nem antes do primeiro jingle (`isPlatformBrowser`). Não há opção de silenciar (A confirmar com o dono: ver roadmap).
+- **RN-FBK-01** — Ao responder uma pergunta (nota ou casa no quiz de notas; intervalo no treino de ouvido; pergunta do mini-quiz das aulas) toca um jingle curto. **Acerto** (`correct.wav`): arpejo de Mi maior subindo rápido (G#4 → B4 → E5). **Erro** (`wrong.wav`): duas notas descendo em trítono (D4 → G#3), a última com a alavanca de tremolo mergulhando.
+- **RN-FBK-04** — Ao terminar a sessão (fase `result`, depois de "Continuar"/"Ver resultado") toca `result.wav`: corrida rápida de pentatônica de Mi menor terminando num Mi5 que ressoa, tanto com 100% de acertos quanto com erros.
+- **RN-FBK-05** — Os jingles são **arquivos `.wav`** (não são sintetizados na hora): o serviço cria um `Audio` por arquivo com `preload = 'auto'` e toca com `currentTime = 0` + `play()`. **Para trocar um jingle, substitua o `.wav` em `public/audio/`** (de preferência já cortado rente ao ataque, com fade-out de 10–30 ms e pico perto de −3 dB; mono basta). Os arquivos entram no cache offline do PWA (grupo `audio` do `ngsw-config.json`). Um harmônico artificial (pinch harmonic) foi testado no acerto e descartado a pedido do dono.
+- **RN-FBK-02** — O som vem do clique da resposta, então o navegador libera o áudio. No treino de ouvido, responder **interrompe** o intervalo que estiver soando antes do jingle ("Ouvir de novo" continua disponível). Cada jingle recomeça do início se for tocado de novo; jingles diferentes podem se sobrepor (o de resultado soa por cima do de resposta).
+- **RN-FBK-03** — SSR: nenhum `Audio` é criado no servidor (`isPlatformBrowser`). Não há opção de silenciar (A confirmar com o dono: ver roadmap).
 
 ## Metrônomo (RN-MET)
 
