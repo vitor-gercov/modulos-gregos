@@ -3,7 +3,7 @@ title: Arquitetura e organização do código
 scope: Camadas FSD, mapa de pastas/arquivos, rotas, SSR, build e deploy. Não cobre regras de negócio (ver business-rules.md).
 read_when: Criar/mover arquivos, mexer em rotas, SSR, config de build ou imports
 sources: [src/app/app.routes.ts, src/app/app.routes.server.ts, src/app/app.config.ts, src/server.ts, angular.json, tsconfig.json, package.json]
-last_verified: 2026-12-19
+last_verified: 2026-12-20
 ---
 
 # Arquitetura
@@ -69,7 +69,7 @@ src/
 ├── features/
 │   ├── tone-and-scale/ui/                 # seletor de tom (tone-selector) + escala + help-modal
 │   ├── scale-notes/ui/                    # notas da escala + intervalos; help-modals de Notas e Intervalos
-│   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante e nº de cordas
+│   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
 │   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalQuizRecordService (recorde) + IntervalAudioService (Web Audio, SSR-safe; síntese em `shared/lib/guitar-synth.ts`) + componente do quiz (estado da sessão) + `interval-quiz-settings-modal`
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
@@ -100,7 +100,7 @@ src/
     ├── config/lessons.const.ts
     ├── config/sections.const.ts          # SECTIONS: seções do site (header, barra inferior, Home) e títulos de rota
     ├── types/{guitar-string,preferences}.type.ts
-    └── lib/{theme,preferences,feedback-sound}.service.ts + persisted-state.ts (persistState/persistedSignal) + dialog-modal.ts (useDialogModal) + guitar-synth.ts   # guitar-synth: Karplus-Strong + amplificador (Web Audio), usado pelo treino de ouvido e pelos jingles
+    └── lib/{theme,preferences,feedback-sound}.service.ts + persisted-state.ts (persistState/persistedSignal) + dialog-modal.ts (useDialogModal) + guitar-synth.ts   # guitar-synth: Karplus-Strong + amplificador (Web Audio), usado pelo treino de ouvido; feedback-sound: jingles de public/audio/*.wav (Audio())
 src/assets/icons/*.svg                     # ícones em traço (ver componente app-icon)
 src/assets/images/plick/*.{svg,jpg}        # mascote Plick (palheta roxa): waving, celebrating, thinking (sem uso no momento), reading, cool-trophy, map (confuso com o mapa; usado na 404), metronome (tocando guitarra com metrônomo), listening (ouvindo uma nota), lost (desenhado à mão em SVG, sem .jpg de origem; sem uso no momento); .svg = vetorizado com fundo transparente (preferir), .jpg = original com fundo branco (1024×1024; `plick-map.jpg` é 1152×864)
 docs/                                      # esta documentação
@@ -143,6 +143,7 @@ Definidas em `src/app/app.routes.ts`:
 - `ngsw-config.json`: `index` é `/index.csr.html` (com `outputMode: server` o build não gera `index.html`) e `navigationRequestStrategy: "freshness"` (navegação tenta o servidor/prerender primeiro e, sem rede, cai no shell em cache). Grupo `app` (JS, CSS, shell) em `prefetch`: o app inteiro funciona offline depois da primeira visita; grupo `assets` (imagens, fontes, ícones) em `lazy`.
 - `public/manifest.webmanifest` (nome, `display: standalone`, atalhos, ícones) e `public/icons/` (192, 512, maskable 512, apple-touch). `background_color`/`theme_color` e o `<meta name="theme-color">` do `index.html` repetem `--bg-base` escuro (`#1c1c1c`): se mudar o token, mude aqui também.
 - Atualização: `UpdateBannerComponent` mostra "Nova versão disponível" (evento `VERSION_READY`) e recarrega ao clicar. Não recarrega sozinho, para não interromper metrônomo ou quiz.
+- `public/audio/` (`correct.wav`, `wrong.wav`, `result.wav`): jingles dos quizzes (RN-FBK-05), tocados com `Audio()`. Grupo `audio` do `ngsw-config.json` com `installMode: prefetch` (funcionam offline).
 - Cache de `ngsw-worker.js`, `ngsw.json`, `safety-worker.js` e `manifest.webmanifest` precisa ser `no-cache`: `public/_headers` (Netlify). **Não altere `src/server.ts`:** o plugin `@netlify/angular-runtime` só aceita o arquivo no formato padrão do Angular e falha o deploy se ele for modificado (o Express só é usado em `npm run serve:ssr`, sem esse cabeçalho).
 - A fonte Nunito é hospedada em `src/assets/fonts/nunito/` (latin 400/700/800/900, OFL), para funcionar offline; não há mais pedido ao Google Fonts.
 

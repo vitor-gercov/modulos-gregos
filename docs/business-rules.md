@@ -25,7 +25,7 @@ sources:
   - src/features/beginner-lessons/model/lessons.service.ts
   - src/entities/theory/lib/fretboard-shortcuts.service.ts
   - src/app/app.routes.ts
-last_verified: 2026-12-19
+last_verified: 2026-12-20
 ---
 
 # Regras de negócio
@@ -62,11 +62,12 @@ Fluxo: `ScaleStateService` (signals `key`, `scaleSelected`) + `PreferencesServic
 
 ## Preferências do usuário (RN-PRF)
 
-- **RN-PRF-01** — Preferências globais: `dominantHand` (`right_handed` padrão | `left_handed`) e `stringCount` (6 padrão | 5 | 4). Valem para todas as páginas (Shapes e quiz).
-- **RN-PRF-02** — Persistem em `localStorage`, chave `preferences`, como JSON `{ dominantHand, stringCount }`. Valores inválidos são ignorados (mantém o padrão); falha de armazenamento é silenciosa (vale só até recarregar).
+- **RN-PRF-01** — Preferências globais: `dominantHand` (`right_handed` padrão | `left_handed`), `stringCount` (6 padrão | 5 | 4) e `volume` (0–100, padrão 100). Valem para todas as páginas (Shapes e quiz); o volume vale para todos os sons (RN-PRF-06).
+- **RN-PRF-02** — Persistem em `localStorage`, chave `preferences`, como JSON `{ dominantHand, stringCount, volume }`. Valores inválidos são ignorados (mantém o padrão); falha de armazenamento é silenciosa (vale só até recarregar).
 - **RN-PRF-03** — A leitura do `localStorage` ocorre em `afterNextRender` (evita mismatch de hidratação); só depois de restaurar é que passa a gravar (não sobrescreve o salvo com o padrão).
 - **RN-PRF-05** — A aula "Intervalos nas escalas" (`interval-shapes-section`, em `entities/scale/ui`) não tem toggle próprio e desenha os shapes maior/menor com `app-shape` (sem numeração de casas): espelha o shape conforme `dominantHand` da preferência. Outras seções ainda têm toggle local (ver known-issues).
-- **RN-PRF-04** — Controle único: sidebar `<dialog>` aberta pelo botão do header ("Sou destro"/"Sou canhoto"; 6/5/4 cordas; tema Escuro/Claro, ver RN-THM-03).
+- **RN-PRF-04** — Controle único: sidebar `<dialog>` aberta pelo botão do header ("Sou destro"/"Sou canhoto"; 6/5/4 cordas; tema Escuro/Claro, ver RN-THM-03; slider de volume, RN-PRF-06).
+- **RN-PRF-06** — **Volume** (`PreferencesService.volume`, inteiro de 0 a 100, 0 = mudo): slider "Volume" na sidebar (passo 5, com o valor em %). O ganho aplicado é `volumeGain = (volume / 100)²` (curva quadrática, porque o ouvido percebe o volume em escala logarítmica) e multiplica o nível de **todos os sons**: jingles dos quizzes (`Audio.volume`), notas do treino de ouvido e cliques do metrônomo. Vale a partir do próximo som (o que já está tocando não muda). O metrônomo não agenda clique nenhum com o volume em 0. Ao soltar o slider toca o jingle de acerto para ouvir o nível. **Limitação:** o iOS/Safari ignora `Audio.volume`, então no iPhone o slider não muda os jingles dos quizzes (o treino de ouvido e o metrônomo, que usam Web Audio, mudam normalmente).
 
 ## Tema (RN-THM)
 
@@ -111,19 +112,19 @@ Regras em `IntervalQuizService` e `IntervalAudioService` (`features/interval-qui
 
 ## Feedback sonoro dos quizzes (RN-FBK)
 
-Regras em `FeedbackSoundService` (`shared/lib/feedback-sound.service.ts`), no mesmo timbre de guitarra do treino de ouvido (`shared/lib/guitar-synth.ts`, RN-EAR-02). Chamado por `NoteQuizComponent` e `IntervalQuizComponent`.
+Regras em `FeedbackSoundService` (`shared/lib/feedback-sound.service.ts`), que toca arquivos `.wav` pré-gravados em `public/audio/` (`correct.wav`, `wrong.wav`, `result.wav`) com `Audio()`. Chamado por `NoteQuizComponent`, `IntervalQuizComponent` e `LessonMiniQuizComponent`.
 
-- **RN-FBK-01** — Ao responder uma pergunta (nota ou casa no quiz de notas; intervalo no treino de ouvido) toca um jingle curto. **Acerto** (`CORRECT_JINGLE`): arpejo de Mi maior subindo rápido (G#4 → B4 → E5, uma palhetada a cada 80 ms). **Erro** (`WRONG_JINGLE`): duas notas descendo em trítono (D4 → G#3, 140 ms entre elas), a última com a alavanca de tremolo mergulhando 350 cents.
-- **RN-FBK-04** — Ao terminar a sessão (fase `result`, depois de "Continuar"/"Ver resultado" nos dois quizzes) toca `RESULT_JINGLE`: corrida rápida de pentatônica de Mi menor (E4 G4 A4 B4, 70 ms entre as notas) terminando num Mi5 que ressoa ~1,4 s, tanto com 100% de acertos quanto com erros.
-- **RN-FBK-05** — Todas as notas são cordas palhetadas (`synthesizePluck`, `shared/lib/guitar-synth.ts`), cada uma com a própria cadeia de amplificador (`createGuitarAmp`, volume base 0,2 × `level`). Os jingles são dados puros (`JingleNote`: nota MIDI, instante, mergulho, duração, nível), com teste. Um harmônico artificial (pinch harmonic) foi testado no acerto e descartado a pedido do dono.
-- **RN-FBK-02** — O som vem do clique da resposta, então o navegador libera o áudio. No treino de ouvido, responder **interrompe** o intervalo que estiver soando antes do jingle ("Ouvir de novo" continua disponível). Um jingle novo corta o anterior (`stop()`), inclusive o de resposta ao entrar o de resultado.
-- **RN-FBK-03** — SSR: nenhum `AudioContext` é criado no servidor nem antes do primeiro jingle (`isPlatformBrowser`). Não há opção de silenciar (A confirmar com o dono: ver roadmap).
+- **RN-FBK-01** — Ao responder uma pergunta (nota ou casa no quiz de notas; intervalo no treino de ouvido; pergunta do mini-quiz das aulas) toca um jingle curto. **Acerto** (`correct.wav`): arpejo de Mi maior subindo rápido (G#4 → B4 → E5). **Erro** (`wrong.wav`): duas notas descendo em trítono (D4 → G#3), a última com a alavanca de tremolo mergulhando.
+- **RN-FBK-04** — Ao terminar a sessão (fase `result`, depois de "Continuar"/"Ver resultado") toca `result.wav`: corrida rápida de pentatônica de Mi menor terminando num Mi5 que ressoa, tanto com 100% de acertos quanto com erros.
+- **RN-FBK-05** — Os jingles são **arquivos `.wav`** (não são sintetizados na hora): o serviço cria um `Audio` por arquivo com `preload = 'auto'` e toca com `currentTime = 0` + `play()`. **Para trocar um jingle, substitua o `.wav` em `public/audio/`** (de preferência já cortado rente ao ataque, com fade-out de 10–30 ms e pico perto de −3 dB; mono basta). Os arquivos entram no cache offline do PWA (grupo `audio` do `ngsw-config.json`). Um harmônico artificial (pinch harmonic) foi testado no acerto e descartado a pedido do dono.
+- **RN-FBK-02** — O som vem do clique da resposta, então o navegador libera o áudio. No treino de ouvido, responder **interrompe** o intervalo que estiver soando antes do jingle ("Ouvir de novo" continua disponível). Cada jingle recomeça do início se for tocado de novo; jingles diferentes podem se sobrepor (o de resultado soa por cima do de resposta).
+- **RN-FBK-03** — SSR: nenhum `Audio` é criado no servidor (`isPlatformBrowser`). O volume dos jingles vem de `PreferencesService.volumeGain` (RN-PRF-06); com o volume em 0 não há som.
 
 ## Metrônomo (RN-MET)
 
 - **RN-MET-01** — BPM: padrão 120; limitado a **20–240** (`setBpm` faz clamp). Ajustes: slider, botões −5/−1/+1/+5 e tap tempo.
 - **RN-MET-02** — Compasso: 2 a 7 pulsos por compasso (padrão 4). Trocar o compasso zera o pulso atual se ele ficar fora do novo limite.
-- **RN-MET-03** — Som: primeiro pulso 1000 Hz (ganho 0,9), demais 600 Hz (ganho 0,6), clique de 60 ms (oscilador + rampa exponencial).
+- **RN-MET-03** — Som: primeiro pulso 1000 Hz (ganho 0,9), demais 600 Hz (ganho 0,6), clique de 60 ms (oscilador + rampa exponencial); os ganhos são multiplicados pelo volume global (RN-PRF-06).
 - **RN-MET-04** — Agendamento por **lookahead** do Web Audio: verifica a cada 25 ms e agenda pulsos até 0,1 s à frente. Não trocar por `setInterval` simples (jitter). Mudança de BPM vale a partir do próximo pulso.
 - **RN-MET-05** — Ao iniciar: retoma o `AudioContext` se suspenso e começa no pulso 1. O pulso visual ativo acompanha o instante do clique; ao parar, nenhum pulso fica ativo.
 - **RN-MET-06** — Tap tempo: toques com mais de 2 s do anterior reiniciam a contagem; usa os últimos 5 toques; precisa de ≥ 2 toques; BPM = `round(60000 / intervalo médio)`, sujeito ao clamp de RN-MET-01.

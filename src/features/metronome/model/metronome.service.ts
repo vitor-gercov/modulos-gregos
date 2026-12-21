@@ -1,11 +1,13 @@
 import { Injectable, signal, computed, inject, PLATFORM_ID, OnDestroy } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { PreferencesService } from 'shared/lib/preferences.service';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MetronomeService implements OnDestroy {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly preferences = inject(PreferencesService);
 
   readonly bpm = signal(120);
   readonly isPlaying = signal(false);
@@ -32,6 +34,8 @@ export class MetronomeService implements OnDestroy {
   }
 
   private scheduleClick(time: number, isFirstBeat: boolean): void {
+    const volume = this.preferences.volumeGain();
+    if (volume === 0) return;
     const ctx = this.getAudioContext();
     if (!ctx) return;
 
@@ -42,8 +46,8 @@ export class MetronomeService implements OnDestroy {
     gain.connect(ctx.destination);
 
     osc.frequency.value = isFirstBeat ? 1000 : 600;
-    gain.gain.setValueAtTime(isFirstBeat ? 0.9 : 0.6, time);
-    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
+    gain.gain.setValueAtTime((isFirstBeat ? 0.9 : 0.6) * volume, time);
+    gain.gain.exponentialRampToValueAtTime(0.001 * volume, time + 0.06);
 
     osc.start(time);
     osc.stop(time + 0.06);

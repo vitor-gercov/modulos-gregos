@@ -1,10 +1,11 @@
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { useDialogModal } from 'shared/lib/dialog-modal';
+import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { PreferencesService, STRING_COUNT_OPTIONS } from 'shared/lib/preferences.service';
 import { Theme, ThemeService } from 'shared/lib/theme.service';
 import { DominantHand } from 'shared/types/preferences.type';
 
-/** Sidebar de preferências (mão dominante, quantidade de cordas, tema), aberta pelo botão do header. */
+/** Sidebar de preferências (mão dominante, quantidade de cordas, tema, volume), aberta pelo botão do header. */
 @Component({
   selector: 'app-preferences-sidebar',
   templateUrl: './preferences-sidebar.component.html',
@@ -13,6 +14,7 @@ import { DominantHand } from 'shared/types/preferences.type';
 export class PreferencesSidebarComponent {
   protected readonly preferences = inject(PreferencesService);
   protected readonly themeService = inject(ThemeService);
+  private readonly feedback = inject(FeedbackSoundService);
 
   protected readonly hands: readonly { value: DominantHand; icon: string; label: string }[] = [
     { value: 'right_handed', icon: '👉', label: 'Sou destro' },
@@ -26,6 +28,15 @@ export class PreferencesSidebarComponent {
 
   private readonly dialog = viewChild<ElementRef<HTMLDialogElement>>('dialog');
   private readonly modal = useDialogModal(this.dialog);
+
+  protected onVolumeInput(event: Event): void {
+    this.preferences.volume.set(Number((event.target as HTMLInputElement).value));
+  }
+
+  /** Ao soltar o slider, toca o jingle de acerto para a pessoa ouvir o volume escolhido. */
+  protected previewVolume(): void {
+    this.feedback.playCorrect();
+  }
 
   open = this.modal.open;
   close = this.modal.close;
