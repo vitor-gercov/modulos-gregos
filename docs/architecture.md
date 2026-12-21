@@ -69,7 +69,7 @@ src/
 ├── features/
 │   ├── tone-and-scale/ui/                 # seletor de tom (tone-selector) + escala + help-modal
 │   ├── scale-notes/ui/                    # notas da escala + intervalos; help-modals de Notas e Intervalos
-│   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante e nº de cordas
+│   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
 │   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalQuizRecordService (recorde) + IntervalAudioService (Web Audio, SSR-safe; síntese em `shared/lib/guitar-synth.ts`) + componente do quiz (estado da sessão) + `interval-quiz-settings-modal`
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente

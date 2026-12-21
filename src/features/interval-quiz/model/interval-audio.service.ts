@@ -1,5 +1,6 @@
 import { Injectable, OnDestroy, PLATFORM_ID, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { PreferencesService } from 'shared/lib/preferences.service';
 import { createGuitarAmp, makeDriveCurve, midiToFrequency, synthesizePluck } from 'shared/lib/guitar-synth';
 
 // Reexportados porque o spec do treino de ouvido (e quem já importava daqui) os usa por este caminho.
@@ -22,6 +23,7 @@ interface Voice {
 @Injectable({ providedIn: 'root' })
 export class IntervalAudioService implements OnDestroy {
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly preferences = inject(PreferencesService);
 
   /** Verdadeiro enquanto o intervalo soa (o botão "Ouvir" usa para não empilhar toques). */
   readonly isPlaying = signal(false);
@@ -108,7 +110,7 @@ export class IntervalAudioService implements OnDestroy {
     const source = ctx.createBufferSource();
     source.buffer = this.bufferFor(ctx, midi);
     this.driveCurve ??= makeDriveCurve(5);
-    const gain = createGuitarAmp(ctx, source, this.driveCurve, 0.28);
+    const gain = createGuitarAmp(ctx, source, this.driveCurve, 0.28 * this.preferences.volumeGain());
     source.start(time);
     this.voices.push({ source, gain });
   }

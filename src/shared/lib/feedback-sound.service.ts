@@ -1,5 +1,6 @@
 import { Injectable, PLATFORM_ID, inject } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
+import { PreferencesService } from 'shared/lib/preferences.service';
 
 /** Jingles de feedback: arquivos `.wav` em `public/audio/` (servidos na raiz do site). */
 export const FEEDBACK_SOUND_URLS = {
@@ -14,6 +15,7 @@ export const FEEDBACK_SOUND_URLS = {
  */
 @Injectable({ providedIn: 'root' })
 export class FeedbackSoundService {
+  private readonly preferences = inject(PreferencesService);
   private readonly sounds = new Map<keyof typeof FEEDBACK_SOUND_URLS, HTMLAudioElement>();
 
   constructor() {
@@ -40,6 +42,7 @@ export class FeedbackSoundService {
   private play(name: keyof typeof FEEDBACK_SOUND_URLS): void {
     const audio = this.sounds.get(name);
     if (!audio) return;
+    audio.volume = this.preferences.volumeGain();
     audio.currentTime = 0;
     void audio.play().catch(() => undefined);
   }

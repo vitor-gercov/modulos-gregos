@@ -74,6 +74,16 @@
                 </span>
                 }
             </fieldset>
+
+            <fieldset class="fieldset">
+                <legend class="fieldset__legend">Volume</legend>
+                <div class="preferences-sidebar__volume">
+                    <input class="preferences-sidebar__volume-slider" type="range" min="0" max="100" step="5"
+                        [value]="preferences.volume()" (input)="onVolumeInput($event)" (change)="previewVolume()"
+                        aria-label="Volume dos sons" [attr.aria-valuetext]="preferences.volume() + '%'">
+                    <output class="preferences-sidebar__volume-value">{{ preferences.volume() }}%</output>
+                </div>
+            </fieldset>
         </div>
     </div>
 </dialog>
