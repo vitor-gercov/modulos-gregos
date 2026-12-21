@@ -24,6 +24,20 @@
       Na nota, mostramos uma posição e você diz qual é. Na posição, dizemos a nota e a corda e você toca no braço onde
       ela fica. Com os dois marcados, cada pergunta sorteia um tipo.
     </p>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Braço</h3>
+    </div>
+    <div class="settings__modes">
+      <button type="button" class="pill pill--wide" [class.pill--active]="setup.hideNeck()"
+        [attr.aria-pressed]="setup.hideNeck()" (click)="setup.hideNeck.set(!setup.hideNeck())">
+        Esconder o braço
+      </button>
+    </div>
+    <p class="settings__note">
+      Sem o desenho, fica só a pergunta: você visualiza a posição de cabeça. Nas perguntas de posição o braço continua
+      aparecendo, porque é nele que você responde.
+    </p>
     <div class="settings__group-head">
       <h3 class="settings__subheading">Cordas</h3>
       <button type="button" class="link-btn" (click)="setup.toggleAllStrings()">

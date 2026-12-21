@@ -1,9 +1,9 @@
 ---
 title: Sessão "Notas no braço" (quiz)
-scope: UX, estrutura de arquivos e evoluções futuras do quiz. As regras numeradas estão em business-rules.md (RN-QZ-01…08).
+scope: UX, estrutura de arquivos e evoluções futuras do quiz. As regras numeradas estão em business-rules.md (RN-QZ-01…16).
 read_when: Trabalhar em src/features/note-quiz ou src/pages/fretboard-notes
 sources: [src/features/note-quiz/model/note-quiz.service.spec.ts, src/features/note-quiz/model/note-quiz-record.service.ts, src/shared/ui/record-badge/record-badge.component.ts, src/entities/theory/ui/fretboard-position/fretboard-position.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-cheat-sheet-modal/fretboard-notes-cheat-sheet-modal.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-help-modal/fretboard-notes-help-modal.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-find-notes-modal/fretboard-notes-find-notes-modal.component.ts, src/features/note-quiz/model/note-quiz-setup.service.ts, src/features/note-quiz/ui/note-quiz-settings-modal/note-quiz-settings-modal.component.ts, src/features/note-quiz/model/note-quiz.service.ts, src/features/note-quiz/model/note-quiz.model.ts, src/features/note-quiz/ui/note-quiz.component.ts, src/pages/fretboard-notes/ui/fretboard-notes-page.component.ts]
-last_verified: 2026-12-17
+last_verified: 2026-12-21
 ---
 
 # Sessão "Notas no braço"
@@ -23,7 +23,7 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
 2. **Numeração:** as cordas são numeradas da mais aguda (1ª) à mais grave, conforme a quantidade
    de cordas em uso. Exemplo com 4 cordas: 1ª = G, 2ª = D, 3ª = A, 4ª = E. Internamente cada corda
    tem um `id` fixo (a numeração original da guitarra) para a seleção não se perder ao mudar a preferência.
-3. **Perguntas:** exibidas de forma enxuta ("Corda 4, casa 5"), com um braço de apoio que marca a posição com "?" (a nota aparece na marcação depois de responder, RN-QZ-12). São 10 por sessão, sem repetir a mesma posição (corda + casa), apenas nas cordas e casas
+3. **Perguntas:** exibidas de forma enxuta ("Corda 4, casa 5"), com um braço de apoio que marca a posição com "?" (a nota aparece na marcação depois de responder, RN-QZ-12); o modal permite escondê-lo, ficando o Plick pensando no lugar (RN-QZ-16). São 10 por sessão, sem repetir a mesma posição (corda + casa), apenas nas cordas e casas
    escolhidas (casa 0 = corda solta).
 4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`). Nas perguntas de posição ("Onde fica a nota A na corda 6?", RN-QZ-15) não há opções: o usuário toca a casa no braço, qualquer casa com a nota acerta, e o braço mostra as casas certas depois da resposta.
 5. **Resposta:** o acerto é registrado, assim como o tempo desde a exibição da pergunta até o clique.

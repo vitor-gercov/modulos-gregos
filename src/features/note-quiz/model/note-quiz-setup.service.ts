@@ -44,19 +44,26 @@ export class NoteQuizSetupService {
   /** Tipos de pergunta selecionados (RN-QZ-15); inicialmente só o original: ver a posição e dizer a nota. */
   readonly selectedKinds = signal<ReadonlySet<QuizQuestionKind>>(new Set<QuizQuestionKind>(['note']));
 
+  /** Esconde o desenho do braço nas perguntas de nota: ficam só o enunciado e o Plick pensando (RN-QZ-16). */
+  readonly hideNeck = signal(false);
+
   constructor() {
     persistState({
       key: STORAGE_KEY,
       snapshot: () => ({
         stringIds: [...this.selectedStringIds()],
         frets: [...this.selectedFrets()],
-        kinds: [...this.selectedKinds()]
+        kinds: [...this.selectedKinds()],
+        hideNeck: this.hideNeck()
       }),
       restore: stored => {
         if (typeof stored !== 'object' || stored === null) return;
-        const { stringIds, frets, kinds } = stored as Record<string, unknown>;
+        const { stringIds, frets, kinds, hideNeck } = stored as Record<string, unknown>;
         const validStrings = new Set(this.quiz.allStrings.map(s => s.id));
         const validFrets = new Set(this.quiz.allFrets);
+        if (typeof hideNeck === 'boolean') {
+          this.hideNeck.set(hideNeck);
+        }
         if (Array.isArray(stringIds)) {
           this.selectedStringIds.set(new Set(stringIds.filter(id => validStrings.has(id))));
         }

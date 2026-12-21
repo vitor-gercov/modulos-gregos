@@ -39,6 +39,7 @@ export class NoteQuizComponent {
   protected readonly chosenFrets = this.setup.chosenFrets;
   protected readonly chosenKinds = this.setup.chosenKinds;
   protected readonly canStart = this.setup.canStart;
+  protected readonly hideNeck = this.setup.hideNeck;
 
   // ── Sessão ────────────────────────────────────────────────────
   protected readonly questions = signal<QuizQuestion[]>([]);

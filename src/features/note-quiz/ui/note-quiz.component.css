@@ -22,6 +22,11 @@
   margin: 0 auto;
 }
 
+/* Durante a pergunta (braço escondido) o Plick é menor, para as opções caberem na tela. */
+.quiz--playing .quiz__mascot {
+  width: 5.5rem;
+}
+
 .quiz__subheading {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
