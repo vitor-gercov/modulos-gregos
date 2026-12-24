@@ -51,6 +51,7 @@ last_verified: 2026-12-19
 - **Diagramas:** todo diagrama tem equivalente textual. O `app-shape` usa `role="img"` com `aria-label` gerado (`description`: corda → nota e casa); o mapa do braço e as tabelas feitas de `div`/`span` (intervalos) usam papéis ARIA de tabela (`table`/`row`/`columnheader`/`rowheader`/`cell`); glifos e setas puramente visuais (`#`, `♭`, `›`, `···`, `½T`) levam `aria-hidden="true"` quando o nome ou rótulo vem ao lado.
 - Botões de ajuda lado a lado (Notas + Intervalos em `scale-notes`) usam `[alwaysShowLabel]="true"`; sem isso, no mobile ficam só com o mesmo ícone "?".
 - Os botões de "Material de apoio" não têm ícone: usam `triggerIcon="none"` junto de `[alwaysShowLabel]="true"` (sem o rótulo sempre visível, ficariam vazios no mobile).
+- No mobile (até 768 px), todo modal abre como **bottom sheet**. Um `<dialog>` novo leva a classe `bottom-sheet`, o filho que rola leva `bottom-sheet__content`, e `shared/ui/bottom-sheet/bottom-sheet.css` entra no `styleUrls` depois do CSS do componente.
 
 ## Testes
 

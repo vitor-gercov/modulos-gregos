@@ -6,7 +6,7 @@ import { HelpModalLinkComponent } from '../help-modal-link/help-modal-link.compo
   selector: 'app-help-modal',
   imports: [HelpModalLinkComponent],
   templateUrl: './help-modal.component.html',
-  styleUrl: './help-modal.component.css'
+  styleUrls: ['./help-modal.component.css', '../bottom-sheet/bottom-sheet.css']
 })
 export class HelpModalComponent {
   label = input.required<string>();

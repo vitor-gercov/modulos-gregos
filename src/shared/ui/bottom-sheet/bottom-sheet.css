@@ -1,0 +1,43 @@
+/*
+ * Mobile: todo <dialog> do site abre como bottom sheet (folha presa à base da tela).
+ * Uso: classe "bottom-sheet" no <dialog>, "bottom-sheet__content" no filho que rola, e este arquivo
+ * DEPOIS do CSS do próprio componente no styleUrls (as regras têm a mesma especificidade).
+ */
+@media (max-width: 768px) {
+    .bottom-sheet {
+        margin: auto 0 0;
+        width: 100%;
+        height: auto;
+        max-width: none;
+        max-height: 90dvh;
+        border: 0;
+        border-top: 1px solid var(--color-accent-border);
+        border-radius: 1.25rem 1.25rem 0 0;
+        transform: translateY(100%);
+        /* Sem o "quique" do desktop: ele descolaria a folha da base da tela. */
+        transition-timing-function: ease;
+    }
+
+    .bottom-sheet[open] {
+        transform: translateY(0);
+    }
+
+    @starting-style {
+        .bottom-sheet[open] {
+            transform: translateY(100%);
+        }
+    }
+
+    .bottom-sheet__content {
+        height: auto;
+        max-height: 90dvh;
+        overscroll-behavior: contain;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bottom-sheet,
+    .bottom-sheet::backdrop {
+        transition: none;
+    }
+}

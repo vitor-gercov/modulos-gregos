@@ -10,9 +10,9 @@
     </svg>
 </button>
 
-<dialog #dialog class="preferences-sidebar__dialog" aria-labelledby="preferences-sidebar-title"
+<dialog #dialog class="preferences-sidebar__dialog bottom-sheet" aria-labelledby="preferences-sidebar-title"
     (click)="onBackdropClick($event)" (close)="onDialogClosed()">
-    <div class="preferences-sidebar__panel">
+    <div class="preferences-sidebar__panel bottom-sheet__content">
         <div class="preferences-sidebar__header">
             <div>
                 <h2 class="preferences-sidebar__title" id="preferences-sidebar-title">Preferências</h2>

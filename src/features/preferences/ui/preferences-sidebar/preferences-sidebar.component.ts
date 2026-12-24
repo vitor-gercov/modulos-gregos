@@ -9,7 +9,7 @@ import { DominantHand } from 'shared/types/preferences.type';
 @Component({
   selector: 'app-preferences-sidebar',
   templateUrl: './preferences-sidebar.component.html',
-  styleUrl: './preferences-sidebar.component.css'
+  styleUrls: ['./preferences-sidebar.component.css', '../../../../shared/ui/bottom-sheet/bottom-sheet.css']
 })
 export class PreferencesSidebarComponent {
   protected readonly preferences = inject(PreferencesService);

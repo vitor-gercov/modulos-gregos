@@ -14,8 +14,8 @@
     <span>{{ label() }}</span>
 </button>
 
-<dialog #dialog class="help-modal__dialog" (click)="onBackdropClick($event)" (close)="onDialogClosed()">
-    <div class="help-modal__content">
+<dialog #dialog class="help-modal__dialog bottom-sheet" (click)="onBackdropClick($event)" (close)="onDialogClosed()">
+    <div class="help-modal__content bottom-sheet__content">
         <div class="help-modal__header">
             <div class="help-modal__title-group">
                 <h2 class="help-modal__title">{{ title() }}</h2>
