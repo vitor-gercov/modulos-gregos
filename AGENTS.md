@@ -4,7 +4,7 @@ Ponto de entrada para agentes de IA. Este arquivo é um **roteador**: regras cr�
 
 ## O que é
 
-Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, aulas de leitura (instrumento e teoria), quiz de notas no braço, treino de ouvido (quiz de intervalos) e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `interval-quiz-setup`).
+Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, aulas de leitura (instrumento e teoria), quiz de notas no braço, treino de ouvido (quiz de intervalos) e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `interval-quiz-setup`, `xp`).
 
 ## Comandos (npm, a partir da raiz)
 
@@ -45,6 +45,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 | Continuar o exercício "Intervalos nos acordes" | [docs/plano-intervalos-nos-acordes.md](docs/plano-intervalos-nos-acordes.md) |
 | Criar o material de apoio desse exercício | [docs/plano-material-apoio-acordes.md](docs/plano-material-apoio-acordes.md) |
 | Remover recordes e tempo médio de resposta | [docs/plano-remover-recordes.md](docs/plano-remover-recordes.md) |
+| Níveis e XP | [docs/plano-niveis-xp.md](docs/plano-niveis-xp.md) |
 | Quiz "Notas no braço" em detalhe | [docs/notas-no-braco.md](docs/notas-no-braco.md) |
 | Índice completo, formato dos docs | [docs/README.md](docs/README.md) |
 

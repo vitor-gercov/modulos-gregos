@@ -7,6 +7,8 @@ sources:
   - src/entities/scale/model/caged.model.ts
   - src/entities/scale/lib/transposition.service.ts
   - src/shared/lib/preferences.service.ts
+  - src/shared/lib/xp.ts
+  - src/shared/lib/xp.service.ts
   - src/shared/lib/theme.service.ts
   - src/entities/theory/lib/cycle.service.ts
   - src/entities/theory/lib/chord.service.ts
@@ -134,6 +136,14 @@ Regras em `FeedbackSoundService` (`shared/lib/feedback-sound.service.ts`), que t
 - **RN-FBK-05** — Os jingles são **arquivos `.wav`** (não são sintetizados na hora): o serviço baixa cada arquivo inteiro (assim toca offline), decodifica no primeiro uso e toca pelo **Web Audio** (`AudioBufferSourceNode` + `GainNode`). Não usar `Audio()`/`<audio>`: no iOS o `volume` é somente leitura e o sistema mostra um player de música. **Para trocar um jingle, substitua o `.wav` em `public/audio/`** (de preferência já cortado rente ao ataque, com fade-out de 10–30 ms e pico perto de −3 dB; mono basta). Os arquivos entram no cache offline do PWA (grupo `audio` do `ngsw-config.json`). Um harmônico artificial (pinch harmonic) foi testado no acerto e descartado a pedido do dono.
 - **RN-FBK-02** — O som vem do clique da resposta, então o navegador libera o áudio. No treino de ouvido, responder **interrompe** o intervalo que estiver soando antes do jingle ("Ouvir de novo" continua disponível). Cada jingle recomeça do início se for tocado de novo; jingles diferentes podem se sobrepor (o de resultado soa por cima do de resposta).
 - **RN-FBK-03** — SSR: nada é baixado nem criado no servidor (`isPlatformBrowser`). O volume dos jingles vem de `PreferencesService.volumeGain` (RN-PRF-06); com o volume em 0 não há som.
+
+## Níveis e XP (RN-XP)
+
+Regras em `shared/lib/xp.ts` e `XpService` (`shared/lib/xp.service.ts`). Os quizzes ainda não somam XP nem mostram o nível (passos em [plano-niveis-xp.md](plano-niveis-xp.md)).
+
+- **RN-XP-01** — Cada acerto em quiz vale 1 XP. O XP só mostra progresso: não desbloqueia nada.
+- **RN-XP-02** — A pessoa começa no nível 1, com 0 XP. Os níveis 1 a 10 pedem 100 XP cada para passar, e o custo sobe 10 XP a cada 10 níveis (11 a 20: 110; 21 a 30: 120). Não há nível máximo.
+- **RN-XP-03** — Só o total de XP é salvo, em `localStorage`, chave `xp` (número inteiro ≥ 0; valor inválido é ignorado). O nível e o progresso são calculados.
 
 ## Metrônomo (RN-MET)
 

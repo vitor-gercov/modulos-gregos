@@ -37,6 +37,7 @@ last_verified: 2026-12-19
 | Sessão | Página de estudo (Shapes, Notas no braço, Metrônomo…) dentro de `ToolsLayout` | rotas filhas de `ToolsLayoutComponent` |
 | BPM | Batidas por minuto (andamento) | `MetronomeService.bpm` |
 | Compasso | Quantidade de pulsos por ciclo (2–7 no app) | `beatsPerMeasure` |
+| XP / nível | Pontos ganhos por acerto em quiz / faixa de progresso calculada a partir do total | `XpService`, `levelProgress` |
 | Tap tempo | Definir BPM tocando no ritmo | `MetronomeService.tap()` |
 | Dialog / modal de ajuda | Janela nativa `<dialog>` com explicação rápida e link para a aula | `app-help-modal`, `*-help-modal` |
 | Ciclo das quintas | Círculo das 12 tonalidades em ordem de quinta justa (7 semitons), no sentido horário a partir de C | `CycleService.fifths()` |
