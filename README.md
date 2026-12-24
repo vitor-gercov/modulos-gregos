@@ -23,6 +23,7 @@ npm test           # Karma + Jasmine (precisa de Chrome)
 | `/leituras/<aula>` | Uma aula |
 | `/shapes` | Shapes de escalas (Maior, Pentatônica, Penta Blues) em 12 tons |
 | `/notas-no-braco` | Quiz para memorizar as notas no braço |
+| `/intervalos-nos-acordes` | Quiz: ache a tônica, a terça ou a quinta no desenho de um acorde maior ou menor |
 | `/treino-de-ouvido` | Quiz de intervalos: escute duas notas e descubra o intervalo |
 | `/metronomo` | Metrônomo com tap tempo |
 

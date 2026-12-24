@@ -1,0 +1,63 @@
+@switch (phase()) {
+
+@case ('setup') {
+<section class="quiz quiz--setup" aria-label="Exercício de intervalos nos acordes">
+  <div class="setup-actions">
+    @if (!canStart()) {
+    <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um shape.</p>
+    }
+    <button type="button" class="btn btn--primary" [disabled]="!canStart()" (click)="start()">Começar</button>
+  </div>
+</section>
+}
+
+@case ('playing') {
+@let question = session.current();
+<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (session.index() + 1) + ' de ' + session.questions().length">
+  <app-quiz-top [index]="session.index()" [total]="session.questions().length" [progress]="session.progress()"
+    (quit)="backToSetup()" />
+
+  <div class="prompt">
+    <p class="prompt__chord">
+      <strong>{{ question.shape.name }}</strong>
+    </p>
+    <h3 class="question">Onde está a <span class="text--accent">{{ question.degree }}</span>?</h3>
+    @if (session.answered()) {
+    <div class="after">
+      <button type="button" class="listen" (click)="showDegrees.set(!showDegrees())">
+        {{ showDegrees() ? 'Ver correção' : 'Ver os graus' }}
+      </button>
+    </div>
+    } @else {
+    <p class="quiz__hint after__placeholder">Marque todas as posições.</p>
+    }
+  </div>
+
+  <app-chord-shape-board [form]="question.form" [selected]="selected()" [targets]="question.targets" [view]="boardView()"
+    [showFretNumbers]="false" (noteToggle)="toggle($event)" />
+
+  <app-quiz-answer-bar checkLabel="Conferir" [canCheck]="selected().length > 0" (check)="check()"
+    [correct]="session.lastAnswer()?.correct" [isLast]="session.isLast()" (next)="next()">
+    @if (session.lastAnswer(); as result) {
+    {{ explain(result) }}
+    }
+  </app-quiz-answer-bar>
+</section>
+}
+
+@case ('result') {
+<app-quiz-result titleId="chord-result-title" [correctCount]="session.correctCount()" [total]="session.answers().length"
+  [mistakeCount]="session.summary().mistakes.length"
+  [perfect]="session.perfect()" (restart)="start()" (quit)="backToSetup()">
+  <ng-container ngProjectAs="[quizMistake]">
+    @for (item of session.summary().mistakes; track $index) {
+    <li class="mistakes__item">
+      <strong>{{ item.question.degree }} de {{ item.question.shape.name }}</strong>
+      <span class="mistakes__chosen mistakes__detail">{{ explain(item) }}</span>
+    </li>
+    }
+  </ng-container>
+</app-quiz-result>
+}
+
+}

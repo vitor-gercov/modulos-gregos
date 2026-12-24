@@ -5,6 +5,9 @@ import {
   CagedBenefitsSectionComponent,
   ChordBuildingSectionComponent,
   ChordProgressionsSectionComponent,
+  CagedTriadsSectionComponent,
+  ChordDegreesPracticeSectionComponent,
+  OpenChordShapesSectionComponent,
   ChordTypesSectionComponent,
   CycleFretboardSectionComponent,
   FifthsCycleSectionComponent,
@@ -261,7 +264,9 @@ export class LessonsService {
       intro:
         'Antes de falar em harmonia, você precisa saber o que é um acorde. Veja como ele é montado a partir de uma escala, ' +
         'o que diferencia o maior do menor e quais são os tipos de acorde mais usados.',
-      sections: [ChordBuildingSectionComponent, MajorMinorSectionComponent, ChordTypesSectionComponent]
+      sections: [
+        ChordBuildingSectionComponent, MajorMinorSectionComponent, CagedTriadsSectionComponent, ChordTypesSectionComponent
+      ]
     },
     {
       slug: LESSON_SLUGS.harmonicField,
@@ -364,7 +369,10 @@ export class LessonsService {
       intro:
         'Com os atalhos você acha qualquer nota. O CAGED vai além: organiza o braço em cinco posições encadeadas, ' +
         'nascidas dos acordes C, A, G, E e D. Veja como funciona e por que vale a pena estudá-lo.',
-      sections: [CagedSystemSectionComponent, CagedBenefitsSectionComponent]
+      sections: [
+        CagedSystemSectionComponent, OpenChordShapesSectionComponent, ChordDegreesPracticeSectionComponent,
+        CagedBenefitsSectionComponent
+      ]
     }
   ];
 

@@ -19,7 +19,7 @@ import { FretboardNotesHelpModalComponent } from './fretboard-notes-help-modal/f
     SpeechBubbleComponent
   ],
   templateUrl: './fretboard-notes-page.component.html',
-  styleUrl: './fretboard-notes-page.component.css'
+  styleUrls: ['../../../shared/ui/quiz/quiz-page.css']
 })
 export class FretboardNotesPageComponent {
   /** Nas perguntas e no resultado o título, o subtítulo e o botão de ajuda somem; só aparecem na configuração. */

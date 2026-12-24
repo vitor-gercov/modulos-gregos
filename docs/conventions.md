@@ -19,6 +19,7 @@ last_verified: 2026-12-19
 - **Formatação** (`.editorconfig`): 2 espaços, UTF-8, aspas simples em `.ts`, newline final. Preserve o fim de linha de cada arquivo (CRLF/LF) e não reformate arquivos inteiros.
 - **Estado:** nada de NgRx nem `BehaviorSubject` novo. Features **escrevem** nos signals (`state.key.set(...)`); páginas e componentes de entidade **leem** os computeds. Não duplique estado em componentes.
 - **Balão de fala do Plick:** atributo `appSpeechBubble` (`shared/ui/speech-bubble`) no elemento com o texto; `tail="up"` (padrão, mascote acima), `"left"` (mascote ao lado) ou `"responsive"` (acima no mobile, ao lado a partir de 700 px). Fonte 0.95rem, peso 400 (exceção ao `--font-weight`; o `index.html` carrega Nunito 400 para isso). Não crie balões com CSS próprio.
+- **Telas de quiz:** reutilize `shared/ui/quiz` (`app-quiz-top`, `app-quiz-answer-bar`, `app-quiz-result`, e `quiz.css` via `styleUrls` antes do CSS do componente), `QuizSession` (`shared/lib/quiz-session.ts`) e `shared/lib/quiz-draw.ts`. No componente fica só o que é próprio do exercício (pergunta, opções, textos da correção). O mini-quiz das aulas ainda não usa essas peças.
 - **Projeção de conteúdo:** `app-card` aceita `[appCardHelp]` (botão de ajuda no cabeçalho) via `CardHelpDirective`.
 - **Modais:** `shared/ui/help-modal` (`<dialog>` nativo + `showModal()`); cada tópico de ajuda tem seu `*-help-modal` no slice que o usa. O botão pode ser circular só com ícone de engrenagem (`triggerIcon="settings"` + `[iconOnly]="true"` + `ariaLabel`), como no modal de configurações do quiz.
 - **Link da aula no modal:** passe `[lessonPath]="lessonPath"` ao `<app-help-modal>`; o rodapé "Ver aula completa" e o fechamento ao seguir o link já vêm do componente (não use `#modal` nem `app-help-modal-link` à mão para isso).
@@ -49,9 +50,11 @@ last_verified: 2026-12-19
 - Manter `aria-label`/`aria-live`/`role` como no metrônomo; hierarquia de títulos (`h1`→`h2`); botões como `<button type="button">`; foco visível; ícones decorativos com `aria-hidden` (já feito em `app-icon`).
 - **Diagramas:** todo diagrama tem equivalente textual. O `app-shape` usa `role="img"` com `aria-label` gerado (`description`: corda → nota e casa); o mapa do braço e as tabelas feitas de `div`/`span` (intervalos) usam papéis ARIA de tabela (`table`/`row`/`columnheader`/`rowheader`/`cell`); glifos e setas puramente visuais (`#`, `♭`, `›`, `···`, `½T`) levam `aria-hidden="true"` quando o nome ou rótulo vem ao lado.
 - Botões de ajuda lado a lado (Notas + Intervalos em `scale-notes`) usam `[alwaysShowLabel]="true"`; sem isso, no mobile ficam só com o mesmo ícone "?".
+- Os botões de "Material de apoio" não têm ícone: usam `triggerIcon="none"` junto de `[alwaysShowLabel]="true"` (sem o rótulo sempre visível, ficariam vazios no mobile).
+- No mobile (até 768 px), todo modal abre como **bottom sheet**. Um `<dialog>` novo leva a classe `bottom-sheet`, o filho que rola leva `bottom-sheet__content`, e `shared/ui/bottom-sheet/bottom-sheet.css` entra no `styleUrls` depois do CSS do componente.
 
 ## Testes
 
 - Karma + Jasmine (`npm test`, precisa de Chrome). Hoje só há specs de "should create" (boilerplate), alguns com `describe` desatualizado — ver [known-issues](known-issues.md).
-- Lógica pura sem DOM é o melhor alvo para teste unitário: `TranspositionService`, `ScaleStateService`, `FretboardShortcutsService` (cada atalho soa a mesma nota), `NoteQuizService` (sorteio sem repetição, `stringsFor` com 4/5/6 cordas, `summarize`), `LessonsService` (ordem, `next`), `PreferencesService.restore`.
-- Mudanças de domínio: conferir também visualmente em vários tons, destro/canhoto e 4/5/6 cordas, mobile e desktop, dois temas.
+- Lógica pura sem DOM é o melhor alvo para teste unitário: `TranspositionService`, `ScaleStateService`, `FretboardShortcutsService` (cada atalho soa a mesma nota), `NoteQuizService` (sorteio sem repetição, `summarize`), `LessonsService` (ordem, `next`), `PreferencesService.restore`.
+- Mudanças de domínio: conferir também visualmente em vários tons, destro/canhoto, mobile e desktop, dois temas.

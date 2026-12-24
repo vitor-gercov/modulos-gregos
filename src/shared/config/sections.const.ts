@@ -38,6 +38,13 @@ export const SECTIONS = {
         description: 'Aprenda onde cada nota fica no braço da guitarra.',
         inFooterNav: false
     },
+    chordIntervals: {
+        label: 'Intervalos nos acordes',
+        path: '/intervalos-nos-acordes',
+        icon: 'neck',
+        description: 'Ache a tônica, a terça e a quinta em acordes maiores e menores.',
+        inFooterNav: false
+    },
     earTraining: {
         label: 'Treino de ouvido',
         path: '/treino-de-ouvido',
@@ -63,4 +70,4 @@ export const HEADER_SECTIONS: readonly SiteSection[] = Object.values(SECTIONS);
 export const FOOTER_SECTIONS: readonly SiteSection[] = HEADER_SECTIONS.filter(section => section.inFooterNav);
 
 /** Ordem dos cards da Home (RN-NAV-01). */
-export const HOME_SECTION_ORDER: readonly SectionId[] = ['lessons', 'shapes', 'metronome', 'fretboardNotes', 'earTraining'];
+export const HOME_SECTION_ORDER: readonly SectionId[] = ['lessons', 'shapes', 'metronome', 'fretboardNotes', 'chordIntervals', 'earTraining'];

@@ -21,6 +21,13 @@ Ponto de partida para agentes: [`../AGENTS.md`](../AGENTS.md) (regras críticas,
 | [known-issues.md](known-issues.md) | Dívidas, código legado, armadilhas | Antes de "consertar" algo estranho |
 | [roadmap.md](roadmap.md) | Ideias e decisões adiadas | Escolher próximo passo |
 | [notas-no-braco.md](notas-no-braco.md) | Sessão do quiz em detalhe | Trabalhar em `features/note-quiz` |
+| [ideias-exercicios.md](ideias-exercicios.md) | Brainstorm de exercícios novos e desenho de "Intervalos nos acordes" | Planejar um exercício novo |
+| [plano-intervalos-nos-acordes.md](plano-intervalos-nos-acordes.md) | Passos da implementação de "Intervalos nos acordes" e situação de cada um | Continuar ou revisar essa implementação |
+| [plano-material-apoio-acordes.md](plano-material-apoio-acordes.md) | Passos do material de apoio de "Intervalos nos acordes" e situação de cada um | Implementar ou revisar esse material |
+| [plano-remover-recordes.md](plano-remover-recordes.md) | Passos da remoção dos recordes e do tempo médio de resposta | Executar ou revisar essa remoção |
+| [plano-niveis-xp.md](plano-niveis-xp.md) | Regras e passos do sistema de níveis e XP | Implementar ou revisar níveis e XP |
+| [plano-configuracao-shapes.md](plano-configuracao-shapes.md) | Passos para deixar só a escolha de shapes em "Intervalos nos acordes" | Implementar ou revisar essa simplificação |
+| [plano-so-seis-cordas.md](plano-so-seis-cordas.md) | Passos para remover a preferência de quantidade de cordas | Implementar ou revisar essa remoção |
 
 ## Padrão dos documentos
 

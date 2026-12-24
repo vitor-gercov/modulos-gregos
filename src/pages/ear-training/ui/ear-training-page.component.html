@@ -1,15 +1,15 @@
-<div class="ear-training-page">
+<div class="quiz-page">
   @if (!inSession()) {
-  <header class="ear-training-page__header">
-    <div class="ear-training-page__settings">
+  <header class="quiz-page__header">
+    <div class="quiz-page__settings">
       <app-interval-quiz-settings-modal />
     </div>
     <h2 appSectionTitle>Treino de ouvido</h2>
-    <img class="ear-training-page__mascot" src="assets/images/plick/plick-listening.svg" width="716" height="706" alt="">
+    <img class="quiz-page__mascot" src="assets/images/plick/plick-listening.svg" width="716" height="706" alt="">
     <p appSpeechBubble>Escute duas notas e descubra o intervalo entre elas. Com fones de ouvido fica ainda melhor!</p>
-    <div class="ear-training-page__support">
+    <div class="quiz-page__support">
       <p class="modal-section-label">Material de apoio</p>
-      <div class="ear-training-page__help">
+      <div class="quiz-page__help">
         <app-ear-training-help-modal />
         <app-ear-training-intervals-modal />
         <app-ear-training-songs-modal />

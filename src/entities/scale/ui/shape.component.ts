@@ -10,7 +10,7 @@ const DOUBLE_INLAYS = [12, 24];
   selector: 'app-shape',
   imports: [CardComponent],
   templateUrl: './shape.component.html',
-  styleUrls: ['../../../shared/ui/neck/neck-grid.css', './shape.component.css']
+  styleUrls: ['../../../shared/ui/neck/neck-grid.css', '../../../shared/ui/neck/neck-notes.css', './shape.component.css']
 })
 export class ShapeComponent {
   @Input({ required: true }) shape!: Shape;

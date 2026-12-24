@@ -1,0 +1,45 @@
+.prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  text-align: center;
+}
+
+.prompt__chord {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.prompt__chord strong {
+  text-transform: none;
+  font-size: 1.25rem;
+  color: var(--color-accent-light);
+}
+
+.prompt .question {
+  margin: 0;
+}
+
+/* A dica e os botões de depois da resposta ocupam a mesma altura, para o braço não pular. */
+.after, .after__placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+.after .listen {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.mistakes__detail {
+  display: block;
+}
+
+.quiz--playing {
+  gap: 0.75rem;
+}

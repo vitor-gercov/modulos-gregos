@@ -2,10 +2,6 @@
 
 @case ('setup') {
 <section class="quiz quiz--setup" aria-label="Exercício de intervalos">
-  <p class="quiz__hint">
-    {{ total }} perguntas. Você escuta duas notas, da mais grave para a mais aguda, e escolhe o intervalo entre elas.
-    Escolha na engrenagem quais intervalos quer praticar.
-  </p>
   <div class="setup-actions">
     @if (!canStart()) {
     <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um intervalo.</p>
@@ -16,20 +12,9 @@
 }
 
 @case ('playing') {
-<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (index() + 1) + ' de ' + questions().length">
-  <div class="quiz__top">
-    <button type="button" class="close-btn" aria-label="Encerrar exercício e voltar ao início" (click)="backToSetup()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-        aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </button>
-    <div class="progress" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100"
-      [attr.aria-valuenow]="progress()">
-      <div class="progress__bar" [style.width.%]="progress()"></div>
-    </div>
-  </div>
-  <p class="quiz__counter">Pergunta {{ index() + 1 }} de {{ questions().length }}</p>
+<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (session.index() + 1) + ' de ' + session.questions().length">
+  <app-quiz-top [index]="session.index()" [total]="session.questions().length" [progress]="session.progress()"
+    (quit)="backToSetup()" />
 
   <h3 class="question">Que intervalo é esse?</h3>
 
@@ -48,84 +33,27 @@
     }
   </div>
 
-  <div class="answer-bar" [class.answer-bar--correct]="lastAnswer()?.correct === true"
-    [class.answer-bar--wrong]="lastAnswer()?.correct === false">
-    <p class="answer-bar__text" aria-live="polite">
-      @if (lastAnswer(); as result) {
-      @if (result.correct) {
-      <strong>Correto!</strong>
-      } @else {
-      <strong>Incorreto.</strong> A resposta é {{ label(result.question.interval) }}.
-      }
-      }
-    </p>
-    <button type="button" class="btn btn--primary" [disabled]="chosen() === null" (click)="next()">
-      {{ isLast() ? 'Ver resultado' : 'Continuar' }}
-    </button>
-  </div>
+  <app-quiz-answer-bar [correct]="session.lastAnswer()?.correct" [isLast]="session.isLast()" (next)="next()">
+    @if (session.lastAnswer(); as result) {
+    A resposta é {{ label(result.question.interval) }}.
+    }
+  </app-quiz-answer-bar>
 </section>
 }
 
 @case ('result') {
-<section class="quiz quiz--result" aria-labelledby="interval-result-title">
-  <h3 id="interval-result-title" class="quiz__heading" appSectionTitle>Sessão concluída!</h3>
-  @if (record()?.isRecord) {
-  <img class="quiz__mascot" src="assets/images/plick/plick-cool-trophy.svg" width="711" height="589" alt="">
-  } @else {
-  <img class="quiz__mascot" src="assets/images/plick/plick-celebrating.svg" width="776" height="538" alt="">
-  }
-
-  @if (record(); as result) {
-  @if (result.isRecord && result.previous !== null) {
-  <app-record-badge [seconds]="result.average" [previous]="result.previous" />
-  }
-  }
-
-  <div class="stats">
-    <div class="stat" [class.stat--gold]="perfect()">
-      <span class="stat__value">{{ correctCount() }}<span class="stat__total">/{{ answers().length }}</span></span>
-      <span class="stat__label">acertos</span>
-    </div>
-    <div class="stat" [class.stat--gold]="record()?.isRecord === true">
-      <span class="stat__value">{{ formatSeconds(averageSeconds()) }}<span class="stat__total"> s</span></span>
-      <span class="stat__label">tempo médio de resposta</span>
-    </div>
-  </div>
-
-  @if (record(); as result) {
-  @if (result.isRecord) {
-  <p class="quiz__hint quiz__hint--success">Novo recorde, parabéns!</p>
-  } @else if (result.best !== null) {
-  <p class="quiz__hint">
-    Seu recorde de tempo médio: <strong>{{ formatSeconds(result.best) }} s</strong>
-    @if (!result.eligible) {
-    · só vale em sessões sem erros.
-    }
-  </p>
-  } @else if (!result.eligible) {
-  <p class="quiz__hint">O recorde de tempo médio só vale em sessões sem erros.</p>
-  }
-  }
-
-  @if (mistakes().length) {
-  <h4 class="quiz__subheading">Para revisar</h4>
-  <ul class="mistakes">
-    @for (item of mistakes(); track $index) {
+<app-quiz-result titleId="interval-result-title" [correctCount]="session.correctCount()" [total]="session.answers().length"
+  [mistakeCount]="session.summary().mistakes.length"
+  [perfect]="session.perfect()" (restart)="start()" (quit)="backToSetup()">
+  <ng-container ngProjectAs="[quizMistake]">
+    @for (item of session.summary().mistakes; track $index) {
     <li class="mistakes__item">
       <strong>{{ label(item.question.interval) }}</strong>
       <span class="mistakes__chosen">(você respondeu {{ label(item.chosen) }})</span>
     </li>
     }
-  </ul>
-  } @else {
-  <p class="quiz__hint quiz__hint--success">Nenhum erro. Ótimo trabalho!</p>
-  }
-
-  <div class="actions">
-    <button type="button" class="btn btn--primary" (click)="start()">Treinar de novo</button>
-    <button type="button" class="btn" (click)="backToSetup()">Voltar ao início</button>
-  </div>
-</section>
+  </ng-container>
+</app-quiz-result>
 }
 
 }

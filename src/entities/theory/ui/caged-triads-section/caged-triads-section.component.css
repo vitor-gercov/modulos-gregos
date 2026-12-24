@@ -1,0 +1,14 @@
+.caged-triads__subtitle {
+    margin-top: 1.25rem;
+}
+
+/* Quatro colunas iguais: a cifra e as três notas. */
+.intervals-table__row.caged-triads__row {
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+}
+
+/* O cabeçalho é em caixa-alta, o que faria o "3m" (menor) virar "3M" (maior). */
+.caged-triads__symbol {
+    text-transform: none;
+}

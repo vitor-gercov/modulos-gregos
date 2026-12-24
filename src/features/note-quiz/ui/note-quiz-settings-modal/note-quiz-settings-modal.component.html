@@ -24,6 +24,20 @@
       Na nota, mostramos uma posição e você diz qual é. Na posição, dizemos a nota e a corda e você toca no braço onde
       ela fica. Com os dois marcados, cada pergunta sorteia um tipo.
     </p>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Braço</h3>
+    </div>
+    <div class="settings__modes">
+      <button type="button" class="pill pill--wide" [class.pill--active]="setup.hideNeck()"
+        [attr.aria-pressed]="setup.hideNeck()" (click)="setup.hideNeck.set(!setup.hideNeck())">
+        Esconder o braço
+      </button>
+    </div>
+    <p class="settings__note">
+      Sem o desenho, fica só a pergunta: você visualiza a posição de cabeça. Nas perguntas de posição o braço continua
+      aparecendo, porque é nele que você responde.
+    </p>
     <div class="settings__group-head">
       <h3 class="settings__subheading">Cordas</h3>
       <button type="button" class="link-btn" (click)="setup.toggleAllStrings()">
@@ -31,7 +45,7 @@
       </button>
     </div>
     <div class="settings__grid" role="group" aria-label="Cordas">
-      @for (string of stringsLowToHigh(); track string.id) {
+      @for (string of stringsLowToHigh; track string.id) {
       <button type="button" class="pill" [class.pill--active]="isStringSelected(string.id)"
         [attr.aria-pressed]="isStringSelected(string.id)" [attr.aria-label]="'Corda ' + stringNumber(string.number)"
         (click)="setup.toggleString(string.id)">
@@ -40,7 +54,7 @@
       }
     </div>
     <p class="settings__note">
-      Da mais grave (6ª) à mais aguda (1ª); a numeração segue a quantidade de cordas escolhida nas preferências.
+      Da mais grave (6ª) à mais aguda (1ª).
     </p>
 
     <div class="settings__group-head">
@@ -64,12 +78,6 @@
       Nas perguntas de posição, as casas escolhidas definem quais notas serão pedidas; você pode tocar em qualquer casa da corda.
       }
     </p>
-
-    @if (recordsEnabled()) {
-    <app-records-egg>
-      Com tudo ligado (todas as cordas, todas as casas e os dois tipos de pergunta), os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.
-    </app-records-egg>
-    }
 
     @if (!chosenStrings().length) {
     <p class="settings__warn" role="status">Selecione ao menos uma corda.</p>

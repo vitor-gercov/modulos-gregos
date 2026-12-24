@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ALL_NOTES, GUITAR_STRINGS, Note } from 'entities/theory/model/fretboard.const';
+import { shuffled, summarizeAnswers } from 'shared/lib/quiz-draw';
 import { NoteOption, QuizAnswer, QuizQuestion, QuizQuestionKind, QuizString, QuizSummary } from './note-quiz.model';
 
 /**
@@ -42,18 +43,13 @@ export class NoteQuizService {
     { kind: 'position', label: 'Descobrir a posição', hint: 'Dizemos a nota e a corda e você toca no braço onde ela fica.' }
   ];
 
-  /** Todas as cordas disponíveis (6), da mais aguda à mais grave. */
-  readonly allStrings: readonly QuizString[] = this.stringsFor(GUITAR_STRINGS.length);
-
-  /** Cordas em uso para a quantidade escolhida, renumeradas da mais aguda (1ª) à mais grave. */
-  stringsFor(count: number): QuizString[] {
-    return GUITAR_STRINGS.slice(-count).map((s, i) => ({
-      id: s.number,
-      number: `${i + 1}ª`,
-      label: s.label,
-      startNote: s.startNote
-    }));
-  }
+  /** As seis cordas, da mais aguda (1ª) à mais grave (6ª). */
+  readonly allStrings: readonly QuizString[] = GUITAR_STRINGS.map((s, i) => ({
+    id: s.number,
+    number: `${i + 1}ª`,
+    label: s.label,
+    startNote: s.startNote
+  }));
 
   noteAt(string: QuizString, fret: number): Note {
     return ALL_NOTES[(string.startNote + fret) % 12];
@@ -89,30 +85,21 @@ export class NoteQuizService {
         if (!pool.has(key)) pool.set(key, { kind, string, fret, answer });
       }
     }
-    const candidates = [...pool.values()];
-    for (let i = candidates.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-    }
+    const candidates = shuffled([...pool.values()]);
     return candidates.slice(0, Math.min(total, candidates.length));
   }
 
-  evaluate(question: QuizQuestion, chosen: Note, seconds: number): QuizAnswer {
-    return { question, chosen, correct: chosen === question.answer, seconds };
+  evaluate(question: QuizQuestion, chosen: Note): QuizAnswer {
+    return { question, chosen, correct: chosen === question.answer };
   }
 
   /** Avalia o toque numa casa da corda da pergunta (tipo `position`): acerta qualquer casa com a nota pedida. */
-  evaluatePosition(question: QuizQuestion, fret: number, seconds: number): QuizAnswer {
+  evaluatePosition(question: QuizQuestion, fret: number): QuizAnswer {
     const chosen = this.noteAt(question.string, fret);
-    return { question, chosen, chosenFret: fret, correct: chosen === question.answer, seconds };
+    return { question, chosen, chosenFret: fret, correct: chosen === question.answer };
   }
 
   summarize(answers: readonly QuizAnswer[]): QuizSummary {
-    const totalSeconds = answers.reduce((sum, answer) => sum + answer.seconds, 0);
-    return {
-      correctCount: answers.filter(answer => answer.correct).length,
-      averageSeconds: answers.length ? totalSeconds / answers.length : 0,
-      mistakes: answers.filter(answer => !answer.correct)
-    };
+    return summarizeAnswers(answers);
   }
 }

@@ -18,38 +18,47 @@
 }
 
 @case ('playing') {
-<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (index() + 1) + ' de ' + questions().length">
-  <div class="quiz__top">
-    <button type="button" class="close-btn" aria-label="Encerrar exercício e voltar ao início" (click)="backToSetup()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-        aria-hidden="true">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
-    </button>
-    <div class="progress" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100"
-      [attr.aria-valuenow]="progress()">
-      <div class="progress__bar" [style.width.%]="progress()"></div>
-    </div>
-  </div>
-  <p class="quiz__counter">Pergunta {{ index() + 1 }} de {{ questions().length }}</p>
+<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (session.index() + 1) + ' de ' + session.questions().length">
+  <app-quiz-top [index]="session.index()" [total]="session.questions().length" [progress]="session.progress()"
+    (quit)="backToSetup()" />
 
   @if (isPosition()) {
   <h3 class="question">
-    Onde fica a nota <span class="text--accent">{{ label(current().answer) }}</span>
-    na corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>?
+    Onde fica a nota <span class="text--accent">{{ label(session.current().answer) }}</span>
+    na corda <span class="text--accent">{{ stringNumber(session.current().string.number) }}</span>?
   </h3>
 
-  <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
-    [pickable]="chosen() === null" [marks]="marks()" (fretPick)="pickFret($event)" />
-  <p class="pick-hint">Toque na casa onde essa nota soa.</p>
+  <!-- Desktop: responde no próprio braço. Mobile: as casas viram botões (o CSS mostra só um dos dois). -->
+  <div class="pick-neck">
+    <app-fretboard-position [strings]="strings" [stringIndex]="currentStringIndex()"
+      [pickable]="chosen() === null" [marks]="marks()" (fretPick)="pickFret($event)" />
+    <p class="pick-hint">Toque na casa onde essa nota soa.</p>
+  </div>
+
+  <div class="pick-buttons">
+    <img class="quiz__mascot" src="assets/images/plick/plick-thinking.svg" width="630" height="654" alt="">
+    <div class="options options--frets" role="group" aria-label="Casa onde essa nota soa">
+      @for (fret of frets; track fret) {
+      <button type="button" class="option" [disabled]="chosen() !== null" [attr.data-state]="fretState(fret)"
+        [attr.aria-label]="fret === 0 ? 'Corda solta' : 'Casa ' + fret" (click)="pickFret(fret)">
+        <span class="option__caption">{{ fret === 0 ? 'solta' : 'casa' }}</span>
+        <span class="option__abc">{{ fret }}</span>
+      </button>
+      }
+    </div>
+  </div>
   } @else {
   <h3 class="question">
-    Corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>,
-    casa <span class="text--accent">{{ current().fret }}</span>
+    Corda <span class="text--accent">{{ stringNumber(session.current().string.number) }}</span>,
+    casa <span class="text--accent">{{ session.current().fret }}</span>
   </h3>
 
-  <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
-    [fret]="current().fret" [note]="chosen() ? current().answer : null" />
+  @if (hideNeck()) {
+  <img class="quiz__mascot" src="assets/images/plick/plick-thinking.svg" width="630" height="654" alt="">
+  } @else {
+  <app-fretboard-position [strings]="strings" [stringIndex]="currentStringIndex()"
+    [fret]="session.current().fret" [note]="chosen() ? session.current().answer : null" />
+  }
 
   <div class="options">
     @for (option of options; track option.note) {
@@ -61,74 +70,24 @@
   </div>
   }
 
-  <div class="answer-bar" [class.answer-bar--correct]="lastAnswer()?.correct === true"
-    [class.answer-bar--wrong]="lastAnswer()?.correct === false">
-    <p class="answer-bar__text" aria-live="polite">
-      @if (lastAnswer(); as result) {
-      @if (result.correct) {
-      <strong>Correto!</strong>
-      } @else {
-      <strong>Incorreto.</strong>
-      @if (result.question.kind === 'position') {
-      A nota {{ label(result.question.answer) }} fica na {{ fretsText(correctFrets()) }}.
-      } @else {
-      A resposta é {{ label(result.question.answer) }}.
-      }
-      }
-      }
-    </p>
-    <button type="button" class="btn btn--primary" [disabled]="chosen() === null" (click)="next()">
-      {{ isLast() ? 'Ver resultado' : 'Continuar' }}
-    </button>
-  </div>
+  <app-quiz-answer-bar [correct]="session.lastAnswer()?.correct" [isLast]="session.isLast()" (next)="next()">
+    @if (session.lastAnswer(); as result) {
+    @if (result.question.kind === 'position') {
+    A nota {{ label(result.question.answer) }} fica na {{ fretsText(correctFrets()) }}.
+    } @else {
+    A resposta é {{ label(result.question.answer) }}.
+    }
+    }
+  </app-quiz-answer-bar>
 </section>
 }
 
 @case ('result') {
-<section class="quiz quiz--result" aria-labelledby="quiz-result-title">
-  <h3 id="quiz-result-title" class="quiz__heading" appSectionTitle>Sessão concluída!</h3>
-  @if (record()?.isRecord) {
-  <img class="quiz__mascot" src="assets/images/plick/plick-cool-trophy.svg" width="711" height="589" alt="">
-  } @else {
-  <img class="quiz__mascot" src="assets/images/plick/plick-celebrating.svg" width="776" height="538" alt="">
-  }
-
-  @if (record(); as result) {
-  @if (result.isRecord && result.previous !== null) {
-  <app-record-badge [seconds]="result.average" [previous]="result.previous" />
-  }
-  }
-
-  <div class="stats">
-    <div class="stat" [class.stat--gold]="perfect()">
-      <span class="stat__value">{{ correctCount() }}<span class="stat__total">/{{ answers().length }}</span></span>
-      <span class="stat__label">acertos</span>
-    </div>
-    <div class="stat" [class.stat--gold]="record()?.isRecord === true">
-      <span class="stat__value">{{ formatSeconds(averageSeconds()) }}<span class="stat__total"> s</span></span>
-      <span class="stat__label">tempo médio de resposta</span>
-    </div>
-  </div>
-
-  @if (record(); as result) {
-  @if (result.isRecord) {
-  <p class="quiz__hint quiz__hint--success">Novo recorde, parabéns!</p>
-  } @else if (result.best !== null) {
-  <p class="quiz__hint">
-    Seu recorde de tempo médio: <strong>{{ formatSeconds(result.best) }} s</strong>
-    @if (!result.eligible) {
-    · só vale em sessões sem erros.
-    }
-  </p>
-  } @else if (!result.eligible) {
-  <p class="quiz__hint">O recorde de tempo médio só vale em sessões sem erros.</p>
-  }
-  }
-
-  @if (mistakes().length) {
-  <h4 class="quiz__subheading">Para revisar</h4>
-  <ul class="mistakes">
-    @for (item of mistakes(); track $index) {
+<app-quiz-result titleId="quiz-result-title" [correctCount]="session.correctCount()" [total]="session.answers().length"
+  [mistakeCount]="session.summary().mistakes.length"
+  [perfect]="session.perfect()" (restart)="start()" (quit)="backToSetup()">
+  <ng-container ngProjectAs="[quizMistake]">
+    @for (item of session.summary().mistakes; track $index) {
     <li class="mistakes__item">
       @if (item.question.kind === 'position') {
       Nota {{ label(item.question.answer) }} na corda {{ stringNumber(item.question.string.number) }}:
@@ -141,16 +100,8 @@
       }
     </li>
     }
-  </ul>
-  } @else {
-  <p class="quiz__hint quiz__hint--success">Nenhum erro. Ótimo trabalho!</p>
-  }
-
-  <div class="actions">
-    <button type="button" class="btn btn--primary" (click)="start()">Treinar de novo</button>
-    <button type="button" class="btn" (click)="backToSetup()">Voltar ao início</button>
-  </div>
-</section>
+  </ng-container>
+</app-quiz-result>
 }
 
 }

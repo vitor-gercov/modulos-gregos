@@ -1,0 +1,34 @@
+<section>
+    <h3 class="modal-section-label">Os shapes abertos</h3>
+    <p class="modal-intro-small">
+        Escolha um shape para ver as notas do acorde e, no braço, o grau de cada uma: tônica
+        (<strong class="text--accent">T</strong>), terça (<strong class="text--accent">3M</strong> ou
+        <strong class="text--accent">3m</strong>) e quinta (<strong class="text--accent">5J</strong>). Cordas sem
+        bolinha não são tocadas.
+    </p>
+
+    @for (group of groups; track $index) {
+    <div class="open-shapes__picker" role="group" [attr.aria-label]="$index === 0 ? 'Shapes maiores' : 'Shapes menores'">
+        @for (option of group; track option.name) {
+        <button type="button" class="pill pill--chord" [class.pill--active]="selected() === option"
+            [attr.aria-pressed]="selected() === option" (click)="selected.set(option)">
+            {{ option.name }}
+        </button>
+        }
+    </div>
+    }
+
+    <div class="open-shapes__chord">
+        <app-chord-notes [notes]="notes()" [labels]="degrees()" [accent]="[0]" />
+        <app-chord-shape-board [form]="form()" view="degrees" />
+    </div>
+
+    <div class="info-card">
+        <span class="info-card__tag">Macete</span>
+        <p class="info-card__text">
+            O desenho vale para o braço todo: levando a tônica para outra casa, com pestana, o shape é o mesmo e o
+            acorde muda. O de <strong>E</strong> na casa 1 é F; o de <strong>A</strong> na casa 2 é B; o de
+            <strong>Am</strong> na casa 3 é Cm; o de <strong>Em</strong> na casa 3 é Gm.
+        </p>
+    </div>
+</section>

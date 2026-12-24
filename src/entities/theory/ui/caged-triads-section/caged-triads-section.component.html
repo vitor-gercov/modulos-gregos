@@ -1,0 +1,27 @@
+<section>
+    <h3 class="modal-section-label">As notas dos acordes</h3>
+    <p class="modal-intro-small">
+        Tônica, terça e quinta de <strong class="text--accent">C, D, E, F, G, A e B</strong>, maiores e menores. Do maior para
+        o menor, <strong class="text--accent">só a terça muda</strong>: ela desce um semitom.
+    </p>
+
+    @for (table of tables; track table.title) {
+    <h4 class="modal-section-label caged-triads__subtitle">{{ table.title }}</h4>
+    <div class="intervals-table" role="table" [attr.aria-label]="'Acordes ' + table.title.toLowerCase()">
+        <div class="intervals-table__row intervals-table__row--header caged-triads__row" role="row">
+            <span role="columnheader">Acorde</span>
+            <span role="columnheader">Tônica</span>
+            <span role="columnheader">Terça (<span class="caged-triads__symbol">{{ table.third }}</span>)</span>
+            <span role="columnheader">Quinta (5J)</span>
+        </div>
+        @for (row of table.rows; track row.chord) {
+        <div class="intervals-table__row caged-triads__row" role="row">
+            <span class="intervals-table__symbol" role="rowheader">{{ row.chord }}</span>
+            @for (note of row.notes; track $index) {
+            <span class="intervals-table__name" role="cell">{{ note }}</span>
+            }
+        </div>
+        }
+    </div>
+    }
+</section>

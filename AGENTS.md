@@ -4,7 +4,7 @@ Ponto de entrada para agentes de IA. Este arquivo é um **roteador**: regras cr�
 
 ## O que é
 
-Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, aulas de leitura (instrumento e teoria), quiz de notas no braço, treino de ouvido (quiz de intervalos) e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `note-quiz-record`, `interval-quiz-setup`, `interval-quiz-record`).
+Site de apoio ao estudo de guitarra (UI em **pt-BR**): shapes de escalas no braço em qualquer tom, aulas de leitura (instrumento e teoria), quiz de notas no braço, treino de ouvido (quiz de intervalos) e metrônomo. Angular 20 (standalone + signals), TypeScript 5.8 strict, SSR com prerender, deploy Netlify. **Sem backend, API ou banco**: todo dado é código TypeScript. Persistência só em `localStorage` (`theme`, `preferences`, `note-quiz-setup`, `interval-quiz-setup`, `xp`).
 
 ## Comandos (npm, a partir da raiz)
 
@@ -27,7 +27,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 5. **Textos de UI em pt-BR** com acentuação correta.
 6. **Shapes são escritos na tonalidade de C** e transpostos em runtime; nunca escreva shapes pré-transpostos. → [business-rules](docs/business-rules.md)
 7. **Não edite nem leia como fonte** `dist/`, `.angular/`, `.netlify/`, `node_modules/` (gerados e podem estar defasados). A verdade está em `src/`.
-8. **Não remova nem renomeie rotas públicas** (`/`, `/leituras`, `/leituras/categoria/<categoria>`, `/leituras/<slug>`, `/shapes`, `/notas-no-braco`, `/treino-de-ouvido`, `/metronomo`) sem atualizar header, footer-nav, cards da Home e links dos dialogs.
+8. **Não remova nem renomeie rotas públicas** (`/`, `/leituras`, `/leituras/categoria/<categoria>`, `/leituras/<slug>`, `/shapes`, `/notas-no-braco`, `/intervalos-nos-acordes`, `/treino-de-ouvido`, `/metronomo`) sem atualizar header, footer-nav, cards da Home e links dos dialogs.
 9. **Fim de linha:** preserve o de **cada arquivo** (o working tree no Windows é CRLF, alguns arquivos são LF). Não reformate arquivos inteiros.
 10. **Regra de negócio é código com ID:** ao mudar um comportamento, ache o `RN-…` em `docs/business-rules.md`, altere o código e a regra juntos.
 
@@ -42,10 +42,26 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 | Termo de domínio (traste × casa, tônica, shape, CAGED…) | [docs/glossary.md](docs/glossary.md) |
 | Antes de "consertar" algo estranho; código legado/morto | [docs/known-issues.md](docs/known-issues.md) |
 | Decidir próximo passo / ideias já discutidas | [docs/roadmap.md](docs/roadmap.md) |
+| Continuar o exercício "Intervalos nos acordes" | [docs/plano-intervalos-nos-acordes.md](docs/plano-intervalos-nos-acordes.md) |
+| Criar o material de apoio desse exercício | [docs/plano-material-apoio-acordes.md](docs/plano-material-apoio-acordes.md) |
+| Remover recordes e tempo médio de resposta | [docs/plano-remover-recordes.md](docs/plano-remover-recordes.md) |
+| Níveis e XP | [docs/plano-niveis-xp.md](docs/plano-niveis-xp.md) |
+| Configurações só com shapes em "Intervalos nos acordes" | [docs/plano-configuracao-shapes.md](docs/plano-configuracao-shapes.md) |
+| Usar sempre 6 cordas no site | [docs/plano-so-seis-cordas.md](docs/plano-so-seis-cordas.md) |
 | Quiz "Notas no braço" em detalhe | [docs/notas-no-braco.md](docs/notas-no-braco.md) |
 | Índice completo, formato dos docs | [docs/README.md](docs/README.md) |
 
 Pontos de entrada do domínio (leia antes de mexer em escalas): `src/entities/scale/model/scale-state.service.ts`, `src/entities/scale/model/caged.model.ts`, `src/entities/scale/lib/transposition.service.ts`.
+
+## Refinamentos: passo a passo com aprovação
+
+Vale para todo refinamento, funcionalidade ou refatoração que não se resolva em uma mudança pequena. Pedido do dono (2026-12-24), para facilitar a revisão.
+
+1. **Antes de codar, divida em passos** e registre o plano em `docs/plano-<nome>.md`: o que cada passo faz, quais arquivos, por quê e a situação. O plano precisa da aprovação do dono.
+2. **Um passo por vez.** Cada passo deve ser pequeno o bastante para revisar e deixar o projeto compilando (código, testes e docs juntos).
+3. **Ao terminar um passo, pare sem commitar.** Deixe as alterações no working tree, diga o que mudou e como conferir, e peça aprovação.
+4. **Só commite depois que o dono aprovar**: um commit por passo. Só então comece o próximo. Liberar vários passos de uma vez ("até o passo X") não autoriza commit.
+5. Ajustes pedidos na revisão entram antes do próximo passo. Se algo mudar o plano, avise e atualize o plano antes de seguir.
 
 ## Manutenção da documentação (obrigatória, sem precisar ser pedida)
 
@@ -76,7 +92,7 @@ Como atualizar:
 - [ ] `npx tsc --noEmit -p tsconfig.app.json` sem erros; `npm run build` passa.
 - [ ] Sem APIs de browser fora de guarda `isPlatformBrowser`.
 - [ ] Conferido em mobile (~375 px) e desktop, nos dois temas.
-- [ ] Mudança de domínio testada em vários tons, destro/canhoto e 4/5/6 cordas (ideal: teste unitário em lógica pura).
+- [ ] Mudança de domínio testada em vários tons, destro/canhoto (ideal: teste unitário em lógica pura).
 - [ ] Sem cor hardcoded, sem import que quebre o FSD, textos em pt-BR.
 - [ ] **Docs atualizados** conforme a tabela acima.
 - [ ] Commit no estilo do histórico (pt-BR, curto, descritivo). Não commitar `dist/`, `.angular/`, `.claude/settings.local.json`.

@@ -10,3 +10,6 @@ export const GUITAR_STRINGS = [
   { number: '5ª', label: 'A', startNote: 9 },  // A2
   { number: '6ª', label: 'E', startNote: 4 },  // E2
 ] as const;
+
+/** Número MIDI de cada corda solta na afinação padrão, na mesma ordem de `GUITAR_STRINGS` (1ª → 6ª). */
+export const OPEN_STRING_MIDI = [64, 59, 55, 50, 45, 40] as const;

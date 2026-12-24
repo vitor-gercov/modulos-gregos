@@ -1,0 +1,102 @@
+import { Component, computed, effect, inject, output, signal } from '@angular/core';
+import { ChordShapeBoardComponent } from 'entities/theory/ui/chord-shape-board/chord-shape-board.component';
+import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
+import { QuizSession } from 'shared/lib/quiz-session';
+import { XpService } from 'shared/lib/xp.service';
+import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
+import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
+import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
+import { ChordQuizSetupService } from '../model/chord-quiz-setup.service';
+import { ChordQuizAnswer, ChordQuizQuestion } from '../model/chord-quiz.model';
+import { ChordQuizService } from '../model/chord-quiz.service';
+
+export type ChordQuizPhase = 'setup' | 'playing' | 'result';
+
+@Component({
+  selector: 'app-chord-quiz',
+  imports: [ChordShapeBoardComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
+  templateUrl: './chord-quiz.component.html',
+  styleUrls: ['../../../shared/ui/quiz/quiz.css', './chord-quiz.component.css']
+})
+export class ChordQuizComponent {
+  private readonly quiz = inject(ChordQuizService);
+  private readonly feedback = inject(FeedbackSoundService);
+  private readonly xp = inject(XpService);
+  private readonly setup = inject(ChordQuizSetupService);
+
+  protected readonly canStart = this.setup.canStart;
+  protected readonly phase = signal<ChordQuizPhase>('setup');
+
+  /** Avisa a página em que fase a sessão está (ela esconde o título durante as perguntas). */
+  readonly phaseChange = output<ChordQuizPhase>();
+
+  protected readonly session = new QuizSession<ChordQuizQuestion, ChordQuizAnswer>();
+  /** Cordas marcadas na pergunta atual. */
+  protected readonly selected = signal<readonly number[]>([]);
+  /** Depois de responder: primeiro a correção; os graus, quando a pessoa pede. */
+  protected readonly showDegrees = signal(false);
+  protected readonly boardView = computed(() =>
+    !this.session.answered() ? 'answer' : this.showDegrees() ? 'degrees' : 'correction'
+  );
+
+  constructor() {
+    effect(() => this.phaseChange.emit(this.phase()));
+  }
+
+  protected start(): void {
+    if (!this.canStart()) return;
+    this.session.start(
+      this.quiz.generateQuestions(this.setup.chosenShapes())
+    );
+    this.resetQuestion();
+    this.phase.set('playing');
+  }
+
+  protected toggle(string: number): void {
+    if (this.session.answered()) return;
+    this.selected.update(list => (list.includes(string) ? list.filter(s => s !== string) : [...list, string]));
+  }
+
+  protected check(): void {
+    if (this.session.answered() || !this.selected().length) return;
+    const question = this.session.current();
+    const result = this.quiz.evaluate(question, this.selected());
+    this.session.answer(result);
+    if (result.correct) {
+      this.xp.addCorrectAnswer();
+      this.feedback.playCorrect();
+    } else {
+      this.feedback.playWrong();
+    }
+  }
+
+  protected next(): void {
+    if (!this.session.answered()) return;
+    if (this.session.advance()) {
+      this.resetQuestion();
+      return;
+    }
+    this.phase.set('result');
+    this.feedback.playResult();
+  }
+
+  protected backToSetup(): void {
+    this.phase.set('setup');
+  }
+
+  /** "Faltaram 2 e 1 marcada errada." */
+  protected explain(answer: ChordQuizAnswer): string {
+    const parts: string[] = [];
+    const missed = answer.missed.length;
+    const wrong = answer.wrong.length;
+    if (missed) parts.push(missed === 1 ? 'faltou 1' : `faltaram ${missed}`);
+    if (wrong) parts.push(wrong === 1 ? '1 marcada errada' : `${wrong} marcadas erradas`);
+    const text = parts.join(' e ');
+    return text ? `${text[0].toUpperCase()}${text.slice(1)}.` : '';
+  }
+
+  private resetQuestion(): void {
+    this.selected.set([]);
+    this.showDegrees.set(false);
+  }
+}

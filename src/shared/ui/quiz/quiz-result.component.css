@@ -1,0 +1,111 @@
+.stats {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1.25rem 0.5rem;
+  border: 1px solid var(--color-accent-border-subtle);
+  border-radius: var(--radius);
+  background: var(--color-accent-tint);
+}
+
+.stat__value {
+  font-size: 2.4rem;
+  font-weight: var(--font-weight);
+  line-height: 1;
+  color: var(--color-accent-light);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__total {
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+
+.stat__label {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.stat--gold {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+  animation: gold-glow 2.4s ease-in-out infinite;
+}
+
+.stat--gold .stat__value {
+  /* Gradiente periódico (começa e termina em --gold-dark): deslocar exatamente uma largura de tile repete o quadro inicial, sem salto no loop. */
+  background: linear-gradient(90deg, var(--gold-dark) 0%, var(--gold) 35%, var(--gold-light) 50%, var(--gold) 65%, var(--gold-dark) 100%) 0 0 / 200% 100% repeat-x;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-shine 2.4s linear infinite;
+}
+
+.stat--gold .stat__total {
+  color: var(--gold);
+}
+
+@keyframes gold-shine {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gold-glow {
+  50% {
+    box-shadow: 0 0 1.1rem var(--gold-glow);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .stat--gold,
+  .stat--gold .stat__value {
+    animation: none;
+  }
+
+  .stat--gold .stat__value {
+    background-position: 50% 0;
+  }
+}
+
+.mistakes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+
+/* Mobile: botões do resultado fixos na base da tela. */
+@media screen and (max-width: 699px) {
+  .quiz--result {
+    padding-bottom: 7rem;
+  }
+
+  .actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    border-width: 1px 0 0;
+    border-top: 1px solid var(--color-border);
+    background: var(--bg-base);
+  }
+}

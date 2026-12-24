@@ -1,0 +1,4 @@
+/* As pílulas usam caixa-alta; nas cifras isso trocaria o bemol e o menor (Bb viraria BB, Cm viraria CM). */
+.pill--chord {
+  text-transform: none;
+}

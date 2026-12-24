@@ -1,0 +1,15 @@
+<div class="xp" [class.xp--up]="leveledUp()">
+  @if (leveledUp()) {
+  <p class="xp__up" role="status">Você subiu para o nível {{ progress().level }}!</p>
+  }
+  <div class="xp__head">
+    <strong class="xp__level">Nível {{ progress().level }}</strong>
+    <span class="xp__gained">+{{ gained() }} XP</span>
+  </div>
+  <div class="xp__track" role="progressbar" aria-label="Progresso para o próximo nível" aria-valuemin="0"
+    [attr.aria-valuemax]="progress().required" [attr.aria-valuenow]="progress().current"
+    [attr.aria-valuetext]="progress().current + ' de ' + progress().required + ' XP'">
+    <div class="xp__fill" [style.width.%]="(progress().current / progress().required) * 100"></div>
+  </div>
+  <span class="xp__count">{{ progress().current }} / {{ progress().required }} XP</span>
+</div>

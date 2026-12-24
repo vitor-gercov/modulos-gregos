@@ -1,0 +1,22 @@
+<div class="quiz-page">
+  @if (!inSession()) {
+  <header class="quiz-page__header">
+    <div class="quiz-page__settings">
+      <app-chord-quiz-settings-modal />
+    </div>
+    <h2 appSectionTitle>Intervalos nos acordes</h2>
+    <img class="quiz-page__mascot" src="assets/images/plick/plick-metronome.svg" width="713" height="742" alt="">
+    <p appSpeechBubble>Conhecer os intervalos de cada acorde ajuda a entender o que você toca. Um pouco de prática todo dia e você vira craque!</p>
+    <div class="quiz-page__support">
+      <p class="modal-section-label">Material de apoio</p>
+      <div class="quiz-page__help">
+        <app-chord-intervals-help-modal />
+        <app-chord-intervals-notes-modal />
+        <app-chord-intervals-cheat-sheet-modal />
+      </div>
+    </div>
+  </header>
+  }
+
+  <app-chord-quiz (phaseChange)="inSession.set($event !== 'setup')" />
+</div>

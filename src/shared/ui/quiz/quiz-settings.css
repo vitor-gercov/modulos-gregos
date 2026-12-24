@@ -1,0 +1,107 @@
+/*
+ * Base comum dos modais de configuração dos quizzes (grupos, notas, "Selecionar todos" e pílulas).
+ * Carregada por `styleUrls`; o que for exclusivo de um modal fica no CSS dele.
+ */
+:host {
+  --quiz-wrong: var(--color-danger);
+  display: contents;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings__group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.settings__group-head:not(:first-child) {
+  margin-top: 0.75rem;
+}
+
+.settings__subheading {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: var(--font-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+  gap: 0.5rem;
+}
+
+.settings__note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-subtle);
+}
+
+.settings__warn {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--quiz-wrong);
+}
+
+.link-btn {
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+.pill {
+  padding: 0.55rem 0;
+  text-align: center;
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.settings__modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+}
+
+.pill--wide {
+  padding: 0.55rem 0.75rem;
+}
+
+.pill:hover {
+  border-color: var(--color-accent-border-strong);
+  color: var(--color-text);
+}
+
+.pill--active {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.link-btn:focus-visible,
+.pill:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}

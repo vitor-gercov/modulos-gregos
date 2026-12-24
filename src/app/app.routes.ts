@@ -62,14 +62,21 @@ export const routes: Routes = [
             {
                 path: 'notas-no-braco',
                 title: SECTIONS.fretboardNotes.label,
-                data: { hideFooterNav: true, description: 'Quiz para treinar a achar as notas no braço da guitarra, com recorde de tempo.' },
+                data: { hideFooterNav: true, description: 'Quiz para treinar a achar as notas no braço da guitarra.' },
                 loadComponent: () =>
                     import('pages/fretboard-notes/ui/fretboard-notes-page.component').then(m => m.FretboardNotesPageComponent)
             },
             {
+                path: 'intervalos-nos-acordes',
+                title: SECTIONS.chordIntervals.label,
+                data: { hideFooterNav: true, description: 'Quiz para achar a tônica, a terça e a quinta nos desenhos CAGED de acordes maiores e menores.' },
+                loadComponent: () =>
+                    import('pages/chord-intervals/ui/chord-intervals-page.component').then(m => m.ChordIntervalsPageComponent)
+            },
+            {
                 path: 'treino-de-ouvido',
                 title: SECTIONS.earTraining.label,
-                data: { hideFooterNav: true, description: 'Treine o ouvido identificando intervalos musicais, com intervalos configuráveis e recorde.' },
+                data: { hideFooterNav: true, description: 'Treine o ouvido identificando intervalos musicais, com intervalos configuráveis.' },
                 loadComponent: () =>
                     import('pages/ear-training/ui/ear-training-page.component').then(m => m.EarTrainingPageComponent)
             },

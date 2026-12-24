@@ -1,0 +1,131 @@
+:host {
+    display: block;
+}
+
+.neck {
+    --neck-fret: var(--color-text-subtle);
+    --neck-pad: 0.45rem;
+    --label-w: 2.2rem;
+    --neck-line-opacity: 0.75;
+    /* Casas altas o bastante para tocar com o dedo. */
+    --neck-cell-h: 2.6rem;
+    --neck-inlay: 0.7rem;
+    --neck-numbers-gap: 0.35rem;
+    --neck-number-size: 0.72rem;
+}
+
+/* As bolinhas compartilhadas encolhem as casas no celular; aqui a altura de toque é mantida. */
+.neck .neck__cell {
+    min-height: var(--neck-cell-h);
+}
+
+/* ── Número da corda ────────────────────────────────────────── */
+
+.neck__label {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-surface-tint);
+    color: var(--color-text-muted);
+    font-family: var(--font-family);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight);
+}
+
+/* Canhoto: a primeira casa exibida não tem traste à esquerda (é a borda do braço). */
+.neck--mirrored .neck__label + .neck__cell:not(.neck__cell--open) {
+    border-left-width: 0;
+}
+
+@media screen and (max-width: 480px) {
+    .neck {
+        --label-w: 2rem;
+    }
+}
+
+/* Pestana: separa a corda solta (casa 0) do resto do braço. */
+.neck__cell.neck__cell--open {
+    border-right: 6px solid var(--color-text-muted);
+}
+
+.neck--mirrored .neck__cell.neck__cell--open {
+    border-right: 0;
+    border-left: 6px solid var(--color-text-muted);
+}
+
+/* A área de toque é a casa inteira; a bolinha é só o desenho. */
+.neck__pick {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+}
+
+.neck__pick:disabled {
+    cursor: default;
+}
+
+.neck__pick:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+}
+
+.neck__pick:not(:disabled):hover .neck__dot:not(.neck__dot--marked) {
+    background: color-mix(in srgb, var(--color-accent) 45%, var(--bg-surface));
+}
+
+.neck__dot--marked, .neck__dot--root {
+    background: var(--color-accent);
+    color: var(--on-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-glow), 0 1px 3px var(--color-border-medium);
+}
+
+.neck__dot--hit {
+    border-color: var(--color-success);
+    background: var(--color-success);
+    color: var(--on-warning);
+}
+
+.neck__dot--wrong {
+    border-color: var(--color-danger);
+    background: var(--color-danger);
+    color: var(--on-accent);
+}
+
+.neck__dot--missed {
+    border-color: var(--color-warning);
+    background: var(--color-warning);
+    color: var(--on-warning);
+}
+
+.neck__dot--root, .neck__dot--third, .neck__dot--fifth {
+    color: var(--on-accent);
+    box-shadow: 0 1px 3px var(--color-border-medium);
+}
+
+.neck__dot--root {
+    border-color: var(--degree-root);
+    background: var(--degree-root);
+}
+
+.neck__dot--third {
+    border-color: var(--degree-third);
+    background: var(--degree-third);
+}
+
+.neck__dot--fifth {
+    border-color: var(--degree-fifth);
+    background: var(--degree-fifth);
+}
+
+/* O botão global é em caixa-alta, o que faria o "3m" (terça menor) virar "3M" (maior). */
+.neck__pick {
+    text-transform: none;
+}

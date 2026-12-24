@@ -1,6 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { persistState } from 'shared/lib/persisted-state';
-import { PreferencesService } from 'shared/lib/preferences.service';
 import { QuizQuestionKind } from './note-quiz.model';
 import { NoteQuizService } from './note-quiz.service';
 
@@ -14,20 +13,17 @@ const STORAGE_KEY = 'note-quiz-setup';
 @Injectable({ providedIn: 'root' })
 export class NoteQuizSetupService {
   private readonly quiz = inject(NoteQuizService);
-  private readonly preferences = inject(PreferencesService);
 
   /** Ids fixos das cordas (numeração original de 6 cordas); inicialmente só a 6ª (a mais grave), por onde se recomenda começar. */
   readonly selectedStringIds = signal<ReadonlySet<string>>(new Set([this.quiz.allStrings[this.quiz.allStrings.length - 1].id]));
   /** Casas selecionadas (0–12); inicialmente todas. */
   readonly selectedFrets = signal<ReadonlySet<number>>(new Set(this.quiz.allFrets));
 
-  /** Só as cordas da preferência "Quantidade de cordas" (mesma regra dos Shapes), renumeradas. */
-  readonly availableStrings = computed(() => this.quiz.stringsFor(this.preferences.stringCount()));
   readonly chosenStrings = computed(() =>
-    this.availableStrings().filter(s => this.selectedStringIds().has(s.id))
+    this.quiz.allStrings.filter(s => this.selectedStringIds().has(s.id))
   );
   readonly chosenFrets = computed(() => this.quiz.allFrets.filter(fret => this.selectedFrets().has(fret)));
-  readonly allStringsSelected = computed(() => this.chosenStrings().length === this.availableStrings().length);
+  readonly allStringsSelected = computed(() => this.chosenStrings().length === this.quiz.allStrings.length);
   readonly allFretsSelected = computed(() => this.chosenFrets().length === this.quiz.allFrets.length);
   readonly chosenKinds = computed(() => this.quiz.questionKinds.map(k => k.kind).filter(kind => this.selectedKinds().has(kind)));
   readonly allKindsSelected = computed(() => this.chosenKinds().length === this.quiz.questionKinds.length);
@@ -36,13 +32,11 @@ export class NoteQuizSetupService {
     () => this.chosenStrings().length > 0 && this.chosenFrets().length > 0 && this.chosenKinds().length > 0
   );
 
-  /** Easter egg: recordes só aparecem e são registrados com todas as cordas em uso, todas as casas e todos os tipos de pergunta ativos (RN-QZ-14). */
-  readonly recordsEnabled = computed(
-    () => this.allStringsSelected() && this.allFretsSelected() && this.allKindsSelected()
-  );
-
   /** Tipos de pergunta selecionados (RN-QZ-15); inicialmente só o original: ver a posição e dizer a nota. */
   readonly selectedKinds = signal<ReadonlySet<QuizQuestionKind>>(new Set<QuizQuestionKind>(['note']));
+
+  /** Esconde o desenho do braço nas perguntas de nota: ficam só o enunciado e o Plick pensando (RN-QZ-16). */
+  readonly hideNeck = signal(false);
 
   constructor() {
     persistState({
@@ -50,13 +44,17 @@ export class NoteQuizSetupService {
       snapshot: () => ({
         stringIds: [...this.selectedStringIds()],
         frets: [...this.selectedFrets()],
-        kinds: [...this.selectedKinds()]
+        kinds: [...this.selectedKinds()],
+        hideNeck: this.hideNeck()
       }),
       restore: stored => {
         if (typeof stored !== 'object' || stored === null) return;
-        const { stringIds, frets, kinds } = stored as Record<string, unknown>;
+        const { stringIds, frets, kinds, hideNeck } = stored as Record<string, unknown>;
         const validStrings = new Set(this.quiz.allStrings.map(s => s.id));
         const validFrets = new Set(this.quiz.allFrets);
+        if (typeof hideNeck === 'boolean') {
+          this.hideNeck.set(hideNeck);
+        }
         if (Array.isArray(stringIds)) {
           this.selectedStringIds.set(new Set(stringIds.filter(id => validStrings.has(id))));
         }
@@ -94,18 +92,9 @@ export class NoteQuizSetupService {
     });
   }
 
-  /** Seleciona todas as cordas em uso; se já estão todas marcadas, limpa a seleção. */
+  /** Seleciona todas as cordas; se já estão todas marcadas, limpa a seleção. */
   toggleAllStrings(): void {
-    const visible = this.availableStrings().map(s => s.id);
-    const select = !this.allStringsSelected();
-    this.selectedStringIds.update(current => {
-      const next = new Set(current);
-      for (const id of visible) {
-        if (select) next.add(id);
-        else next.delete(id);
-      }
-      return next;
-    });
+    this.selectedStringIds.set(new Set(this.allStringsSelected() ? [] : this.quiz.allStrings.map(s => s.id)));
   }
 
   toggleFret(fret: number): void {

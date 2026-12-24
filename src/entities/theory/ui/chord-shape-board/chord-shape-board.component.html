@@ -1,0 +1,43 @@
+<div class="neck" [class.neck--mirrored]="mirrored()" [style.--cols]="frets().length" role="group"
+    aria-label="Shape do acorde">
+    <div class="neck__board">
+        <div class="neck__grid neck__inlays" aria-hidden="true">
+            <span class="neck__label-space"></span>
+            @for (fret of frets(); track $index) {
+            <span class="neck__inlay" [class.neck__inlay--single]="inlay(fret) === 'single'"
+                [class.neck__inlay--double]="inlay(fret) === 'double'"></span>
+            }
+        </div>
+
+        @for (row of rows(); track $index; let string = $index) {
+        <div class="neck__grid neck__row" [style.--string-w.px]="1 + string * 0.4">
+            <span class="neck__label" aria-hidden="true">{{ strings[string].number }}</span>
+            @for (note of row; track $index) {
+            <span class="neck__cell" [class.neck__cell--open]="frets()[$index] === 0">
+                @if (note) {
+                <button type="button" class="neck__pick" [disabled]="view() !== 'answer'" [attr.aria-label]="note.label"
+                    [attr.aria-pressed]="view() === 'answer' ? note.marked : null"
+                    (click)="noteToggle.emit(note.string)">
+                    <span class="neck__note neck__dot" [class.neck__dot--marked]="view() === 'answer' && note.marked"
+                        [class.neck__dot--hit]="note.verdict === 'hit'" [class.neck__dot--wrong]="note.verdict === 'wrong'"
+                        [class.neck__dot--missed]="note.verdict === 'missed'"
+                        [class.neck__dot--root]="view() === 'degrees' && note.degree === 'T'"
+                        [class.neck__dot--third]="view() === 'degrees' && (note.degree === '3M' || note.degree === '3m')"
+                        [class.neck__dot--fifth]="view() === 'degrees' && note.degree === '5J'">{{ note.text }}</span>
+                </button>
+                }
+            </span>
+            }
+        </div>
+        }
+    </div>
+
+    @if (showFretNumbers()) {
+    <div class="neck__grid neck__numbers" aria-hidden="true">
+        <span class="neck__label-space"></span>
+        @for (fret of frets(); track $index) {
+        <span class="neck__number">{{ fret }}</span>
+        }
+    </div>
+    }
+</div>

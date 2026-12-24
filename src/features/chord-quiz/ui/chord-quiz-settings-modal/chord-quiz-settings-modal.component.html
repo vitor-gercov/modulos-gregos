@@ -1,0 +1,26 @@
+<app-help-modal
+  label="Configurações"
+  triggerIcon="settings"
+  [iconOnly]="true"
+  ariaLabel="Configurar o exercício"
+  title="Configurações"
+  subtitle="Escolha os shapes que quer praticar">
+  <section class="settings">
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Shapes</h3>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Shapes">
+      @for (shape of shapes; track shape.name) {
+      <button type="button" class="pill pill--chord" [class.pill--active]="setup.selectedShapes().has(shape.name)"
+        [attr.aria-pressed]="setup.selectedShapes().has(shape.name)" [attr.aria-label]="'Shape de ' + shape.name"
+        (click)="setup.toggleShape(shape.name)">
+        {{ shape.name }}
+      </button>
+      }
+    </div>
+
+    @if (!setup.canStart()) {
+    <p class="settings__warn" role="status">Selecione ao menos um shape.</p>
+    }
+  </section>
+</app-help-modal>
