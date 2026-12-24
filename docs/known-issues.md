@@ -15,9 +15,11 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 
 ## Build, tema e configuração
 
+- **Chave silencioso do iPhone:** o Web Audio (jingles, treino de ouvido e metrônomo) fica mudo com o aparelho no silencioso. É o comportamento padrão do iOS; mudar isso exigiria `navigator.audioSession`.
+
 - **Fundo anti-flash em `index.html`:** o script inline repete `#1c1c1c`/`#f5f5f5` de propósito (roda antes do CSS, então `var()` não existe). Se mudar `--bg-base` em `tokens.css`, atualize o script. O `ThemeService` já usa o token.
 - **`dist/` e `.angular/` ficam defasados:** `dist/.../prerendered-routes.json` lista só `/` e `/metronomo`, mas o prerender atual cobre todas as rotas estáticas (`**`). Confie em `src/`. Existe também `dist/_render/` (SVGs soltos de renderização).
-- **PWA sem verificação em build real:** o service worker só existe no build de produção. Confirme no Windows (`npm run build` + servir `dist/.../browser` ou o deploy do Netlify) que `ngsw.json` lista `/index.csr.html`, que o app instala, que offline abre uma rota nunca visitada e que o aviso de atualização aparece depois de um novo deploy. Em DevTools > Application > Service Workers, "Update on reload" ajuda nos testes.
+- **PWA ainda sem teste em aparelho real:** em 2026-12-24 o offline foi testado só em Chromium emulando celular. Falta conferir num celular (principalmente Safari/iOS): instalação, sons dos quizzes, metrônomo e treino de ouvido offline, e o aviso de atualização depois de um novo deploy. No iPhone, confira também o slider de volume e se não aparece player de música.
 - **`src/server.ts` precisa ficar no formato padrão do Angular:** o `@netlify/angular-runtime` compara o arquivo com os modelos conhecidos e falha o build do Netlify ("server.ts doesn't seem to be Netlify compatible") se ele for alterado. Cabeçalhos de cache vão em `public/_headers`.
 - **`package-lock.json`:** `@angular/service-worker` foi adicionado com `npm install --package-lock-only`; rode `npm install` uma vez no Windows para sincronizar o `node_modules`.
 - O build completo pode não rodar fora do Windows (esbuild em `node_modules`); `tsc`/`ngc` funcionam.

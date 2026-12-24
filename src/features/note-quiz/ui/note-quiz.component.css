@@ -147,6 +147,18 @@
   color: var(--color-text-subtle);
 }
 
+/* Perguntas de posição: braço a partir de 700px, botões de casa abaixo disso. */
+.pick-neck,
+.pick-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.pick-buttons {
+  display: none;
+}
+
 .options {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -364,6 +376,39 @@
 
   .quiz--playing {
     padding-bottom: 8rem;
+  }
+
+  .pick-neck {
+    display: none;
+  }
+
+  .pick-buttons {
+    display: flex;
+  }
+
+  /* Cinco colunas e Plick menor: as 13 casas cabem acima do "Continuar" fixo sem rolar. */
+  .options--frets {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .options--frets .option {
+    gap: 0;
+    min-height: 3rem;
+    padding: 0.25rem;
+    line-height: 1.15;
+  }
+
+  .option__caption {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+  }
+
+  .pick-buttons {
+    gap: 0.6rem;
+  }
+
+  .quiz--playing .pick-buttons .quiz__mascot {
+    width: 4rem;
   }
 
   .quiz--result {

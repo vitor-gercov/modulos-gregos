@@ -9,41 +9,102 @@ export const FEEDBACK_SOUND_URLS = {
   result: '/audio/result.wav'
 } as const;
 
+type SoundName = keyof typeof FEEDBACK_SOUND_URLS;
+
 /**
- * Jingles curtos de feedback dos quizzes (acerto, erro e resultado), tocados com `Audio()` a partir dos
- * arquivos de `public/audio/`. Os três são criados e pré-carregados uma vez. SSR-safe: no servidor nada é criado.
+ * Jingles curtos de feedback dos quizzes (acerto, erro e resultado), tocados pelo **Web Audio** a partir dos
+ * arquivos de `public/audio/`. Não usa `Audio()`/`<audio>`: no iOS o `volume` desses elementos é somente leitura
+ * (o slider de volume não teria efeito) e o sistema os mostra como um player de música.
+ * Os arquivos são baixados uma vez (inteiros, por isso funcionam offline) e decodificados no primeiro uso.
+ * SSR-safe: no servidor nada é baixado nem criado.
  */
 @Injectable({ providedIn: 'root' })
 export class FeedbackSoundService {
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly preferences = inject(PreferencesService);
-  private readonly sounds = new Map<keyof typeof FEEDBACK_SOUND_URLS, HTMLAudioElement>();
+
+  private audioContext: AudioContext | null = null;
+  private readonly files = new Map<SoundName, Promise<ArrayBuffer>>();
+  private readonly buffers = new Map<SoundName, Promise<AudioBuffer>>();
+  private readonly playing = new Map<SoundName, AudioBufferSourceNode>();
 
   constructor() {
-    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
-    for (const [name, url] of Object.entries(FEEDBACK_SOUND_URLS)) {
-      const audio = new Audio(url);
-      audio.preload = 'auto';
-      this.sounds.set(name as keyof typeof FEEDBACK_SOUND_URLS, audio);
+    if (!this.isBrowser) return;
+    for (const name of Object.keys(FEEDBACK_SOUND_URLS) as SoundName[]) {
+      this.file(name).catch(() => undefined);
     }
   }
 
+  /**
+   * Libera o áudio. Chame de dentro de um gesto (toque ou clique) quando o som só for tocado depois: o iOS não
+   * deixa o `AudioContext` começar fora de um gesto.
+   */
+  unlock(): void {
+    if (!this.isBrowser) return;
+    this.audioContext ??= new AudioContext();
+    // Além de `suspended`, o iOS tem o estado `interrupted` (ligação, tela bloqueada).
+    if (this.audioContext.state !== 'running') void this.audioContext.resume().catch(() => undefined);
+  }
+
   playCorrect(): void {
-    this.play('correct');
+    void this.play('correct');
   }
 
   playWrong(): void {
-    this.play('wrong');
+    void this.play('wrong');
   }
 
   playResult(): void {
-    this.play('result');
+    void this.play('result');
   }
 
-  private play(name: keyof typeof FEEDBACK_SOUND_URLS): void {
-    const audio = this.sounds.get(name);
-    if (!audio) return;
-    audio.volume = this.preferences.volumeGain();
-    audio.currentTime = 0;
-    void audio.play().catch(() => undefined);
+  private async play(name: SoundName): Promise<void> {
+    if (!this.isBrowser || this.preferences.volumeGain() === 0) return;
+    this.unlock();
+    const ctx = this.audioContext;
+    if (!ctx) return;
+    try {
+      const buffer = await this.buffer(ctx, name);
+      // O mesmo jingle recomeça do início; jingles diferentes podem se sobrepor.
+      this.playing.get(name)?.stop();
+      const source = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      source.buffer = buffer;
+      gain.gain.value = this.preferences.volumeGain();
+      source.connect(gain);
+      gain.connect(ctx.destination);
+      source.start();
+      this.playing.set(name, source);
+    } catch {
+      // sem o arquivo ou sem suporte: fica sem som
+    }
+  }
+
+  private file(name: SoundName): Promise<ArrayBuffer> {
+    let file = this.files.get(name);
+    if (!file) {
+      file = fetch(FEEDBACK_SOUND_URLS[name]).then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.arrayBuffer();
+      });
+      // Se falhar, a próxima tentativa baixa de novo.
+      file.catch(() => this.files.delete(name));
+      this.files.set(name, file);
+    }
+    return file;
+  }
+
+  private buffer(ctx: AudioContext, name: SoundName): Promise<AudioBuffer> {
+    let buffer = this.buffers.get(name);
+    if (!buffer) {
+      // `decodeAudioData` consome o ArrayBuffer, por isso o resultado é guardado.
+      buffer = this.file(name).then(data => ctx.decodeAudioData(data));
+      buffer.catch(() => {
+        this.buffers.delete(name);
+        this.files.delete(name);
+      });
+      this.buffers.set(name, buffer);
+    }
+    return buffer;
   }
 }

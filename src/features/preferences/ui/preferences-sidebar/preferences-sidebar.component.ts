@@ -33,6 +33,11 @@ export class PreferencesSidebarComponent {
     this.preferences.volume.set(Number((event.target as HTMLInputElement).value));
   }
 
+  /** O iOS só libera o áudio dentro de um toque; o `change` do slider pode não contar como um. */
+  unlockAudio(): void {
+    this.feedback.unlock();
+  }
+
   /** Ao soltar o slider, toca o jingle de acerto para a pessoa ouvir o volume escolhido. */
   protected previewVolume(): void {
     this.feedback.playCorrect();

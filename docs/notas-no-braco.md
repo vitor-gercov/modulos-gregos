@@ -25,7 +25,7 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
    tem um `id` fixo (a numeração original da guitarra) para a seleção não se perder ao mudar a preferência.
 3. **Perguntas:** exibidas de forma enxuta ("Corda 4, casa 5"), com um braço de apoio que marca a posição com "?" (a nota aparece na marcação depois de responder, RN-QZ-12); o modal permite escondê-lo, ficando o Plick pensando no lugar (RN-QZ-16). São 10 por sessão, sem repetir a mesma posição (corda + casa), apenas nas cordas e casas
    escolhidas (casa 0 = corda solta).
-4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`). Nas perguntas de posição ("Onde fica a nota A na corda 6?", RN-QZ-15) não há opções: o usuário toca a casa no braço, qualquer casa com a nota acerta, e o braço mostra as casas certas depois da resposta.
+4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`). Nas perguntas de posição ("Onde fica a nota A na corda 6?", RN-QZ-15) não há opções de nota: o usuário escolhe a casa (no braço no desktop; em botões, com o Plick no lugar do braço, abaixo de 700 px), qualquer casa com a nota acerta, e as casas certas são mostradas depois da resposta.
 5. **Resposta:** o acerto é registrado, assim como o tempo desde a exibição da pergunta até o clique.
    O feedback (certo/errado e a resposta correta) aparece na hora, sem mostrar o tempo, e o botão
    "Continuar" avança. O título da página e o botão de ajuda "Como treinar" (modal com a explicação da configuração e a dica de prática, RN-QZ-11) somem durante as perguntas e no resultado (só aparecem na configuração), e um botão X ao lado da barra de progresso encerra a sessão e volta ao início.
@@ -62,7 +62,7 @@ Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade
    individual já existente e/ou número de perguntas por sessão; modo desafio com tempo limite por pergunta.
 4. **Atalhos de teclado.** Responder com as teclas C, D, E, F, G, A, B (com Shift para sustenido) e
    Enter para continuar, para ganhar velocidade no desktop.
-5. **Acessibilidade e mobile.** As casas tocáveis do tipo posição são estreitas em telas pequenas (~20 px de largura em 375 px): avaliar. Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
+5. **Acessibilidade e mobile.** Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
    e o tamanho dos botões de nota em telas pequenas.
 6. **Testes.** `generateQuestions` e `evaluatePosition` já têm spec; falta cobrir
    `stringsFor` (numeração com 4, 5 e 6 cordas) e o cálculo de acertos/tempo médio.

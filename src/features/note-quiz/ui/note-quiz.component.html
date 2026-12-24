@@ -39,9 +39,25 @@
     na corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>?
   </h3>
 
-  <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
-    [pickable]="chosen() === null" [marks]="marks()" (fretPick)="pickFret($event)" />
-  <p class="pick-hint">Toque na casa onde essa nota soa.</p>
+  <!-- Desktop: responde no próprio braço. Mobile: as casas viram botões (o CSS mostra só um dos dois). -->
+  <div class="pick-neck">
+    <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
+      [pickable]="chosen() === null" [marks]="marks()" (fretPick)="pickFret($event)" />
+    <p class="pick-hint">Toque na casa onde essa nota soa.</p>
+  </div>
+
+  <div class="pick-buttons">
+    <img class="quiz__mascot" src="assets/images/plick/plick-thinking.svg" width="630" height="654" alt="">
+    <div class="options options--frets" role="group" aria-label="Casa onde essa nota soa">
+      @for (fret of frets; track fret) {
+      <button type="button" class="option" [disabled]="chosen() !== null" [attr.data-state]="fretState(fret)"
+        [attr.aria-label]="fret === 0 ? 'Corda solta' : 'Casa ' + fret" (click)="pickFret(fret)">
+        <span class="option__caption">{{ fret === 0 ? 'solta' : 'casa' }}</span>
+        <span class="option__abc">{{ fret }}</span>
+      </button>
+      }
+    </div>
+  </div>
   } @else {
   <h3 class="question">
     Corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>,

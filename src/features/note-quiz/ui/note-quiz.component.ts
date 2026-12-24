@@ -24,6 +24,8 @@ export class NoteQuizComponent {
   private readonly records = inject(NoteQuizRecordService);
 
   protected readonly options = this.quiz.noteOptions;
+  /** Casas oferecidas como botões no mobile nas perguntas de posição (0 = corda solta). */
+  protected readonly frets = this.quiz.allFrets;
   protected readonly phase = signal<QuizPhase>('setup');
 
   /** Avisa a página em que fase a sessão está (ela esconde o título durante as perguntas). */
@@ -157,6 +159,13 @@ export class NoteQuizComponent {
     if (!chosen) return null;
     if (note === this.current().answer) return 'correct';
     return note === chosen ? 'wrong' : 'dimmed';
+  }
+
+  /** Estado do botão de casa (mobile) depois da resposta: as casas certas, a tocada por engano e as demais. */
+  protected fretState(fret: number): 'correct' | 'wrong' | 'dimmed' | null {
+    if (!this.chosen()) return null;
+    if (this.correctFrets().includes(fret)) return 'correct';
+    return fret === this.lastAnswer()?.chosenFret ? 'wrong' : 'dimmed';
   }
 
   /** Converte 4ª em 4. */
