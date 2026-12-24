@@ -21,6 +21,7 @@ Ponto de partida para agentes: [`../AGENTS.md`](../AGENTS.md) (regras críticas,
 | [known-issues.md](known-issues.md) | Dívidas, código legado, armadilhas | Antes de "consertar" algo estranho |
 | [roadmap.md](roadmap.md) | Ideias e decisões adiadas | Escolher próximo passo |
 | [notas-no-braco.md](notas-no-braco.md) | Sessão do quiz em detalhe | Trabalhar em `features/note-quiz` |
+| [ideias-exercicios.md](ideias-exercicios.md) | Brainstorm de exercícios novos e desenho de "Intervalos nos acordes" | Planejar um exercício novo |
 
 ## Padrão dos documentos
 
