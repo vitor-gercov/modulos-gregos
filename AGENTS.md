@@ -43,6 +43,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 | Antes de "consertar" algo estranho; código legado/morto | [docs/known-issues.md](docs/known-issues.md) |
 | Decidir próximo passo / ideias já discutidas | [docs/roadmap.md](docs/roadmap.md) |
 | Continuar o exercício "Intervalos nos acordes" | [docs/plano-intervalos-nos-acordes.md](docs/plano-intervalos-nos-acordes.md) |
+| Criar o material de apoio desse exercício | [docs/plano-material-apoio-acordes.md](docs/plano-material-apoio-acordes.md) |
 | Quiz "Notas no braço" em detalhe | [docs/notas-no-braco.md](docs/notas-no-braco.md) |
 | Índice completo, formato dos docs | [docs/README.md](docs/README.md) |
 

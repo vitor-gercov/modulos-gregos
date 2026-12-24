@@ -5,6 +5,7 @@ import {
   CagedBenefitsSectionComponent,
   ChordBuildingSectionComponent,
   ChordProgressionsSectionComponent,
+  CagedTriadsSectionComponent,
   ChordTypesSectionComponent,
   CycleFretboardSectionComponent,
   FifthsCycleSectionComponent,
@@ -261,7 +262,9 @@ export class LessonsService {
       intro:
         'Antes de falar em harmonia, você precisa saber o que é um acorde. Veja como ele é montado a partir de uma escala, ' +
         'o que diferencia o maior do menor e quais são os tipos de acorde mais usados.',
-      sections: [ChordBuildingSectionComponent, MajorMinorSectionComponent, ChordTypesSectionComponent]
+      sections: [
+        ChordBuildingSectionComponent, MajorMinorSectionComponent, CagedTriadsSectionComponent, ChordTypesSectionComponent
+      ]
     },
     {
       slug: LESSON_SLUGS.harmonicField,
