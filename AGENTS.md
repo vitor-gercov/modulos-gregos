@@ -53,9 +53,9 @@ Pontos de entrada do domínio (leia antes de mexer em escalas): `src/entities/sc
 Vale para todo refinamento, funcionalidade ou refatoração que não se resolva em uma mudança pequena. Pedido do dono (2026-12-24), para facilitar a revisão.
 
 1. **Antes de codar, divida em passos** e registre o plano em `docs/plano-<nome>.md`: o que cada passo faz, quais arquivos, por quê e a situação. O plano precisa da aprovação do dono.
-2. **Um passo por vez.** Cada passo deve ser pequeno o bastante para revisar, deixar o projeto compilando e virar **um commit** (código, testes e docs juntos).
-3. **Ao terminar um passo, pare.** Diga o que mudou e como conferir, e peça aprovação. Só comece o próximo depois de um "sim" do dono.
-4. Se o dono liberar vários passos de uma vez ("até o passo X"), continue com um commit por passo e pare em X.
+2. **Um passo por vez.** Cada passo deve ser pequeno o bastante para revisar e deixar o projeto compilando (código, testes e docs juntos).
+3. **Ao terminar um passo, pare sem commitar.** Deixe as alterações no working tree, diga o que mudou e como conferir, e peça aprovação.
+4. **Só commite depois que o dono aprovar**: um commit por passo. Só então comece o próximo. Liberar vários passos de uma vez ("até o passo X") não autoriza commit.
 5. Ajustes pedidos na revisão entram antes do próximo passo. Se algo mudar o plano, avise e atualize o plano antes de seguir.
 
 ## Manutenção da documentação (obrigatória, sem precisar ser pedida)
