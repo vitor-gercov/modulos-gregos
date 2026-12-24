@@ -65,6 +65,15 @@
   --color-danger:  #ef4444;
   --on-accent:     #ffffff;
 
+  /* Correção no diagrama de acorde: faltou marcar, e texto escuro sobre verde e amarelo */
+  --color-warning: #facc15;
+  --on-warning:    #1a1a1a;
+
+  /* Graus do acorde (texto branco por cima nos dois temas) */
+  --degree-root:   #7c3aed;
+  --degree-third:  #0e7490;
+  --degree-fifth:  #c2410c;
+
   /* Hint de esquema de cores para controles nativos do browser */
   color-scheme: dark;
 }
@@ -129,6 +138,15 @@
   --color-success: #22c55e;
   --color-danger:  #ef4444;
   --on-accent:     #ffffff;
+
+  /* Correção no diagrama de acorde: faltou marcar, e texto escuro sobre verde e amarelo */
+  --color-warning: #facc15;
+  --on-warning:    #1a1a1a;
+
+  /* Graus do acorde (texto branco por cima nos dois temas) */
+  --degree-root:   #7c3aed;
+  --degree-third:  #0e7490;
+  --degree-fifth:  #c2410c;
 
   color-scheme: light;
 }

@@ -108,6 +108,7 @@ Em construção ([plano](plano-intervalos-nos-acordes.md)): as regras já existe
 - **RN-ACD-03** — A resposta é o conjunto de cordas marcadas. Só é certa com **todas** as notas do grau marcadas e nenhuma outra; a correção separa acertos, erros e as que faltaram.
 - **RN-ACD-04** — Escolhas salvas em `localStorage`, chave `chord-quiz-setup`, JSON `{ quality: 'major' | 'minor' | 'both', pitches: number[], degrees: string[], shapes: string[], showFretNumbers: boolean }`. Padrão: maiores; C, D, E, G e A; só tônica; formas A e E; casas numeradas. Sem ao menos um acorde, um grau e uma forma, não dá para começar.
 - **RN-ACD-05** — Som do acorde (`ChordAudioService`): batida para baixo, da corda mais grave à mais aguda, só com as cordas da forma, 35 ms entre elas, com o timbre do treino de ouvido e o volume das preferências. Cada nota toca a 35% do volume de uma nota sozinha, para as seis juntas não estourarem a saída.
+- **RN-ACD-06** — Diagrama (`app-chord-shape-board`, `entities/theory/ui`): só as casas da forma (no mínimo 4), seis cordas numeradas da 1ª à 6ª, pestana quando há corda solta, números de casa opcionais, espelhado para canhotos. Cada nota é um botão cuja área de toque é a casa inteira. Três visões: **marcar** (bolinhas sem rótulo), **correção** (verde ✓ acertou, vermelho ✕ marcada errada, amarelo tracejado ! faltou) e **graus** (nome e cor de cada grau, tokens `--degree-*`). Fora da visão de marcar os botões ficam desativados.
 
 ## Treino de ouvido (RN-EAR)
 

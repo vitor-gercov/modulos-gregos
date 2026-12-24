@@ -93,12 +93,13 @@ src/
 │   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 20–24 e saltos de quarta/quinta das aulas 18–19)
 │   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)
 │   │   ├── ui/chord-notes/                #   fileira de notas de um acorde/escala com o grau em cima (`notes`, `labels`, `accent`); usada nas aulas 16–17
+│   │   ├── ui/chord-shape-board/          #   shape de acorde com notas clicáveis (marcar, correção, graus); será usado pelo quiz "Intervalos nos acordes"
 │   │   └── ui/*-section/                  #   28 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,nav-card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble,record-badge,records-egg}
     ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result e quiz.css (base comum)
-    ├── ui/neck/{neck-grid,neck-grid-labeled,neck-svg}.css   # CSS compartilhado do braço (carregado via `styleUrls`, ver conventions)
+    ├── ui/neck/{neck-grid,neck-grid-labeled,neck-notes,neck-svg}.css   # CSS compartilhado do braço (carregado via `styleUrls`, ver conventions)
     ├── config/lessons.const.ts
     ├── config/sections.const.ts          # SECTIONS: seções do site (header, barra inferior, Home) e títulos de rota
     ├── types/{guitar-string,preferences}.type.ts
