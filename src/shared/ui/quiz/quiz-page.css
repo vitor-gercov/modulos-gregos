@@ -1,10 +1,14 @@
-.ear-training-page {
+/*
+ * Layout comum das páginas de quiz: coluna central, cabeçalho com engrenagem no canto, mascote e material de
+ * apoio. Carregada por `styleUrls`.
+ */
+.quiz-page {
   padding: 1.5rem 1rem 3rem;
   max-width: 600px;
   margin: 0 auto;
 }
 
-.ear-training-page__header {
+.quiz-page__header {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -15,31 +19,36 @@
 }
 
 /* Engrenagem no canto do cabeçalho; o modal herda o alinhamento centralizado, então volta ao da esquerda. */
-.ear-training-page__settings {
+/* Título comprido quebra em duas linhas em vez de passar por baixo da engrenagem. */
+.quiz-page__header h2 {
+    padding: 0 3rem;
+}
+
+.quiz-page__settings {
   position: absolute;
   top: 0;
   right: 0;
   text-align: left;
 }
 
-.ear-training-page__mascot {
+.quiz-page__mascot {
   display: block;
   width: 6.5rem;
   height: auto;
   margin-top: 0.25rem;
 }
 
-.ear-training-page__support {
+.quiz-page__support {
   align-self: stretch;
   margin-top: 0.75rem;
   text-align: right;
 }
 
-.ear-training-page__support .modal-section-label {
+.quiz-page__support .modal-section-label {
   margin-bottom: 0.6rem;
 }
 
-.ear-training-page__help {
+.quiz-page__help {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
@@ -49,7 +58,7 @@
 }
 
 @media screen and (min-width: 700px) {
-  .ear-training-page {
+  .quiz-page {
     padding: 2rem 2rem 4rem;
   }
 }

@@ -27,7 +27,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 5. **Textos de UI em pt-BR** com acentuação correta.
 6. **Shapes são escritos na tonalidade de C** e transpostos em runtime; nunca escreva shapes pré-transpostos. → [business-rules](docs/business-rules.md)
 7. **Não edite nem leia como fonte** `dist/`, `.angular/`, `.netlify/`, `node_modules/` (gerados e podem estar defasados). A verdade está em `src/`.
-8. **Não remova nem renomeie rotas públicas** (`/`, `/leituras`, `/leituras/categoria/<categoria>`, `/leituras/<slug>`, `/shapes`, `/notas-no-braco`, `/treino-de-ouvido`, `/metronomo`) sem atualizar header, footer-nav, cards da Home e links dos dialogs.
+8. **Não remova nem renomeie rotas públicas** (`/`, `/leituras`, `/leituras/categoria/<categoria>`, `/leituras/<slug>`, `/shapes`, `/notas-no-braco`, `/intervalos-nos-acordes`, `/treino-de-ouvido`, `/metronomo`) sem atualizar header, footer-nav, cards da Home e links dos dialogs.
 9. **Fim de linha:** preserve o de **cada arquivo** (o working tree no Windows é CRLF, alguns arquivos são LF). Não reformate arquivos inteiros.
 10. **Regra de negócio é código com ID:** ao mudar um comportamento, ache o `RN-…` em `docs/business-rules.md`, altere o código e a regra juntos.
 

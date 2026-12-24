@@ -51,7 +51,7 @@ src/
 │   ├── app.routes.server.ts               # RenderMode.Prerender para '**'
 │   ├── app.config.ts / app.config.server.ts
 │   ├── page-title.strategy.ts             # título da aba e meta description por rota (RN-NAV-09)
-│   └── layouts/tools-layout.component.ts  # <router-outlet/> + <app-footer-nav/> (barra inferior só em `/shapes` e `/metronomo`; `data.hideFooterNav` na rota a esconde: Leituras, `/notas-no-braco` e `/treino-de-ouvido`)
+│   └── layouts/tools-layout.component.ts  # <router-outlet/> + <app-footer-nav/> (barra inferior só em `/shapes` e `/metronomo`; `data.hideFooterNav` na rota a esconde: Leituras, `/notas-no-braco`, `/intervalos-nos-acordes` e `/treino-de-ouvido`)
 ├── pages/
 │   ├── home/ui/                           # hub de cards (array `cards` no componente); mascote Plick acenando (`plick-waving.svg`) e o título como balão de fala (`appSpeechBubble`)
 │   ├── beginners/ui/                      # Leituras: escolha da categoria de aulas; Plick lendo (`plick-reading.svg`) abaixo do título, com o subtítulo como balão de fala (`appSpeechBubble`)
@@ -60,6 +60,7 @@ src/
 │   ├── shapes/ui/                         # página Shapes + shapes-help-modal
 │   ├── fretboard-notes/ui/                # hospeda o quiz "Notas no braço" + help-modal, find-notes-modal (atalhos da categoria "Se achando no braço") e cheat-sheet-modal e a engrenagem de configurações no canto do cabeçalho; Plick tocando guitarra com o metrônomo (`plick-metronome.svg`) abaixo do título, com o subtítulo como balão de fala (`appSpeechBubble`)
 │   ├── not-found/ui/                      # página 404 (rota curinga `**`): Plick confuso com o mapa (`plick-map.svg`), balão de fala e botão "Voltar ao início"
+│   ├── chord-intervals/ui/                # Intervalos nos acordes: hospeda o quiz e a engrenagem; Plick pensando (`plick-thinking.svg`) com balão de fala, ambos ocultos durante a sessão
 │   ├── ear-training/ui/                   # Treino de ouvido: hospeda o quiz de intervalos e a engrenagem de configurações no canto do cabeçalho; Plick ouvindo (`plick-listening.svg`) abaixo do título, com o subtítulo como balão de fala (`appSpeechBubble`); título e balão somem durante as perguntas e o resultado; bloco "Material de apoio" com 3 modais (`ear-training-help-modal` "Como treinar", `ear-training-intervals-modal` "Os intervalos", `ear-training-songs-modal` "Músicas de referência") que reaproveitam seções de `entities/theory/ui` (incl. `interval-songs-section`, nova)
 │   └── metronome/ui/                      # hospeda o metrônomo
 ├── widgets/
@@ -72,7 +73,7 @@ src/
 │   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
 │   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalQuizRecordService (recorde) + IntervalAudioService (monta o intervalo; toca pelo `GuitarPlayerService` de `shared/lib`) + componente do quiz (usa `QuizSession`) + `interval-quiz-settings-modal`
-│   ├── chord-quiz/{model,ui}/             # "Intervalos nos acordes" (em construção, ainda sem página): componente do quiz + `chord-quiz-settings-modal`; ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + ChordAudioService (batida do acorde pelo `GuitarPlayerService`) + specs
+│   ├── chord-quiz/{model,ui}/             # "Intervalos nos acordes": componente do quiz + `chord-quiz-settings-modal`; ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + ChordAudioService (batida do acorde pelo `GuitarPlayerService`) + specs
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
 │   └── beginner-lessons/                  # model/lessons.service.ts (catálogo e categorias), model/lesson.model.ts, ui/lesson-categories (cards de categoria), ui/lesson-trail (aulas de uma categoria), ui/sections/
 ├── entities/
@@ -98,7 +99,7 @@ src/
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,nav-card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble,record-badge,records-egg}
-    ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result, quiz.css (base comum) e quiz-settings.css (base dos modais de configuração)
+    ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result, quiz.css (base comum), quiz-page.css (layout das três páginas de quiz) e quiz-settings.css (base dos modais de configuração)
     ├── ui/neck/{neck-grid,neck-grid-labeled,neck-notes,neck-svg}.css   # CSS compartilhado do braço (carregado via `styleUrls`, ver conventions)
     ├── config/lessons.const.ts
     ├── config/sections.const.ts          # SECTIONS: seções do site (header, barra inferior, Home) e títulos de rota
@@ -123,6 +124,7 @@ Definidas em `src/app/app.routes.ts`:
 | `/leituras/<slug>` | `LessonPageComponent` | lazy | sim |
 | `/shapes` | `ShapesComponent` | eager | sim |
 | `/notas-no-braco` | `FretboardNotesPageComponent` | lazy | sim |
+| `/intervalos-nos-acordes` | `ChordIntervalsPageComponent` | lazy | sim |
 | `/treino-de-ouvido` | `EarTrainingPageComponent` | lazy | sim |
 | `/metronomo` | `MetronomePageComponent` | lazy | sim |
 | `**` (qualquer outra URL) | `NotFoundPageComponent` | lazy | não (sem barra inferior) |

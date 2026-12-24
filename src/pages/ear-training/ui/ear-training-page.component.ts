@@ -19,7 +19,7 @@ import { EarTrainingSongsModalComponent } from './ear-training-songs-modal/ear-t
     SpeechBubbleComponent
   ],
   templateUrl: './ear-training-page.component.html',
-  styleUrl: './ear-training-page.component.css'
+  styleUrls: ['../../../shared/ui/quiz/quiz-page.css']
 })
 export class EarTrainingPageComponent {
   /** Nas perguntas e no resultado o título, o balão e o material de apoio somem; só aparecem antes de começar. */

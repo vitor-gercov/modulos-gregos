@@ -1,15 +1,15 @@
-<div class="fretboard-notes-page">
+<div class="quiz-page">
   @if (!inSession()) {
-  <header class="fretboard-notes-page__header">
-    <div class="fretboard-notes-page__settings">
+  <header class="quiz-page__header">
+    <div class="quiz-page__settings">
       <app-note-quiz-settings-modal />
     </div>
     <h2 appSectionTitle>Notas no braço</h2>
-    <img class="fretboard-notes-page__mascot" src="assets/images/plick/plick-metronome.svg" width="713" height="742" alt="">
+    <img class="quiz-page__mascot" src="assets/images/plick/plick-metronome.svg" width="713" height="742" alt="">
     <p appSpeechBubble>Descubra a nota de cada posição e onde cada nota fica no braço. O segredo são 10 minutos por dia, todo dia!</p>
-    <div class="fretboard-notes-page__support">
+    <div class="quiz-page__support">
       <p class="modal-section-label">Material de apoio</p>
-      <div class="fretboard-notes-page__help">
+      <div class="quiz-page__help">
         <app-fretboard-notes-help-modal />
         <app-fretboard-notes-find-notes-modal />
         <app-fretboard-notes-cheat-sheet-modal />

@@ -1,0 +1,14 @@
+<div class="quiz-page">
+  @if (!inSession()) {
+  <header class="quiz-page__header">
+    <div class="quiz-page__settings">
+      <app-chord-quiz-settings-modal />
+    </div>
+    <h2 appSectionTitle>Intervalos nos acordes</h2>
+    <img class="quiz-page__mascot" src="assets/images/plick/plick-thinking.svg" width="630" height="654" alt="">
+    <p appSpeechBubble>Todo acorde é feito de tônica, terça e quinta. Vamos achar cada uma no braço?</p>
+  </header>
+  }
+
+  <app-chord-quiz (phaseChange)="inSession.set($event !== 'setup')" />
+</div>

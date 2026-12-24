@@ -41,7 +41,7 @@ Regras e pendências:
 
 - Acorde maior = T, 3M, 5J; menor = T, 3m, 5J. Só perguntar graus que existem no acorde.
 - Exemplo: G maior na forma de E tem tônicas na 6ª corda casa 3, 4ª casa 5 e 1ª casa 3.
-- `CagedService` (RN-LES-15) tem as cinco formas maiores, escritas em C. `forms(tom, qualidade)` já transpõe e cria as menores; As regras do quiz estão em `features/chord-quiz/model` (RN-ACD); o som do acorde também (RN-ACD-05); o diagrama clicável também (RN-ACD-06); a tela também (RN-ACD-07 e 08); faltam a página e a rota.
+- `CagedService` (RN-LES-15) tem as cinco formas maiores, escritas em C. `forms(tom, qualidade)` já transpõe e cria as menores; As regras do quiz estão em `features/chord-quiz/model` (RN-ACD); o som do acorde também (RN-ACD-05); o diagrama clicável também (RN-ACD-06); a tela também (RN-ACD-07 e 08); a página e a rota também (`/intervalos-nos-acordes`); falta a revisão final (passo 7).
 
 ## "Cadê a terça?" (favorita, proposta a validar)
 

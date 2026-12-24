@@ -20,6 +20,7 @@ last_verified: 2026-12-19
 | Atalho (no braço) | Regra para achar a mesma nota em outra corda/casa (casas 12, 5, 7; oitavas), válida na afinação padrão | `FretboardShortcutsService` |
 | Semitom / tom | Menor distância entre notas (1 casa) / dois semitons | `semitoneDistance` |
 | Intervalo | Distância entre duas notas; símbolos `T 2m 2M 3m 3M 4J TT 5J 6m 6M 7m 7M` | `INTERVAL_NAMES`, `INTERVALS_LIST` |
+| Intervalos nos acordes | Exercício de achar a tônica, a terça ou a quinta no desenho CAGED de um acorde | `features/chord-quiz`, rota `/intervalos-nos-acordes` |
 | Treino de ouvido | Exercício de reconhecer intervalos só pelo som (duas notas em sequência, da grave para a aguda) | `features/interval-quiz`, rota `/treino-de-ouvido` |
 | Bemol / sustenido (acidentes) | ♭ abaixa / ♯ sobe a nota um semitom | `Db`, `F#` |
 | Enarmonia | Mesma altura com nomes diferentes (C# = Db) | `spellMajorDegree`, `FLAT_KEYS` |
