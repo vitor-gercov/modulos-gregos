@@ -101,7 +101,7 @@ Detalhes de UX e roteiro em [notas-no-braco.md](notas-no-braco.md). Regras em `N
 
 ## Quiz "Intervalos nos acordes" (RN-ACD)
 
-Exercício em `/intervalos-nos-acordes` (`pages/chord-intervals`, regras em `features/chord-quiz`; [plano](plano-intervalos-nos-acordes.md)). A página tem título, Plick pensando (`plick-thinking.svg`) com balão de fala e a engrenagem no canto; título e balão somem durante as perguntas e o resultado. Como nos outros exercícios (Notas no braço e Treino de ouvido), a tela inicial tem o "Material de apoio" (RN-ACD-09) e não tem texto explicativo abaixo do balão do Plick: além dele, só avisos do que falta escolher e "Começar".
+Exercício em `/intervalos-nos-acordes` (`pages/chord-intervals`, regras em `features/chord-quiz`; [plano](plano-intervalos-nos-acordes.md)). A página tem título, Plick tocando guitarra com o metrônomo (`plick-metronome.svg`, o mesmo de Notas no braço) com balão de fala e a engrenagem no canto; título e balão somem durante as perguntas e o resultado. Como nos outros exercícios (Notas no braço e Treino de ouvido), a tela inicial tem o "Material de apoio" (RN-ACD-09) e não tem texto explicativo abaixo do balão do Plick: além dele, só avisos do que falta escolher e "Começar".
 
 - **RN-ACD-01** — Acordes: os 12 maiores (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B) e os 12 menores (Cm, C#m, Dm, Ebm, Em, Fm, F#m, Gm, G#m, Am, Bbm, Bm), tocados nas cinco formas CAGED (RN-LES-15). Graus perguntados: tônica, terça (`3M` no maior, `3m` no menor) e quinta.
 - **RN-ACD-02** — Sessão de **10 perguntas**, sorteadas entre as combinações de acorde, forma e grau escolhidos. Uma combinação só se repete depois que todas já saíram.
