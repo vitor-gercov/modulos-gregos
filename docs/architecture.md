@@ -87,7 +87,7 @@ src/
 │   │   ├── lib/fretboard-shortcuts.service.ts  #   ★ atalhos "se achando no braço" (catálogo + nota de cada posição, afinação padrão, saltos de quarta/quinta) + spec
 │   │   ├── lib/cycle.service.ts           #   ★ ciclo das quintas/quartas (12 tonalidades, armaduras, relativas menores) + spec
 │   │   ├── lib/chord.service.ts           #   ★ acordes (fórmulas, notas soletradas por letra), campo harmônico maior e progressões por graus + spec
-│   │   ├── lib/caged.service.ts           #   ★ sistema CAGED: as 5 formas de acorde (C A G E D) em C, ordem e casas; dados didáticos da aula 25 (notas por corda de cada forma) + spec
+│   │   ├── lib/caged.service.ts           #   ★ sistema CAGED: as 5 formas de acorde (C A G E D) em C, ordem e casas; dados da aula 25 (notas por corda de cada forma) e `forms(tom, qualidade)` para outros tons e menores + spec
 │   │   ├── ui/caged-benefits-section/     #   seção da aula 25: benefícios, limites e como estudar
 │   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 20–24 e saltos de quarta/quinta das aulas 18–19)
 │   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)

@@ -1,13 +1,13 @@
 ---
 title: Ideias de exercícios novos
-scope: Brainstorm de exercícios (intervalos, acordes, ciclos) e desenho aprovado de "Intervalos nos acordes". Nada daqui está implementado.
+scope: Brainstorm de exercícios (intervalos, acordes, ciclos) e desenho aprovado de "Intervalos nos acordes".
 read_when: Planejar um exercício novo
 last_verified: 2026-12-24
 ---
 
 # Ideias de exercícios novos
 
-Status: **nada implementado**. Só "Intervalos nos acordes" tem desenho aprovado; confirmar prioridade com o dono antes de implementar o resto.
+Status: só "Intervalos nos acordes" tem desenho aprovado e está **em implementação** ([plano](plano-intervalos-nos-acordes.md)); confirmar prioridade com o dono antes de implementar o resto.
 
 ## Ponto de partida
 
@@ -34,14 +34,14 @@ Aparece um shape CAGED de acorde maior ou menor, com as bolinhas sem rótulo. Pe
 Sugestões ainda não confirmadas (além dos padrões acima):
 
 - Mostrar primeiro a correção (verde = acertou, vermelho = errou, amarelo = faltou) e só então as cores dos graus, para não confundir.
-- Seguir o padrão dos quizzes: engrenagem com modal, 10 perguntas, escolhas no `localStorage`, recorde só com tudo marcado.
+- Seguir o padrão dos quizzes: engrenagem com modal, 10 perguntas, escolhas no `localStorage`. Recorde fica de fora até o dono reformular os recordes.
 - Repetir os erros ao final; cronômetro opcional.
 
 Regras e pendências:
 
 - Acorde maior = T, 3M, 5J; menor = T, 3m, 5J. Só perguntar graus que existem no acorde.
 - Exemplo: G maior na forma de E tem tônicas na 6ª corda casa 3, 4ª casa 5 e 1ª casa 3.
-- `CagedService` (RN-LES-15) tem as cinco formas maiores, escritas em C. Falta transpor para outros tons, criar as formas menores (cuidado com cordas soltas perto da pestana) e tornar o diagrama clicável.
+- `CagedService` (RN-LES-15) tem as cinco formas maiores, escritas em C. `forms(tom, qualidade)` já transpõe e cria as menores; falta o diagrama clicável.
 
 ## "Cadê a terça?" (favorita, proposta a validar)
 
