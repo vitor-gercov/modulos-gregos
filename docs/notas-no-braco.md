@@ -18,11 +18,9 @@ Rota: `/notas-no-braco` · Página: `src/pages/fretboard-notes` · Feature: `src
 Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz). Só a configuração de tipos de pergunta, cordas e casas (RN-QZ-09) é persistida; o histórico de sessões não (RN-QZ-08).
 
 1. **Configuração:** a engrenagem no canto do cabeçalho abre o modal "Configurações" (RN-QZ-14), onde o usuário escolhe os tipos de pergunta (RN-QZ-15: descobrir a nota e/ou a posição) e quais cordas e quais casas (0–12, uma a uma) treinar; inicialmente só a 6ª corda e todas as casas vêm
-   marcadas (ou a última escolha salva) e é preciso manter ao menos uma de cada. Cada grupo tem "Selecionar todas"/"Limpar". Só aparecem as cordas da preferência
-   "Quantidade de cordas" (4, 5 ou 6), com a mesma regra dos Shapes (`GUITAR_STRINGS.slice(-N)`). A tela inicial só tem o botão "Começar".
-2. **Numeração:** as cordas são numeradas da mais aguda (1ª) à mais grave, conforme a quantidade
-   de cordas em uso. Exemplo com 4 cordas: 1ª = G, 2ª = D, 3ª = A, 4ª = E. Internamente cada corda
-   tem um `id` fixo (a numeração original da guitarra) para a seleção não se perder ao mudar a preferência.
+   marcadas (ou a última escolha salva) e é preciso manter ao menos uma de cada. Cada grupo tem "Selecionar todas"/"Limpar". Aparecem sempre as seis cordas. A tela inicial só tem o botão "Começar".
+2. **Numeração:** as cordas são numeradas da mais aguda (1ª) à mais grave (6ª). Cada uma tem um `id` fixo, usado para
+   salvar a seleção.
 3. **Perguntas:** exibidas de forma enxuta ("Corda 4, casa 5"), com um braço de apoio que marca a posição com "?" (a nota aparece na marcação depois de responder, RN-QZ-12); o modal permite escondê-lo, ficando o Plick pensando no lugar (RN-QZ-16). São 10 por sessão, sem repetir a mesma posição (corda + casa), apenas nas cordas e casas
    escolhidas (casa 0 = corda solta).
 4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`). Nas perguntas de posição ("Onde fica a nota A na corda 6?", RN-QZ-15) não há opções de nota: o usuário escolhe a casa (no braço no desktop; em botões, com o Plick no lugar do braço, abaixo de 700 px), qualquer casa com a nota acerta, e as casas certas são mostradas depois da resposta.
@@ -62,4 +60,4 @@ Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade
 5. **Acessibilidade e mobile.** Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
    e o tamanho dos botões de nota em telas pequenas.
 6. **Testes.** `generateQuestions` e `evaluatePosition` já têm spec; falta cobrir
-   `stringsFor` (numeração com 4, 5 e 6 cordas) e o cálculo de acertos.
+   `stringsFor` (numeração das cordas) e o cálculo de acertos.

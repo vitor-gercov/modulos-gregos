@@ -27,6 +27,7 @@ Ponto de partida para agentes: [`../AGENTS.md`](../AGENTS.md) (regras críticas,
 | [plano-remover-recordes.md](plano-remover-recordes.md) | Passos da remoção dos recordes e do tempo médio de resposta | Executar ou revisar essa remoção |
 | [plano-niveis-xp.md](plano-niveis-xp.md) | Regras e passos do sistema de níveis e XP | Implementar ou revisar níveis e XP |
 | [plano-configuracao-shapes.md](plano-configuracao-shapes.md) | Passos para deixar só a escolha de shapes em "Intervalos nos acordes" | Implementar ou revisar essa simplificação |
+| [plano-so-seis-cordas.md](plano-so-seis-cordas.md) | Passos para remover a preferência de quantidade de cordas | Implementar ou revisar essa remoção |
 
 ## Padrão dos documentos
 

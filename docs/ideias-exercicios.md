@@ -57,7 +57,7 @@ Esforço: P pequeno, M médio, G grande (estimativa grosseira).
 - Na afinação padrão, para a corda vizinha mais aguda: 3M = 1 casa para trás; 3m = 2 para trás; 5J = 2 para frente; 4J = mesma casa. Entre G e B, somar 1 casa.
 - Grafia: a terça de E é G#, não Ab; decidir se a grafia conta.
 - Os shapes de escala atuais são maiores e pentatônica maior.
-- Respeitar canhoto e 4/5/6 cordas (RN-PRF-01) e registrar regras novas em `business-rules.md`.
+- Respeitar canhoto e usar 6 cordas (RN-PRF-01) e registrar regras novas em `business-rules.md`.
 
 ## Perguntas em aberto
 

@@ -1,6 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { persistState } from 'shared/lib/persisted-state';
-import { PreferencesService } from 'shared/lib/preferences.service';
 import { QuizQuestionKind } from './note-quiz.model';
 import { NoteQuizService } from './note-quiz.service';
 
@@ -14,15 +13,14 @@ const STORAGE_KEY = 'note-quiz-setup';
 @Injectable({ providedIn: 'root' })
 export class NoteQuizSetupService {
   private readonly quiz = inject(NoteQuizService);
-  private readonly preferences = inject(PreferencesService);
 
   /** Ids fixos das cordas (numeração original de 6 cordas); inicialmente só a 6ª (a mais grave), por onde se recomenda começar. */
   readonly selectedStringIds = signal<ReadonlySet<string>>(new Set([this.quiz.allStrings[this.quiz.allStrings.length - 1].id]));
   /** Casas selecionadas (0–12); inicialmente todas. */
   readonly selectedFrets = signal<ReadonlySet<number>>(new Set(this.quiz.allFrets));
 
-  /** Só as cordas da preferência "Quantidade de cordas" (mesma regra dos Shapes), renumeradas. */
-  readonly availableStrings = computed(() => this.quiz.stringsFor(this.preferences.stringCount()));
+  /** As seis cordas, da mais aguda à mais grave. */
+  readonly availableStrings = computed(() => this.quiz.allStrings);
   readonly chosenStrings = computed(() =>
     this.availableStrings().filter(s => this.selectedStringIds().has(s.id))
   );

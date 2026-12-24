@@ -47,6 +47,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 | Remover recordes e tempo médio de resposta | [docs/plano-remover-recordes.md](docs/plano-remover-recordes.md) |
 | Níveis e XP | [docs/plano-niveis-xp.md](docs/plano-niveis-xp.md) |
 | Configurações só com shapes em "Intervalos nos acordes" | [docs/plano-configuracao-shapes.md](docs/plano-configuracao-shapes.md) |
+| Usar sempre 6 cordas no site | [docs/plano-so-seis-cordas.md](docs/plano-so-seis-cordas.md) |
 | Quiz "Notas no braço" em detalhe | [docs/notas-no-braco.md](docs/notas-no-braco.md) |
 | Índice completo, formato dos docs | [docs/README.md](docs/README.md) |
 
@@ -91,7 +92,7 @@ Como atualizar:
 - [ ] `npx tsc --noEmit -p tsconfig.app.json` sem erros; `npm run build` passa.
 - [ ] Sem APIs de browser fora de guarda `isPlatformBrowser`.
 - [ ] Conferido em mobile (~375 px) e desktop, nos dois temas.
-- [ ] Mudança de domínio testada em vários tons, destro/canhoto e 4/5/6 cordas (ideal: teste unitário em lógica pura).
+- [ ] Mudança de domínio testada em vários tons, destro/canhoto (ideal: teste unitário em lógica pura).
 - [ ] Sem cor hardcoded, sem import que quebre o FSD, textos em pt-BR.
 - [ ] **Docs atualizados** conforme a tabela acima.
 - [ ] Commit no estilo do histórico (pt-BR, curto, descritivo). Não commitar `dist/`, `.angular/`, `.claude/settings.local.json`.

@@ -15,7 +15,7 @@ last_verified: 2026-12-19
 3. Em `tone-and-scale.component.html`, adicione a opção **nas duas UIs** (o `<select>` mobile e o radio desktop) com o mesmo `value`.
 4. Se houver nota fora da diatônica/penta, confira os intervalos em `scaleNotes` e a grafia em `transposition.service.ts` (só a escala maior é soletrada por letra; blue note e afins seguem a grafia cromática — ver known-issues).
 5. Para o texto didático, inclua a escala em `SCALE_INTERVALS` (`entities/theory/model/intervals.const.ts`) e em `scale-concept-section`.
-6. Verifique visualmente **os 12 tons**, destro e canhoto, 4/5/6 cordas.
+6. Verifique visualmente **os 12 tons**, destro e canhoto.
 7. Docs: `business-rules.md` (RN-SHP-01), `known-issues.md` se surgir limitação.
 
 ## Adicionar um novo tom/chave
