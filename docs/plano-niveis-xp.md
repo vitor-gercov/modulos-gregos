@@ -37,4 +37,4 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 |---|---|---|---|
 | 1 | Regras de nível e XP salvo, com testes (sem mudança visível) | `shared/lib/` | ✅ commitado |
 | 2 | Os três quizzes somam XP; o resultado mostra nível, barra de progresso e XP ganho | `features/{note,interval,chord}-quiz/`, `shared/ui/quiz/` | ✅ commitado |
-| 3 | Aviso de subida de nível no resultado | `shared/ui/quiz/` | ⬜ |
+| 3 | Aviso de subida de nível no resultado | `shared/ui/quiz/` | ✅ commitado |

@@ -7,6 +7,19 @@
   background: var(--color-accent-tint);
 }
 
+.xp--up {
+  border-color: var(--gold-border);
+  background: var(--gold-tint);
+}
+
+.xp__up {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: var(--font-weight);
+  text-align: center;
+  color: var(--gold);
+}
+
 .xp__head {
   display: flex;
   justify-content: space-between;

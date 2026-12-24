@@ -1,4 +1,7 @@
-<div class="xp">
+<div class="xp" [class.xp--up]="leveledUp()">
+  @if (leveledUp()) {
+  <p class="xp__up" role="status">Você subiu para o nível {{ progress().level }}!</p>
+  }
   <div class="xp__head">
     <strong class="xp__level">Nível {{ progress().level }}</strong>
     <span class="xp__gained">+{{ gained() }} XP</span>
