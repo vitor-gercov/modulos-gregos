@@ -19,9 +19,9 @@
 
   <div class="prompt">
     <p class="prompt__chord">
-      Shape de <strong>{{ question.shape.name }}</strong> ({{ shapeQuality(question) }})
+      <strong>{{ question.shape.name }}</strong>
     </p>
-    <h3 class="question">Onde está {{ degreeText(question).one }}?</h3>
+    <h3 class="question">Onde está a {{ question.degree }}?</h3>
     @if (session.answered()) {
     <div class="after">
       <button type="button" class="listen" [class.listen--playing]="isPlayingSound()" (click)="listen()">
@@ -56,7 +56,7 @@
   <ng-container ngProjectAs="[quizMistake]">
     @for (item of session.summary().mistakes; track $index) {
     <li class="mistakes__item">
-      <strong>{{ degreeText(item.question).many }} do shape de {{ item.question.shape.name }}</strong>
+      <strong>{{ item.question.degree }} de {{ item.question.shape.name }}</strong>
       <span class="mistakes__chosen mistakes__detail">{{ explain(item) }}</span>
     </li>
     }

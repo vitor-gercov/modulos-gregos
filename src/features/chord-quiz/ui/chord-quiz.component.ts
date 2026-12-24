@@ -17,14 +17,6 @@ export type ChordQuizPhase = 'setup' | 'playing' | 'result';
 /** O acorde toca depois do jingle de acerto ou erro. */
 const CHORD_DELAY_SECONDS = 1.3;
 
-/** Como cada grau aparece nos textos: no singular (pergunta) e no plural (revisão). */
-const DEGREE_TEXT = {
-  T: { one: 'a tônica', many: 'Tônicas' },
-  '3M': { one: 'a terça maior', many: 'Terças maiores' },
-  '3m': { one: 'a terça menor', many: 'Terças menores' },
-  '5J': { one: 'a quinta', many: 'Quintas' }
-} as const;
-
 @Component({
   selector: 'app-chord-quiz',
   imports: [ChordShapeBoardComponent, IconComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
@@ -104,14 +96,6 @@ export class ChordQuizComponent implements OnDestroy {
   protected backToSetup(): void {
     this.audio.stop();
     this.phase.set('setup');
-  }
-
-  protected degreeText(question: ChordQuizQuestion): (typeof DEGREE_TEXT)[keyof typeof DEGREE_TEXT] {
-    return DEGREE_TEXT[question.degree];
-  }
-
-  protected shapeQuality(question: ChordQuizQuestion): string {
-    return question.shape.quality === 'major' ? 'maior' : 'menor';
   }
 
   /** "Faltaram 2 e 1 marcada errada." */

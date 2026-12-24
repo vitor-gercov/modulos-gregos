@@ -36,8 +36,8 @@ describe('ChordQuizComponent', () => {
   });
 
   it('pergunta o grau e só libera "Conferir" com algo marcado', () => {
-    expect(text()).toContain('Shape de E (maior)');
-    expect(text()).toContain('Onde está a tônica?');
+    expect(el('.prompt__chord').textContent!.trim()).toBe('E');
+    expect(text()).toContain('Onde está a T?');
     expect(barButton().textContent!.trim()).toBe('Conferir');
     expect(barButton().disabled).toBeTrue();
     click(string(6));
@@ -71,7 +71,7 @@ describe('ChordQuizComponent', () => {
     expect(text()).toContain('9/10');
     expect(text()).toContain('+9 XP');
     expect(text()).toContain('9 / 100 XP');
-    expect(text()).toMatch(/Tônicas do shape de E\s*Faltaram 2\./);
+    expect(text()).toMatch(/T de E\s*Faltaram 2\./);
     click(all('.actions .btn')[1]);
     expect(el('.quiz--setup')).not.toBeNull();
   });
