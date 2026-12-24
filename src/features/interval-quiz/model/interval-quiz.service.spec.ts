@@ -1,7 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { makeDriveCurve, midiToFrequency, synthesizePluck } from './interval-audio.service';
 import { IntervalQuizSetupService } from './interval-quiz-setup.service';
-import { IntervalQuizRecordService } from './interval-quiz-record.service';
 import { IntervalQuizService } from './interval-quiz.service';
 
 /** Gerador pseudoaleatório fixo, para o ruído da palhetada ser reproduzível nos testes. */
@@ -142,23 +141,10 @@ describe('IntervalQuizSetupService', () => {
     setup = TestBed.inject(IntervalQuizSetupService);
   });
 
-  it('começa com 3m, 3M, 5J e 8J marcados e recordes bloqueados', () => {
+  it('começa com 3m, 3M, 5J e 8J marcados e a tônica variando', () => {
     expect(setup.chosenIntervals().map(i => i.symbol)).toEqual(['3m', '3M', '5J', '8J']);
     expect(setup.canStart()).toBeTrue();
-    expect(setup.recordsEnabled()).toBeFalse();
     expect(setup.varyRoot()).toBeTrue();
-  });
-
-  it('libera os recordes só com todos os intervalos marcados e a tônica variando', () => {
-    setup.toggleAll();
-    expect(setup.allSelected()).toBeTrue();
-    expect(setup.recordsEnabled()).toBeTrue();
-    setup.setVaryRoot(false);
-    expect(setup.recordsEnabled()).toBeFalse();
-    setup.setVaryRoot(true);
-    expect(setup.recordsEnabled()).toBeTrue();
-    setup.toggle(6);
-    expect(setup.recordsEnabled()).toBeFalse();
   });
 
   it('"Selecionar todos" vira "Limpar" e sem intervalo não dá para começar', () => {
@@ -166,35 +152,5 @@ describe('IntervalQuizSetupService', () => {
     setup.toggleAll();
     expect(setup.chosenIntervals().length).toBe(0);
     expect(setup.canStart()).toBeFalse();
-  });
-});
-
-describe('IntervalQuizRecordService', () => {
-  let records: IntervalQuizRecordService;
-  const KEY = 'interval-quiz-record';
-  const summary = (averageSeconds: number, mistakes = 0) => ({ correctCount: 10 - mistakes, averageSeconds, mistakes: new Array(mistakes).fill(null) });
-
-  beforeEach(() => {
-    localStorage.removeItem(KEY);
-    TestBed.configureTestingModule({});
-    records = TestBed.inject(IntervalQuizRecordService);
-  });
-
-  afterEach(() => localStorage.removeItem(KEY));
-
-  it('a primeira sessão sem erros só define a marca; depois só um tempo menor é recorde', () => {
-    const first = records.submit(summary(5.04), 10);
-    expect(first.isRecord).toBeFalse();
-    expect(first.best).toBe(5);
-    expect(records.submit(summary(6), 10).isRecord).toBeFalse();
-    const better = records.submit(summary(4.2), 10);
-    expect(better.isRecord).toBeTrue();
-    expect(better.previous).toBe(5);
-  });
-
-  it('sessões com erro não valem para recorde', () => {
-    const outcome = records.submit(summary(1, 1), 10);
-    expect(outcome.eligible).toBeFalse();
-    expect(outcome.best).toBeNull();
   });
 });

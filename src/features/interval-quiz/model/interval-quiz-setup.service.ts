@@ -24,8 +24,6 @@ export class IntervalQuizSetupService {
   readonly allSelected = computed(() => this.chosenIntervals().length === this.quiz.options.length);
   /** Só dá para começar com ao menos um intervalo (RN-EAR-07). */
   readonly canStart = computed(() => this.chosenIntervals().length > 0);
-  /** Easter egg: recordes só aparecem e são registrados com todos os intervalos marcados e a tônica variando (RN-EAR-09). */
-  readonly recordsEnabled = computed(() => this.allSelected() && this.varyRoot());
 
   constructor() {
     persistState({

@@ -15,7 +15,7 @@ Ao implementar ou descartar um item, remova-o daqui (e registre a regra nova em 
 
 ## Ideias
 
-- **Treino de ouvido além dos intervalos ascendentes:** identificar notas, acordes (maior/menor), intervalos descendentes e harmônicos (duas notas juntas), histórico de sessões, e aulas dedicadas em Leituras. O material de apoio do quiz já existe (RN-EAR-10). Hoje só existe o quiz de intervalos melódicos ascendentes, com intervalos configuráveis e recorde (RN-EAR).
+- **Treino de ouvido além dos intervalos ascendentes:** identificar notas, acordes (maior/menor), intervalos descendentes e harmônicos (duas notas juntas), histórico de sessões, e aulas dedicadas em Leituras. O material de apoio do quiz já existe (RN-EAR-10). Hoje só existe o quiz de intervalos melódicos ascendentes, com intervalos configuráveis (RN-EAR).
 - Mini-quiz nas demais aulas (hoje só as de braço têm; RN-LES-14): teoria e instrumento precisariam de perguntas próprias (múltipla escolha), pois o motor atual só pergunta notas no braço.
 - Diagramas clicáveis em "Se achando no braço" (hoje estáticos): botão para mostrar/esconder as notas ou clicar para testar o atalho.
 - Ciclo das quartas/quintas **aplicado aos shapes** (o modelo antigo foi removido em 2026-12-17; a ideia usava `shape_1` e `shape_5` da penta). A parte de leitura já existe: aulas 18 e 19 (RN-LES-11).

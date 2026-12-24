@@ -5,10 +5,8 @@ import { IconComponent } from 'shared/ui/icon/icon.component';
 import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
 import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
 import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
-import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
 import { IntervalAnswer, IntervalOption, IntervalQuestion } from '../model/interval-quiz.model';
 import { IntervalAudioService } from '../model/interval-audio.service';
-import { IntervalQuizRecordService, IntervalRecordOutcome } from '../model/interval-quiz-record.service';
 import { IntervalQuizSetupService } from '../model/interval-quiz-setup.service';
 import { IntervalQuizService } from '../model/interval-quiz.service';
 
@@ -16,7 +14,7 @@ export type IntervalQuizPhase = 'setup' | 'playing' | 'result';
 
 @Component({
   selector: 'app-interval-quiz',
-  imports: [IconComponent, RecordBadgeComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
+  imports: [IconComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
   templateUrl: './interval-quiz.component.html',
   styleUrls: ['../../../shared/ui/quiz/quiz.css', './interval-quiz.component.css']
 })
@@ -25,7 +23,6 @@ export class IntervalQuizComponent implements OnDestroy {
   private readonly audio = inject(IntervalAudioService);
   private readonly feedback = inject(FeedbackSoundService);
   private readonly setup = inject(IntervalQuizSetupService);
-  private readonly records = inject(IntervalQuizRecordService);
 
   protected readonly isPlayingSound = this.audio.isPlaying;
   protected readonly phase = signal<IntervalQuizPhase>('setup');
@@ -44,15 +41,9 @@ export class IntervalQuizComponent implements OnDestroy {
   // ── Sessão ────────────────────────────────────────────────────
   /** Intervalos oferecidos como resposta: os escolhidos quando a sessão começou. */
   protected readonly options = signal<IntervalOption[]>([]);
-  /** Valor de `recordsEnabled` quando a sessão começou: só então o recorde conta e aparece. */
-  private recordsOnSession = false;
   protected readonly session = new QuizSession<IntervalQuestion, IntervalAnswer>();
   /** Intervalo escolhido na pergunta atual; enquanto nulo, o feedback não é exibido. */
   protected readonly chosen = computed<IntervalOption | null>(() => this.session.lastAnswer()?.chosen ?? null);
-
-  // ── Resultado ─────────────────────────────────────────────────
-  /** Como a sessão concluída se saiu frente ao recorde salvo; `null` fora da tela de resultado. */
-  protected readonly record = signal<IntervalRecordOutcome | null>(null);
 
   /** Começar e "Treinar de novo" vêm de um clique, então o navegador libera o áudio já na primeira pergunta. */
   protected start(): void {
@@ -60,8 +51,6 @@ export class IntervalQuizComponent implements OnDestroy {
     const intervals = this.chosenIntervals();
     this.options.set(intervals);
     this.session.start(this.quiz.generateQuestions(intervals, this.quiz.questionsPerSession, Math.random, this.setup.varyRoot()));
-    this.record.set(null);
-    this.recordsOnSession = this.setup.recordsEnabled();
     this.phase.set('playing');
     this.listen();
   }
@@ -87,8 +76,6 @@ export class IntervalQuizComponent implements OnDestroy {
       this.listen();
       return;
     }
-    const session = this.session;
-    this.record.set(this.recordsOnSession ? this.records.submit(session.summary(), session.answers().length) : null);
     this.phase.set('result');
     this.feedback.playResult();
   }
@@ -103,10 +90,6 @@ export class IntervalQuizComponent implements OnDestroy {
     if (!chosen) return null;
     if (option.semitones === this.session.current().interval.semitones) return 'correct';
     return option.semitones === chosen.semitones ? 'wrong' : 'dimmed';
-  }
-
-  protected formatSeconds(value: number): string {
-    return value.toFixed(1).replace('.', ',');
   }
 
   protected label(option: IntervalOption): string {

@@ -12,7 +12,7 @@ type MiniQuizPhase = 'idle' | 'playing' | 'result';
 
 /**
  * "Teste o que aprendeu": mini-quiz no fim das aulas de braço (F2). Usa o motor do quiz "Notas no braço"
- * (`NoteQuizService`), só com as cordas e casas da aula, sem tempo, sem recorde e sem salvar nada.
+ * (`NoteQuizService`), só com as cordas e casas da aula, sem tempo e sem salvar nada.
  * Começa parado: as perguntas são sorteadas só ao clicar (nada aleatório no HTML do servidor).
  */
 @Component({

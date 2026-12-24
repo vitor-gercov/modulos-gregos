@@ -24,6 +24,7 @@ Ponto de partida para agentes: [`../AGENTS.md`](../AGENTS.md) (regras críticas,
 | [ideias-exercicios.md](ideias-exercicios.md) | Brainstorm de exercícios novos e desenho de "Intervalos nos acordes" | Planejar um exercício novo |
 | [plano-intervalos-nos-acordes.md](plano-intervalos-nos-acordes.md) | Passos da implementação de "Intervalos nos acordes" e situação de cada um | Continuar ou revisar essa implementação |
 | [plano-material-apoio-acordes.md](plano-material-apoio-acordes.md) | Passos do material de apoio de "Intervalos nos acordes" e situação de cada um | Implementar ou revisar esse material |
+| [plano-remover-recordes.md](plano-remover-recordes.md) | Passos da remoção dos recordes e do tempo médio de resposta | Executar ou revisar essa remoção |
 
 ## Padrão dos documentos
 

@@ -6,9 +6,7 @@ import { QuizSession } from 'shared/lib/quiz-session';
 import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
 import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
 import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
-import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
-import { NoteQuizRecordService, QuizRecordOutcome } from '../model/note-quiz-record.service';
 import { NoteQuizSetupService } from '../model/note-quiz-setup.service';
 import { NoteQuizService } from '../model/note-quiz.service';
 
@@ -16,7 +14,7 @@ export type QuizPhase = 'setup' | 'playing' | 'result';
 
 @Component({
   selector: 'app-note-quiz',
-  imports: [FretboardPositionComponent, RecordBadgeComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
+  imports: [FretboardPositionComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
   templateUrl: './note-quiz.component.html',
   styleUrls: ['../../../shared/ui/quiz/quiz.css', './note-quiz.component.css']
 })
@@ -24,7 +22,6 @@ export class NoteQuizComponent {
   private readonly quiz = inject(NoteQuizService);
   private readonly feedback = inject(FeedbackSoundService);
   private readonly setup = inject(NoteQuizSetupService);
-  private readonly records = inject(NoteQuizRecordService);
 
   protected readonly options = this.quiz.noteOptions;
   /** Casas oferecidas como botões no mobile nas perguntas de posição (0 = corda solta). */
@@ -50,8 +47,6 @@ export class NoteQuizComponent {
   protected readonly session = new QuizSession<QuizQuestion, QuizAnswer>();
   /** Nota escolhida na pergunta atual; enquanto nula, o feedback não é exibido. */
   protected readonly chosen = computed<Note | null>(() => this.session.lastAnswer()?.chosen ?? null);
-  /** Valor de `recordsEnabled` quando a sessão começou: só então o recorde conta e aparece. */
-  private recordsOnSession = false;
 
   /** Posição da corda da pergunta entre as cordas exibidas no braço de apoio. */
   protected readonly currentStringIndex = computed(() =>
@@ -79,17 +74,11 @@ export class NoteQuizComponent {
     return marks;
   });
 
-  // ── Resultado ─────────────────────────────────────────────────
-  /** Como a sessão concluída se saiu frente ao recorde salvo; `null` fora da tela de resultado. */
-  protected readonly record = signal<QuizRecordOutcome | null>(null);
-
   protected start(): void {
     if (!this.canStart()) return;
     this.session.start(
       this.quiz.generateQuestions(this.chosenStrings(), this.chosenFrets(), this.quiz.questionsPerSession, this.setup.chosenKinds())
     );
-    this.record.set(null);
-    this.recordsOnSession = this.setup.recordsEnabled();
     this.phase.set('playing');
   }
 
@@ -117,8 +106,6 @@ export class NoteQuizComponent {
   protected next(): void {
     if (!this.session.answered()) return;
     if (this.session.advance()) return;
-    const session = this.session;
-    this.record.set(this.recordsOnSession ? this.records.submit(session.summary(), session.answers().length) : null);
     this.phase.set('result');
     this.feedback.playResult();
   }
@@ -159,9 +146,5 @@ export class NoteQuizComponent {
   protected fretsText(frets: readonly number[]): string {
     const text = frets.map(fret => (fret === 0 ? '0 (solta)' : String(fret)));
     return frets.length === 1 ? `casa ${text[0]}` : `casas ${text.join(' e ')}`;
-  }
-
-  protected formatSeconds(value: number): string {
-    return value.toFixed(1).replace('.', ',');
   }
 }

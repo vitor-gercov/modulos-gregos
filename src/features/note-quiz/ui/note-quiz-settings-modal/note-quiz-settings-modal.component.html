@@ -79,12 +79,6 @@
       }
     </p>
 
-    @if (recordsEnabled()) {
-    <app-records-egg>
-      Com tudo ligado (todas as cordas, todas as casas e os dois tipos de pergunta), os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.
-    </app-records-egg>
-    }
-
     @if (!chosenStrings().length) {
     <p class="settings__warn" role="status">Selecione ao menos uma corda.</p>
     } @else if (!chosenFrets().length) {

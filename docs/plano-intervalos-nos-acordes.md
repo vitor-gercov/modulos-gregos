@@ -37,7 +37,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 
 - Migrar o mini-quiz das aulas para as peças comuns, onde servirem.
 - Repetir os erros, modo inverso e cronômetro.
-- **Recordes:** fora deste plano. O dono vai reformular os recordes depois; não unificar os atuais nem criar recorde no exercício novo.
+- **Recordes:** fora deste plano. Os recordes do site foram removidos depois (ver [plano-remover-recordes.md](plano-remover-recordes.md)).
 
 ## Decisões adotadas nos passos 2 a 6
 

@@ -36,11 +36,6 @@ export class NoteQuizSetupService {
     () => this.chosenStrings().length > 0 && this.chosenFrets().length > 0 && this.chosenKinds().length > 0
   );
 
-  /** Easter egg: recordes só aparecem e são registrados com todas as cordas em uso, todas as casas e todos os tipos de pergunta ativos (RN-QZ-14). */
-  readonly recordsEnabled = computed(
-    () => this.allStringsSelected() && this.allFretsSelected() && this.allKindsSelected()
-  );
-
   /** Tipos de pergunta selecionados (RN-QZ-15); inicialmente só o original: ver a posição e dizer a nota. */
   readonly selectedKinds = signal<ReadonlySet<QuizQuestionKind>>(new Set<QuizQuestionKind>(['note']));
 

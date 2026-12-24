@@ -3,8 +3,7 @@ import { SectionTitleDirective } from 'shared/ui/section-title/section-title.dir
 
 /**
  * Tela de resultado de um quiz: mascote, acertos, tempo médio, lista "Para revisar" e botões.
- * Conteúdo projetado: `quizResultBadge` (acima dos números), `quizResultNote` (abaixo deles) e
- * `quizMistake` (os itens `<li class="mistakes__item">` da lista de erros).
+ * Conteúdo projetado: `quizMistake` (os itens `<li class="mistakes__item">` da lista de erros).
  */
 @Component({
   selector: 'app-quiz-result',
@@ -21,8 +20,6 @@ export class QuizResultComponent {
   readonly mistakeCount = input.required<number>();
   /** Gabaritou: a contagem de acertos fica dourada. */
   readonly perfect = input(false);
-  /** Bateu o recorde: Plick com troféu e tempo dourado. */
-  readonly isRecord = input(false);
 
   readonly restart = output<void>();
   readonly quit = output<void>();

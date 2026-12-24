@@ -45,12 +45,6 @@
       fixa, é sempre o Dó, para você se acostumar com o som de cada intervalo a partir da mesma nota.
     </p>
 
-    @if (setup.recordsEnabled()) {
-    <app-records-egg>
-      Com todos os intervalos marcados e a tônica variando, os recordes estão desbloqueados. Cada sessão sem erros agora disputa o seu melhor tempo.
-    </app-records-egg>
-    }
-
     @if (!setup.canStart()) {
     <p class="settings__warn" role="status">Selecione ao menos um intervalo.</p>
     }

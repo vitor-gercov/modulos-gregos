@@ -85,32 +85,7 @@
 @case ('result') {
 <app-quiz-result titleId="quiz-result-title" [correctCount]="session.correctCount()" [total]="session.answers().length"
   [averageSeconds]="session.summary().averageSeconds" [mistakeCount]="session.summary().mistakes.length"
-  [perfect]="session.perfect()" [isRecord]="record()?.isRecord === true" (restart)="start()" (quit)="backToSetup()">
-  <ng-container ngProjectAs="[quizResultBadge]">
-    @if (record(); as result) {
-    @if (result.isRecord && result.previous !== null) {
-    <app-record-badge [seconds]="result.average" [previous]="result.previous" />
-    }
-    }
-  </ng-container>
-
-  <ng-container ngProjectAs="[quizResultNote]">
-    @if (record(); as result) {
-    @if (result.isRecord) {
-    <p class="quiz__hint quiz__hint--success">Novo recorde, parabéns!</p>
-    } @else if (result.best !== null) {
-    <p class="quiz__hint">
-      Seu recorde de tempo médio: <strong>{{ formatSeconds(result.best) }} s</strong>
-      @if (!result.eligible) {
-      · só vale em sessões sem erros.
-      }
-    </p>
-    } @else if (!result.eligible) {
-    <p class="quiz__hint">O recorde de tempo médio só vale em sessões sem erros.</p>
-    }
-    }
-  </ng-container>
-
+  [perfect]="session.perfect()" (restart)="start()" (quit)="backToSetup()">
   <ng-container ngProjectAs="[quizMistake]">
     @for (item of session.summary().mistakes; track $index) {
     <li class="mistakes__item">

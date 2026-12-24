@@ -1,6 +1,5 @@
 import { Component, inject } from '@angular/core';
 import { HelpModalComponent } from 'shared/ui/help-modal/help-modal.component';
-import { RecordsEggComponent } from 'shared/ui/records-egg/records-egg.component';
 import { IntervalQuizSetupService } from '../../model/interval-quiz-setup.service';
 import { IntervalQuizService } from '../../model/interval-quiz.service';
 
@@ -10,7 +9,7 @@ import { IntervalQuizService } from '../../model/interval-quiz.service';
  */
 @Component({
   selector: 'app-interval-quiz-settings-modal',
-  imports: [HelpModalComponent, RecordsEggComponent],
+  imports: [HelpModalComponent],
   templateUrl: './interval-quiz-settings-modal.component.html',
   styleUrls: ['../../../../shared/ui/quiz/quiz-settings.css', './interval-quiz-settings-modal.component.css']
 })

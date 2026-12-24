@@ -72,7 +72,7 @@ src/
 │   ├── scale-notes/ui/                    # notas da escala + intervalos; help-modals de Notas e Intervalos
 │   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
-│   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalQuizRecordService (recorde) + IntervalAudioService (monta o intervalo; toca pelo `GuitarPlayerService` de `shared/lib`) + componente do quiz (usa `QuizSession`) + `interval-quiz-settings-modal`
+│   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalAudioService (monta o intervalo; toca pelo `GuitarPlayerService` de `shared/lib`) + componente do quiz (usa `QuizSession`) + `interval-quiz-settings-modal`
 │   ├── chord-quiz/{model,ui}/             # "Intervalos nos acordes": componente do quiz + `chord-quiz-settings-modal`; ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + ChordAudioService (batida do acorde pelo `GuitarPlayerService`) + specs
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
 │   └── beginner-lessons/                  # model/lessons.service.ts (catálogo e categorias), model/lesson.model.ts, ui/lesson-categories (cards de categoria), ui/lesson-trail (aulas de uma categoria), ui/sections/
@@ -101,7 +101,7 @@ src/
 │   │   └── ui/*-section/                  #   28 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
-    ├── ui/{card,nav-card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble,record-badge,records-egg}
+    ├── ui/{card,nav-card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble}
     ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result, quiz.css (base comum), quiz-page.css (layout das três páginas de quiz) e quiz-settings.css (base dos modais de configuração)
     ├── ui/neck/{neck-grid,neck-grid-labeled,neck-notes,neck-svg}.css   # CSS compartilhado do braço (carregado via `styleUrls`, ver conventions)
     ├── config/lessons.const.ts
@@ -109,7 +109,7 @@ src/
     ├── types/{guitar-string,preferences}.type.ts
     └── lib/{theme,preferences,feedback-sound}.service.ts + persisted-state.ts (persistState/persistedSignal) + dialog-modal.ts (useDialogModal) + quiz-draw.ts (sorteio e resumo dos quizzes) + quiz-session.ts (QuizSession: estado da sessão) + guitar-synth.ts + guitar-player.service.ts   # guitar-synth: Karplus-Strong + amplificador (Web Audio); guitar-player: toca notas (SSR-safe), usado pelo treino de ouvido e pelo quiz de acordes; feedback-sound: jingles de public/audio/*.wav (Audio())
 src/assets/icons/*.svg                     # ícones em traço (ver componente app-icon)
-src/assets/images/plick/*.{svg,jpg}        # mascote Plick (palheta roxa): waving, celebrating, thinking (sem uso no momento), reading, cool-trophy, map (confuso com o mapa; usado na 404), metronome (tocando guitarra com metrônomo), listening (ouvindo uma nota), lost (desenhado à mão em SVG, sem .jpg de origem; sem uso no momento); .svg = vetorizado com fundo transparente (preferir), .jpg = original com fundo branco (1024×1024; `plick-map.jpg` é 1152×864)
+src/assets/images/plick/*.{svg,jpg}        # mascote Plick (palheta roxa): waving, celebrating, thinking (sem uso no momento), reading, map (confuso com o mapa; usado na 404), metronome (tocando guitarra com metrônomo), listening (ouvindo uma nota), lost (desenhado à mão em SVG, sem .jpg de origem; sem uso no momento); .svg = vetorizado com fundo transparente (preferir), .jpg = original com fundo branco (1024×1024; `plick-map.jpg` é 1152×864)
 docs/                                      # esta documentação
 ```
 

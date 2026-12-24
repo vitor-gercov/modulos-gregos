@@ -12,13 +12,13 @@ Status: "Intervalos nos acordes" está **implementado** ([plano](plano-intervalo
 ## Ponto de partida
 
 - O site já tem o quiz "Notas no braço", o mini-quiz das aulas, o Treino de ouvido (intervalos ascendentes) e aulas de acordes, ciclos e CAGED.
-- Possível reaproveitamento: `NoteQuizService`, `FretboardPositionComponent` (modo `pickable`, hoje com as casas de uma corda), `app-shape`, `CycleService`, `cycle-diagram`, `ChordService`, `CagedService`, `guitar-synth`, jingles e recordes.
+- Possível reaproveitamento: `NoteQuizService`, `FretboardPositionComponent` (modo `pickable`, hoje com as casas de uma corda), `app-shape`, `CycleService`, `cycle-diagram`, `ChordService`, `CagedService`, `guitar-synth`, jingles.
 
 ## Intervalos nos acordes (implementado)
 
 Rota `/intervalos-nos-acordes`. O comportamento está em [business-rules.md](business-rules.md) (RN-ACD-01 a 08); os passos, no [plano](plano-intervalos-nos-acordes.md).
 
-Extensões ainda não implementadas: modo inverso ("que grau é este?"), repetir os erros ao final, cronômetro. Recorde fica de fora até o dono reformular os recordes.
+Extensões ainda não implementadas: modo inverso ("que grau é este?"), repetir os erros ao final, cronômetro.
 
 ## "Cadê a terça?" (favorita, proposta a validar)
 
