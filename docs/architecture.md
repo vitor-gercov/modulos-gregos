@@ -73,7 +73,7 @@ src/
 │   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
 │   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalAudioService (monta o intervalo; toca pelo `GuitarPlayerService` de `shared/lib`) + componente do quiz (usa `QuizSession`) + `interval-quiz-settings-modal`
-│   ├── chord-quiz/{model,ui}/             # "Intervalos nos acordes": componente do quiz + `chord-quiz-settings-modal`; ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + ChordAudioService (batida do acorde pelo `GuitarPlayerService`) + specs
+│   ├── chord-quiz/{model,ui}/             # "Intervalos nos acordes": componente do quiz + `chord-quiz-settings-modal`; ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + specs
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
 │   └── beginner-lessons/                  # model/lessons.service.ts (catálogo e categorias), model/lesson.model.ts, ui/lesson-categories (cards de categoria), ui/lesson-trail (aulas de uma categoria), ui/sections/
 ├── entities/
@@ -107,7 +107,7 @@ src/
     ├── config/lessons.const.ts
     ├── config/sections.const.ts          # SECTIONS: seções do site (header, barra inferior, Home) e títulos de rota
     ├── types/{guitar-string,preferences}.type.ts
-    └── lib/{theme,preferences,feedback-sound}.service.ts + persisted-state.ts (persistState/persistedSignal) + dialog-modal.ts (useDialogModal) + quiz-draw.ts (sorteio e resumo dos quizzes) + quiz-session.ts (QuizSession: estado da sessão) + guitar-synth.ts + guitar-player.service.ts + xp.ts e xp.service.ts (níveis e XP)   # guitar-synth: Karplus-Strong + amplificador (Web Audio); guitar-player: toca notas (SSR-safe), usado pelo treino de ouvido e pelo quiz de acordes; feedback-sound: jingles de public/audio/*.wav (Audio())
+    └── lib/{theme,preferences,feedback-sound}.service.ts + persisted-state.ts (persistState/persistedSignal) + dialog-modal.ts (useDialogModal) + quiz-draw.ts (sorteio e resumo dos quizzes) + quiz-session.ts (QuizSession: estado da sessão) + guitar-synth.ts + guitar-player.service.ts + xp.ts e xp.service.ts (níveis e XP)   # guitar-synth: Karplus-Strong + amplificador (Web Audio); guitar-player: toca notas (SSR-safe), usado pelo treino de ouvido; feedback-sound: jingles de public/audio/*.wav (Audio())
 src/assets/icons/*.svg                     # ícones em traço (ver componente app-icon)
 src/assets/images/plick/*.{svg,jpg}        # mascote Plick (palheta roxa): waving, celebrating, thinking (sem uso no momento), reading, map (confuso com o mapa; usado na 404), metronome (tocando guitarra com metrônomo), listening (ouvindo uma nota), lost (desenhado à mão em SVG, sem .jpg de origem; sem uso no momento); .svg = vetorizado com fundo transparente (preferir), .jpg = original com fundo branco (1024×1024; `plick-map.jpg` é 1152×864)
 docs/                                      # esta documentação

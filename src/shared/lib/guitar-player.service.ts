@@ -40,11 +40,8 @@ export class GuitarPlayerService implements OnDestroy {
   /** Curva da saturação (a mesma para todas as notas, criada uma vez). */
   private driveCurve: Float32Array | null = null;
 
-  /**
-   * `playingSeconds` é por quanto tempo `isPlaying` fica verdadeiro. `level` (0 a 1) atenua cada nota: use menos
-   * que 1 quando várias soam juntas, para a soma não distorcer a saída.
-   */
-  play(notes: readonly PlayedNote[], playingSeconds: number, level = 1): void {
+  /** `playingSeconds` é por quanto tempo `isPlaying` fica verdadeiro. */
+  play(notes: readonly PlayedNote[], playingSeconds: number): void {
     if (!this.isBrowser) return;
     const ctx = this.getAudioContext();
     if (!ctx) return;
@@ -52,7 +49,7 @@ export class GuitarPlayerService implements OnDestroy {
 
     this.stop();
     const start = ctx.currentTime + 0.05;
-    for (const note of notes) this.scheduleNote(ctx, note.midi, start + note.at, level);
+    for (const note of notes) this.scheduleNote(ctx, note.midi, start + note.at);
 
     this.isPlaying.set(true);
     this.endTimer = setTimeout(() => this.isPlaying.set(false), playingSeconds * 1000);
@@ -108,11 +105,11 @@ export class GuitarPlayerService implements OnDestroy {
     return buffer;
   }
 
-  private scheduleNote(ctx: AudioContext, midi: number, time: number, level: number): void {
+  private scheduleNote(ctx: AudioContext, midi: number, time: number): void {
     const source = ctx.createBufferSource();
     source.buffer = this.bufferFor(ctx, midi);
     this.driveCurve ??= makeDriveCurve(5);
-    const gain = createGuitarAmp(ctx, source, this.driveCurve, 0.28 * level * this.preferences.volumeGain());
+    const gain = createGuitarAmp(ctx, source, this.driveCurve, 0.28 * this.preferences.volumeGain());
     source.start(time);
     this.voices.push({ source, gain });
   }

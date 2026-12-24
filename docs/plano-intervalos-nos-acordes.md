@@ -27,7 +27,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 |---|---|---|---|
 | 1 | Formas CAGED em qualquer tom, maiores e menores | `entities/theory/{lib/caged.service,model/caged.model}.ts` | ✅ aprovado |
 | 2 | Regras do quiz (sorteio, correção, escolhas salvas) | `features/chord-quiz/model/` | ✅ aprovado |
-| 3 | Som do acorde | `features/chord-quiz/model/chord-audio.service.ts` (usa o player do P5) | ✅ aprovado |
+| 3 | Som do acorde | `features/chord-quiz/model/chord-audio.service.ts` (usa o player do P5) | ✅ aprovado; removido em 2026-12-24 a pedido do dono |
 | 4 | Diagrama clicável | `entities/theory/ui/chord-shape-board/`, `shared/ui/neck/neck-notes.css`, `tokens.css` | ✅ aprovado |
 | 5 | Tela do quiz e modal de configurações | `features/chord-quiz/ui/`, `shared/ui/quiz/` | ✅ aprovado |
 | 6 | Página, rota e navegação | `pages/chord-intervals/`, `app.routes.ts`, `sections.const.ts` | ✅ aprovado |

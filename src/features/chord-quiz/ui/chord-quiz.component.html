@@ -21,13 +21,9 @@
     <p class="prompt__chord">
       <strong>{{ question.shape.name }}</strong>
     </p>
-    <h3 class="question">Onde está a {{ question.degree }}?</h3>
+    <h3 class="question">Onde está a <span class="text--accent">{{ question.degree }}</span>?</h3>
     @if (session.answered()) {
     <div class="after">
-      <button type="button" class="listen" [class.listen--playing]="isPlayingSound()" (click)="listen()">
-        <app-icon class="listen__icon" name="ear" />
-        {{ isPlayingSound() ? 'Tocando…' : 'Ouvir' }}
-      </button>
       <button type="button" class="listen" (click)="showDegrees.set(!showDegrees())">
         {{ showDegrees() ? 'Ver correção' : 'Ver os graus' }}
       </button>

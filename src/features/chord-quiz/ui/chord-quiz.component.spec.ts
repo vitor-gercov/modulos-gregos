@@ -1,12 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
-import { ChordAudioService } from '../model/chord-audio.service';
 import { ChordQuizSetupService } from '../model/chord-quiz-setup.service';
 import { ChordQuizComponent } from './chord-quiz.component';
 
 describe('ChordQuizComponent', () => {
   let fixture: ComponentFixture<ChordQuizComponent>;
-  let play: jasmine.Spy;
 
   const el = <T extends Element = HTMLElement>(selector: string) => fixture.nativeElement.querySelector(selector) as T;
   const all = (selector: string) => Array.from<HTMLButtonElement>(fixture.nativeElement.querySelectorAll(selector));
@@ -21,7 +19,6 @@ describe('ChordQuizComponent', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({});
-    play = spyOn(TestBed.inject(ChordAudioService), 'play');
     const feedback = TestBed.inject(FeedbackSoundService);
     spyOn(feedback, 'playCorrect');
     spyOn(feedback, 'playWrong');
@@ -46,15 +43,14 @@ describe('ChordQuizComponent', () => {
     expect(barButton().disabled).toBeTrue();
   });
 
-  it('corrige, toca o acorde depois do jingle e alterna para os graus', () => {
+  it('corrige e alterna para os graus', () => {
     click(string(6));
     click(string(2));
     click(barButton());
     expect(text()).toContain('Incorreto.');
     expect(text()).toContain('Faltaram 2 e 1 marcada errada.');
     expect(string(1).textContent!.trim()).toBe('!');
-    expect(play.calls.mostRecent().args[1]).toBeGreaterThan(0);
-    click(all('.after .listen')[1]);
+    click(all('.after .listen')[0]);
     expect(string(1).textContent!.trim()).toBe('T');
     click(barButton());
     expect(text()).toContain('Pergunta 2 de 10');

@@ -1,36 +1,29 @@
-import { Component, OnDestroy, computed, effect, inject, output, signal } from '@angular/core';
+import { Component, computed, effect, inject, output, signal } from '@angular/core';
 import { ChordShapeBoardComponent } from 'entities/theory/ui/chord-shape-board/chord-shape-board.component';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { QuizSession } from 'shared/lib/quiz-session';
 import { XpService } from 'shared/lib/xp.service';
-import { IconComponent } from 'shared/ui/icon/icon.component';
 import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
 import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
 import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
-import { ChordAudioService } from '../model/chord-audio.service';
 import { ChordQuizSetupService } from '../model/chord-quiz-setup.service';
 import { ChordQuizAnswer, ChordQuizQuestion } from '../model/chord-quiz.model';
 import { ChordQuizService } from '../model/chord-quiz.service';
 
 export type ChordQuizPhase = 'setup' | 'playing' | 'result';
 
-/** O acorde toca depois do jingle de acerto ou erro. */
-const CHORD_DELAY_SECONDS = 1.3;
-
 @Component({
   selector: 'app-chord-quiz',
-  imports: [ChordShapeBoardComponent, IconComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
+  imports: [ChordShapeBoardComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
   templateUrl: './chord-quiz.component.html',
   styleUrls: ['../../../shared/ui/quiz/quiz.css', './chord-quiz.component.css']
 })
-export class ChordQuizComponent implements OnDestroy {
+export class ChordQuizComponent {
   private readonly quiz = inject(ChordQuizService);
-  private readonly audio = inject(ChordAudioService);
   private readonly feedback = inject(FeedbackSoundService);
   private readonly xp = inject(XpService);
   private readonly setup = inject(ChordQuizSetupService);
 
-  protected readonly isPlayingSound = this.audio.isPlaying;
   protected readonly canStart = this.setup.canStart;
   protected readonly phase = signal<ChordQuizPhase>('setup');
 
@@ -75,16 +68,10 @@ export class ChordQuizComponent implements OnDestroy {
     } else {
       this.feedback.playWrong();
     }
-    this.audio.play(question.form, CHORD_DELAY_SECONDS);
-  }
-
-  protected listen(): void {
-    this.audio.play(this.session.current().form);
   }
 
   protected next(): void {
     if (!this.session.answered()) return;
-    this.audio.stop();
     if (this.session.advance()) {
       this.resetQuestion();
       return;
@@ -94,7 +81,6 @@ export class ChordQuizComponent implements OnDestroy {
   }
 
   protected backToSetup(): void {
-    this.audio.stop();
     this.phase.set('setup');
   }
 
@@ -112,9 +98,5 @@ export class ChordQuizComponent implements OnDestroy {
   private resetQuestion(): void {
     this.selected.set([]);
     this.showDegrees.set(false);
-  }
-
-  ngOnDestroy(): void {
-    this.audio.stop();
   }
 }
