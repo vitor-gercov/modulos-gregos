@@ -15,6 +15,7 @@ sources:
   - src/features/note-quiz/ui/note-quiz.component.ts
   - src/features/interval-quiz/model/interval-quiz.service.ts
   - src/features/interval-quiz/model/interval-audio.service.ts
+  - src/shared/lib/guitar-player.service.ts
   - src/shared/lib/guitar-synth.ts
   - src/shared/lib/feedback-sound.service.ts
   - src/features/interval-quiz/model/interval-quiz-setup.service.ts
@@ -98,7 +99,7 @@ Detalhes de UX e roteiro em [notas-no-braco.md](notas-no-braco.md). Regras em `N
 
 ## Treino de ouvido (RN-EAR)
 
-Regras em `IntervalQuizService` e `IntervalAudioService` (`features/interval-quiz/model`); intervalos escolhidos em `IntervalQuizSetupService`; recorde em `IntervalQuizRecordService`; estado da sessão em `IntervalQuizComponent`. A página (`/treino-de-ouvido`) hospeda o quiz e a engrenagem de configurações.
+Regras em `IntervalQuizService` e `IntervalAudioService` (`features/interval-quiz/model`); intervalos escolhidos em `IntervalQuizSetupService`; recorde em `IntervalQuizRecordService`; estado da sessão em `QuizSession` (`shared/lib`), usada pelo `IntervalQuizComponent`. A página (`/treino-de-ouvido`) hospeda o quiz e a engrenagem de configurações.
 
 - **RN-EAR-01** — Sessão de **10 perguntas** (`questionsPerSession`), sempre, mesmo com menos de 10 intervalos escolhidos. Com 10 ou mais, nenhum intervalo se repete; com menos, a lista escolhida é percorrida em rodadas embaralhadas (cada intervalo aparece o mesmo número de vezes, ±1) e o mesmo intervalo não vem duas vezes seguidas quando há mais de um. Os 12 intervalos treináveis (`IntervalQuizService.options`) vão da 2ª menor (1 semitom) à **oitava justa** (8J, 12 semitons; a 8J não está em `INTERVALS_LIST`, é acrescentada no serviço), sem a tônica; cada botão mostra símbolo e nome. A resposta certa é comparada pelos semitons.
 - **RN-EAR-02** — Cada pergunta toca um intervalo **melódico ascendente**: a nota de partida e, depois, a nota `semitons` acima dela. Com a **tônica variando** (padrão, RN-EAR-07), a nota de partida é sorteada a cada pergunta entre C3 e B3 (MIDI 48–59), então a mais aguda nunca passa de B4; com a tônica **fixa**, é sempre C3 (MIDI 48, `fixedRootMidi`). O timbre é de **guitarra elétrica de hard rock** (estilo AC/DC). A corda palhetada é sintetizada por Karplus-Strong (`synthesizePluck`, em `shared/lib/guitar-synth.ts`, junto de `makeDriveCurve`, `createGuitarAmp` e `midiToFrequency`: ruído de palhetada circulando numa linha de atraso com média, atraso fracionário para afinar; decai em ~4 s) e tocada como `AudioBufferSourceNode`, passando por um amplificador valvulado (`createGuitarAmp`): filtro de graves (90 Hz), pré-ganho ×4, saturação `WaveShaper` com curva tanh levemente assimétrica (`makeDriveCurve(5)`, oversample 4x), realce de médios (+5 dB em 1,6 kHz) e caixa (passa-baixa em 4,5 kHz). Cada nota tem a própria cadeia (as duas misturadas na distorção turvariam o intervalo). A segunda nota entra 1 s depois da primeira, que continua ressoando por baixo (cada nota dura 2,2 s, com fade final); as amostras de cada nota MIDI ficam em cache. A frequência vem de `midiToFrequency` (A4 = 440 Hz, temperamento igual); o desvio de afinação medido é de no máximo 0,2 cent.
