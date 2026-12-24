@@ -74,7 +74,7 @@ export class ChordQuizComponent implements OnDestroy {
   protected check(): void {
     if (this.session.answered() || !this.selected().length) return;
     const question = this.session.current();
-    const result = this.quiz.evaluate(question, this.selected(), this.session.elapsedSeconds());
+    const result = this.quiz.evaluate(question, this.selected());
     this.session.answer(result);
     if (result.correct) this.feedback.playCorrect();
     else this.feedback.playWrong();

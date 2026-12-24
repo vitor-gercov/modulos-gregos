@@ -16,9 +16,9 @@ describe('quiz-draw', () => {
     expect(drawInRounds([], 10)).toEqual([]);
   });
 
-  it('resume acertos, tempo médio e erros', () => {
-    const wrong = { correct: false, seconds: 4 };
-    expect(summarizeAnswers([{ correct: true, seconds: 2 }, wrong])).toEqual({ correctCount: 1, averageSeconds: 3, mistakes: [wrong] });
-    expect(summarizeAnswers([]).averageSeconds).toBe(0);
+  it('resume acertos e erros', () => {
+    const wrong = { correct: false };
+    expect(summarizeAnswers([{ correct: true }, wrong])).toEqual({ correctCount: 1, mistakes: [wrong] });
+    expect(summarizeAnswers([]).correctCount).toBe(0);
   });
 });

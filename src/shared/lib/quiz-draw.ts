@@ -31,22 +31,16 @@ export function drawInRounds<T>(items: readonly T[], total: number, random: () =
 /** O mínimo que uma resposta precisa ter para entrar no resumo. */
 export interface ScoredAnswer {
   correct: boolean;
-  /** Tempo de resposta, em segundos. */
-  seconds: number;
 }
 
 export interface SessionSummary<A extends ScoredAnswer> {
   correctCount: number;
-  /** Tempo médio de resposta, em segundos; 0 quando não há respostas. */
-  averageSeconds: number;
   mistakes: A[];
 }
 
 export function summarizeAnswers<A extends ScoredAnswer>(answers: readonly A[]): SessionSummary<A> {
-  const totalSeconds = answers.reduce((sum, answer) => sum + answer.seconds, 0);
   return {
     correctCount: answers.filter(answer => answer.correct).length,
-    averageSeconds: answers.length ? totalSeconds / answers.length : 0,
     mistakes: answers.filter(answer => !answer.correct)
   };
 }

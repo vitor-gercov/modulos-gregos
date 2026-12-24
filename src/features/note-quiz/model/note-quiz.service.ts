@@ -94,14 +94,14 @@ export class NoteQuizService {
     return candidates.slice(0, Math.min(total, candidates.length));
   }
 
-  evaluate(question: QuizQuestion, chosen: Note, seconds: number): QuizAnswer {
-    return { question, chosen, correct: chosen === question.answer, seconds };
+  evaluate(question: QuizQuestion, chosen: Note): QuizAnswer {
+    return { question, chosen, correct: chosen === question.answer };
   }
 
   /** Avalia o toque numa casa da corda da pergunta (tipo `position`): acerta qualquer casa com a nota pedida. */
-  evaluatePosition(question: QuizQuestion, fret: number, seconds: number): QuizAnswer {
+  evaluatePosition(question: QuizQuestion, fret: number): QuizAnswer {
     const chosen = this.noteAt(question.string, fret);
-    return { question, chosen, chosenFret: fret, correct: chosen === question.answer, seconds };
+    return { question, chosen, chosenFret: fret, correct: chosen === question.answer };
   }
 
   summarize(answers: readonly QuizAnswer[]): QuizSummary {

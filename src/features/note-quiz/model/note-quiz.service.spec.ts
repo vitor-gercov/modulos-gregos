@@ -40,8 +40,8 @@ describe('NoteQuizService', () => {
 
   it('avalia o toque: qualquer casa com a nota pedida acerta', () => {
     const [question] = service.generateQuestions([sixth()], [0], 1, ['position']);
-    expect(service.evaluatePosition(question, 12, 1).correct).toBeTrue();
-    const wrong = service.evaluatePosition(question, 3, 1);
+    expect(service.evaluatePosition(question, 12).correct).toBeTrue();
+    const wrong = service.evaluatePosition(question, 3);
     expect(wrong.correct).toBeFalse();
     expect(wrong.chosen).toBe('G');
     expect(wrong.chosenFret).toBe(3);

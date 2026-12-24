@@ -84,7 +84,7 @@ export class NoteQuizComponent {
 
   protected answer(note: Note): void {
     if (this.session.answered()) return;
-    const result = this.quiz.evaluate(this.session.current(), note, this.session.elapsedSeconds());
+    const result = this.quiz.evaluate(this.session.current(), note);
     this.session.answer(result);
     this.playFeedback(result.correct);
   }
@@ -92,7 +92,7 @@ export class NoteQuizComponent {
   /** Toque numa casa da corda da pergunta (tipo `position`). */
   protected pickFret(fret: number): void {
     if (this.session.answered() || !this.isPosition()) return;
-    const result = this.quiz.evaluatePosition(this.session.current(), fret, this.session.elapsedSeconds());
+    const result = this.quiz.evaluatePosition(this.session.current(), fret);
     this.session.answer(result);
     this.playFeedback(result.correct);
   }

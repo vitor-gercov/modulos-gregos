@@ -56,12 +56,12 @@ export class ChordQuizService {
     return drawInRounds(combinations, total, random);
   }
 
-  evaluate(question: ChordQuizQuestion, chosen: Iterable<number>, seconds: number): ChordQuizAnswer {
+  evaluate(question: ChordQuizQuestion, chosen: Iterable<number>): ChordQuizAnswer {
     const marked = [...new Set(chosen)].sort((a, b) => a - b);
     const hits = marked.filter(string => question.targets.includes(string));
     const wrong = marked.filter(string => !question.targets.includes(string));
     const missed = question.targets.filter(string => !marked.includes(string));
-    return { question, chosen: marked, hits, wrong, missed, correct: !wrong.length && !missed.length, seconds };
+    return { question, chosen: marked, hits, wrong, missed, correct: !wrong.length && !missed.length };
   }
 
   summarize(answers: readonly ChordQuizAnswer[]): ChordQuizSummary {

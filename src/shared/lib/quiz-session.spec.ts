@@ -1,10 +1,10 @@
 import { QuizSession } from './quiz-session';
 
 describe('QuizSession', () => {
-  const answer = (correct: boolean) => ({ correct, seconds: 2 });
+  const answer = (correct: boolean) => ({ correct });
 
   it('avança só depois de responder e para na última pergunta', () => {
-    const session = new QuizSession<string, { correct: boolean; seconds: number }>();
+    const session = new QuizSession<string, { correct: boolean }>();
     session.start(['a', 'b']);
     expect(session.advance()).toBeFalse();
     session.answer(answer(true));
@@ -22,7 +22,7 @@ describe('QuizSession', () => {
   });
 
   it('começar de novo zera a sessão', () => {
-    const session = new QuizSession<string, { correct: boolean; seconds: number }>();
+    const session = new QuizSession<string, { correct: boolean }>();
     session.start(['a']);
     session.answer(answer(true));
     session.start(['b']);

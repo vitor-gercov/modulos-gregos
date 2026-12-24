@@ -26,10 +26,10 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
 3. **Perguntas:** exibidas de forma enxuta ("Corda 4, casa 5"), com um braço de apoio que marca a posição com "?" (a nota aparece na marcação depois de responder, RN-QZ-12); o modal permite escondê-lo, ficando o Plick pensando no lugar (RN-QZ-16). São 10 por sessão, sem repetir a mesma posição (corda + casa), apenas nas cordas e casas
    escolhidas (casa 0 = corda solta).
 4. **Opções:** as 12 notas, com acidentes equivalentes na mesma opção (`C#/Db`). Nas perguntas de posição ("Onde fica a nota A na corda 6?", RN-QZ-15) não há opções de nota: o usuário escolhe a casa (no braço no desktop; em botões, com o Plick no lugar do braço, abaixo de 700 px), qualquer casa com a nota acerta, e as casas certas são mostradas depois da resposta.
-5. **Resposta:** o acerto é registrado, assim como o tempo desde a exibição da pergunta até o clique.
-   O feedback (certo/errado e a resposta correta) aparece na hora, sem mostrar o tempo, e o botão
+5. **Resposta:** o acerto é registrado.
+   O feedback (certo/errado e a resposta correta) aparece na hora, e o botão
    "Continuar" avança. O título da página e o botão de ajuda "Como treinar" (modal com a explicação da configuração e a dica de prática, RN-QZ-11) somem durante as perguntas e no resultado (só aparecem na configuração), e um botão X ao lado da barra de progresso encerra a sessão e volta ao início.
-6. **Resultado:** o Plick comemorando (`plick-celebrating.svg`) aparece logo abaixo do título "Sessão concluída!", em qualquer pontuação. Em seguida, acertos (ex.: 8/10), tempo médio de resposta em segundos e lista dos erros. Com 100% de acertos, a contagem de acertos fica dourada e reluzente.
+6. **Resultado:** o Plick comemorando (`plick-celebrating.svg`) aparece logo abaixo do título "Sessão concluída!", em qualquer pontuação. Em seguida, acertos (ex.: 8/10), lista dos erros. Com 100% de acertos, a contagem de acertos fica dourada e reluzente.
 
 ## Estrutura
 
@@ -52,7 +52,7 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
 Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade.
 
 1. **Histórico.** Falta salvar as sessões no `localStorage`
-   para mostrar a evolução do tempo médio e, opcionalmente, uma sequência de dias treinados.
+   para mostrar a evolução dos acertos e, opcionalmente, uma sequência de dias treinados.
 2. **Prática dos erros.** No fim da sessão, oferecer repetir só as posições erradas, ou dar mais peso
    a elas nas próximas sessões (repetição espaçada simples).
 3. **Dificuldade configurável.** Atalhos de intervalo de casas (ex.: 0–5, 1–12) sobre a seleção
@@ -62,4 +62,4 @@ Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade
 5. **Acessibilidade e mobile.** Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
    e o tamanho dos botões de nota em telas pequenas.
 6. **Testes.** `generateQuestions` e `evaluatePosition` já têm spec; falta cobrir
-   `stringsFor` (numeração com 4, 5 e 6 cordas) e o cálculo de acertos/tempo médio.
+   `stringsFor` (numeração com 4, 5 e 6 cordas) e o cálculo de acertos.

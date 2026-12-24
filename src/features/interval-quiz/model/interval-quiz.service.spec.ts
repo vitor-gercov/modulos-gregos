@@ -86,17 +86,16 @@ describe('IntervalQuizService', () => {
     expect(service.fixedRootMidi).toBe(48);
   });
 
-  it('avalia pela distância em semitons e resume acertos, tempo médio e erros', () => {
+  it('avalia pela distância em semitons e resume acertos e erros', () => {
     const [question] = service.generateQuestions(pick(3), 1, () => 0);
-    const right = service.evaluate(question, question.interval, 2);
-    const wrong = service.evaluate(question, pick(4)[0], 4);
+    const right = service.evaluate(question, question.interval);
+    const wrong = service.evaluate(question, pick(4)[0]);
     expect(right.correct).toBeTrue();
     expect(wrong.correct).toBeFalse();
     const summary = service.summarize([right, wrong]);
     expect(summary.correctCount).toBe(1);
-    expect(summary.averageSeconds).toBe(3);
     expect(summary.mistakes).toEqual([wrong]);
-    expect(service.summarize([]).averageSeconds).toBe(0);
+    expect(service.summarize([]).correctCount).toBe(0);
   });
 
   it('converte MIDI em frequência (A4 = 440 Hz; uma oitava acima dobra)', () => {

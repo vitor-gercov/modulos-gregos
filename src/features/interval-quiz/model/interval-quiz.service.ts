@@ -48,8 +48,8 @@ export class IntervalQuizService {
     }));
   }
 
-  evaluate(question: IntervalQuestion, chosen: IntervalOption, seconds: number): IntervalAnswer {
-    return { question, chosen, correct: chosen.semitones === question.interval.semitones, seconds };
+  evaluate(question: IntervalQuestion, chosen: IntervalOption): IntervalAnswer {
+    return { question, chosen, correct: chosen.semitones === question.interval.semitones };
   }
 
   summarize(answers: readonly IntervalAnswer[]): IntervalSummary {

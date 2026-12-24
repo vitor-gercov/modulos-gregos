@@ -2,7 +2,7 @@ import { computed, signal } from '@angular/core';
 import { ScoredAnswer, summarizeAnswers } from './quiz-draw';
 
 /**
- * Estado de uma sessão de quiz em andamento: perguntas, pergunta atual, respostas, progresso e tempo de resposta.
+ * Estado de uma sessão de quiz em andamento: perguntas, pergunta atual, respostas e progresso.
  * Cada componente de quiz cria a sua (`new QuizSession<Pergunta, Resposta>()`); sortear, avaliar e tocar sons
  * continuam com quem usa. Uma pergunta está respondida quando já existe a resposta de mesmo índice.
  */
@@ -10,7 +10,6 @@ export class QuizSession<Question, Answer extends ScoredAnswer> {
   private readonly questionList = signal<readonly Question[]>([]);
   private readonly currentIndex = signal(0);
   private readonly answerList = signal<readonly Answer[]>([]);
-  private shownAt = 0;
 
   readonly questions = this.questionList.asReadonly();
   readonly index = this.currentIndex.asReadonly();
@@ -36,12 +35,6 @@ export class QuizSession<Question, Answer extends ScoredAnswer> {
     this.questionList.set(questions);
     this.currentIndex.set(0);
     this.answerList.set([]);
-    this.shownAt = performance.now();
-  }
-
-  /** Segundos desde que a pergunta atual apareceu. */
-  elapsedSeconds(): number {
-    return (performance.now() - this.shownAt) / 1000;
   }
 
   /** Guarda a resposta da pergunta atual; uma segunda resposta à mesma pergunta é ignorada. */
@@ -53,7 +46,6 @@ export class QuizSession<Question, Answer extends ScoredAnswer> {
   advance(): boolean {
     if (!this.answered() || this.isLast()) return false;
     this.currentIndex.update(index => index + 1);
-    this.shownAt = performance.now();
     return true;
   }
 }

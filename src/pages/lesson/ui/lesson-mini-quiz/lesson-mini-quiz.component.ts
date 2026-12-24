@@ -67,7 +67,7 @@ export class LessonMiniQuizComponent {
 
   protected answer(note: Note): void {
     if (this.chosen()) return;
-    const result = this.quiz.evaluate(this.current(), note, 0);
+    const result = this.quiz.evaluate(this.current(), note);
     this.answers.update(list => [...list, result]);
     this.chosen.set(note);
     if (result.correct) this.feedback.playCorrect();

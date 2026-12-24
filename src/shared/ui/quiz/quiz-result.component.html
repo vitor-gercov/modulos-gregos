@@ -7,10 +7,6 @@
       <span class="stat__value">{{ correctCount() }}<span class="stat__total">/{{ total() }}</span></span>
       <span class="stat__label">acertos</span>
     </div>
-    <div class="stat">
-      <span class="stat__value">{{ formatSeconds(averageSeconds()) }}<span class="stat__total"> s</span></span>
-      <span class="stat__label">tempo médio de resposta</span>
-    </div>
   </div>
 
   @if (mistakeCount()) {

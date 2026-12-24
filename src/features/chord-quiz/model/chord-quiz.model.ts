@@ -39,7 +39,6 @@ export interface ChordQuizAnswer {
   missed: readonly number[];
   /** Certa só quando todas as notas do grau foram marcadas e nenhuma outra. */
   correct: boolean;
-  seconds: number;
 }
 
 export type ChordQuizSummary = SessionSummary<ChordQuizAnswer>;

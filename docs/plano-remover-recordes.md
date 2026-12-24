@@ -16,7 +16,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 | # | Passo | Arquivos principais | Situação |
 |---|---|---|---|
 | 1 | Remover os recordes: serviços de recorde, selo "Novo recorde!", cartão de "recordes desbloqueados", Plick com troféu, tempo dourado, textos de ajuda e descrições das rotas | `features/{note,interval}-quiz/`, `shared/ui/{record-badge,records-egg,quiz}/`, `pages/ear-training/`, `app/app.routes.ts`, `assets/images/plick/plick-cool-trophy.*`, testes e docs | ✅ commitado |
-| 2 | Remover o tempo médio de resposta nos três quizzes: cartão no resultado e a medição de tempo | `shared/lib/{quiz-draw,quiz-session}.ts`, `shared/ui/quiz/`, `features/{note,interval,chord}-quiz/`, testes e docs | ⬜ |
+| 2 | Remover o tempo médio de resposta nos três quizzes: cartão no resultado e a medição de tempo | `shared/lib/{quiz-draw,quiz-session}.ts`, `shared/ui/quiz/`, `features/{note,interval,chord}-quiz/`, testes e docs | ✅ commitado |
 
 ## O que fica
 

@@ -54,13 +54,13 @@ describe('ChordQuizService', () => {
     // G maior na forma de E: tônicas nas cordas 1, 4 e 6.
     const [question] = service.generateQuestions([chord('G')], ['E'], ['root'], 1);
     expect(question.targets).toEqual([1, 4, 6]);
-    expect(service.evaluate(question, [6, 1, 4], 1).correct).toBeTrue();
-    const answer = service.evaluate(question, [6, 2], 1);
+    expect(service.evaluate(question, [6, 1, 4]).correct).toBeTrue();
+    const answer = service.evaluate(question, [6, 2]);
     expect(answer.correct).toBeFalse();
     expect(answer.hits).toEqual([6]);
     expect(answer.wrong).toEqual([2]);
     expect(answer.missed).toEqual([1, 4]);
-    expect(service.evaluate(question, [1, 2, 4, 6], 1).correct).toBeFalse();
+    expect(service.evaluate(question, [1, 2, 4, 6]).correct).toBeFalse();
   });
 });
 

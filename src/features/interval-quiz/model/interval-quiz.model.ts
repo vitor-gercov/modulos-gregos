@@ -18,8 +18,6 @@ export interface IntervalAnswer {
   question: IntervalQuestion;
   chosen: IntervalOption;
   correct: boolean;
-  /** Tempo entre a pergunta aparecer e a resposta, em segundos. */
-  seconds: number;
 }
 
 export type IntervalSummary = SessionSummary<IntervalAnswer>;

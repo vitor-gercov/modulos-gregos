@@ -62,7 +62,7 @@ export class IntervalQuizComponent implements OnDestroy {
 
   protected answer(option: IntervalOption): void {
     if (this.session.answered()) return;
-    const result = this.quiz.evaluate(this.session.current(), option, this.session.elapsedSeconds());
+    const result = this.quiz.evaluate(this.session.current(), option);
     this.session.answer(result);
     this.audio.stop();
     if (result.correct) this.feedback.playCorrect();

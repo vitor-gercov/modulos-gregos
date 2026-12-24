@@ -51,7 +51,7 @@
 
 @case ('result') {
 <app-quiz-result titleId="chord-result-title" [correctCount]="session.correctCount()" [total]="session.answers().length"
-  [averageSeconds]="session.summary().averageSeconds" [mistakeCount]="session.summary().mistakes.length"
+  [mistakeCount]="session.summary().mistakes.length"
   [perfect]="session.perfect()" (restart)="start()" (quit)="backToSetup()">
   <ng-container ngProjectAs="[quizMistake]">
     @for (item of session.summary().mistakes; track $index) {

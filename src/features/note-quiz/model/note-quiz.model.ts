@@ -33,7 +33,6 @@ export interface QuizAnswer {
   /** Casa tocada (só em `position`). */
   chosenFret?: number;
   correct: boolean;
-  seconds: number;
 }
 
 /** Opção de resposta: acidentes equivalentes ficam juntos (ex.: C#/Db). */
