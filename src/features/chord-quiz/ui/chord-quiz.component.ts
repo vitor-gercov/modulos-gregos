@@ -36,7 +36,6 @@ export class ChordQuizComponent implements OnDestroy {
   private readonly feedback = inject(FeedbackSoundService);
   private readonly setup = inject(ChordQuizSetupService);
 
-  protected readonly total = this.quiz.questionsPerSession;
   protected readonly isPlayingSound = this.audio.isPlaying;
   protected readonly canStart = this.setup.canStart;
   protected readonly showFretNumbers = this.setup.showFretNumbers;

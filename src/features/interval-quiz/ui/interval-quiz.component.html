@@ -2,10 +2,6 @@
 
 @case ('setup') {
 <section class="quiz quiz--setup" aria-label="Exercício de intervalos">
-  <p class="quiz__hint">
-    {{ total }} perguntas. Você escuta duas notas, da mais grave para a mais aguda, e escolhe o intervalo entre elas.
-    Escolha na engrenagem quais intervalos quer praticar.
-  </p>
   <div class="setup-actions">
     @if (!canStart()) {
     <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um intervalo.</p>

@@ -27,7 +27,6 @@ export class IntervalQuizComponent implements OnDestroy {
   private readonly setup = inject(IntervalQuizSetupService);
   private readonly records = inject(IntervalQuizRecordService);
 
-  protected readonly total = this.quiz.questionsPerSession;
   protected readonly isPlayingSound = this.audio.isPlaying;
   protected readonly phase = signal<IntervalQuizPhase>('setup');
 

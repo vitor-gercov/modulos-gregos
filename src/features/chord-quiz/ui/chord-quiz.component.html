@@ -2,10 +2,6 @@
 
 @case ('setup') {
 <section class="quiz quiz--setup" aria-label="Exercício de intervalos nos acordes">
-  <p class="quiz__hint">
-    {{ total }} perguntas. Aparece o desenho de um acorde e você marca todas as notas de um grau: tônica, terça ou
-    quinta. Escolha na engrenagem os acordes, os graus e as formas.
-  </p>
   <div class="setup-actions">
     @if (!canStart()) {
     <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um acorde, um grau e uma forma.</p>
