@@ -9,7 +9,7 @@ describe('NoteQuizService', () => {
     service = TestBed.inject(NoteQuizService);
   });
 
-  const sixth = () => service.stringsFor(6)[5];
+  const sixth = () => service.allStrings[5];
 
   it('acha as casas de uma nota na corda (0 e 12 são a mesma nota)', () => {
     expect(service.fretsOfNote(sixth(), 'E')).toEqual([0, 12]);
@@ -33,7 +33,7 @@ describe('NoteQuizService', () => {
   it('com os dois tipos marcados, gera os dois tipos de pergunta', () => {
     const kinds = new Set<string>();
     for (let i = 0; i < 20; i++) {
-      service.generateQuestions(service.stringsFor(6), service.allFrets, 10, ['note', 'position']).forEach(q => kinds.add(q.kind));
+      service.generateQuestions(service.allStrings, service.allFrets, 10, ['note', 'position']).forEach(q => kinds.add(q.kind));
     }
     expect(kinds).toEqual(new Set(['note', 'position']));
   });

@@ -45,7 +45,7 @@
       </button>
     </div>
     <div class="settings__grid" role="group" aria-label="Cordas">
-      @for (string of stringsLowToHigh(); track string.id) {
+      @for (string of stringsLowToHigh; track string.id) {
       <button type="button" class="pill" [class.pill--active]="isStringSelected(string.id)"
         [attr.aria-pressed]="isStringSelected(string.id)" [attr.aria-label]="'Corda ' + stringNumber(string.number)"
         (click)="setup.toggleString(string.id)">

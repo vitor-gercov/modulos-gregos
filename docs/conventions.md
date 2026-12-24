@@ -56,5 +56,5 @@ last_verified: 2026-12-19
 ## Testes
 
 - Karma + Jasmine (`npm test`, precisa de Chrome). Hoje só há specs de "should create" (boilerplate), alguns com `describe` desatualizado — ver [known-issues](known-issues.md).
-- Lógica pura sem DOM é o melhor alvo para teste unitário: `TranspositionService`, `ScaleStateService`, `FretboardShortcutsService` (cada atalho soa a mesma nota), `NoteQuizService` (sorteio sem repetição, `stringsFor`, `summarize`), `LessonsService` (ordem, `next`), `PreferencesService.restore`.
+- Lógica pura sem DOM é o melhor alvo para teste unitário: `TranspositionService`, `ScaleStateService`, `FretboardShortcutsService` (cada atalho soa a mesma nota), `NoteQuizService` (sorteio sem repetição, `summarize`), `LessonsService` (ordem, `next`), `PreferencesService.restore`.
 - Mudanças de domínio: conferir também visualmente em vários tons, destro/canhoto, mobile e desktop, dois temas.

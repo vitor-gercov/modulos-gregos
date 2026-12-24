@@ -34,7 +34,7 @@ Regras formais: [business-rules.md](business-rules.md#quiz-notas-no-braço-rn-qz
 | Arquivo | Responsabilidade |
 | --- | --- |
 | `features/note-quiz/model/note-quiz.model.ts` | Tipos (`QuizString`, `QuizQuestion`, `QuizAnswer`, `NoteOption`, `QuizSummary`) |
-| `features/note-quiz/model/note-quiz.service.ts` | `NoteQuizService`: cordas (`stringsFor`), casas (`allFrets`), notas por casa (`noteAt`), casas de uma nota (`fretsOfNote`), opções de resposta, sorteio de perguntas (`generateQuestions(strings, frets, total, kinds)`), avaliação (`evaluate`, `evaluatePosition`) e resumo (`summarize`); spec em `note-quiz.service.spec.ts` |
+| `features/note-quiz/model/note-quiz.service.ts` | `NoteQuizService`: cordas (`allStrings`), casas (`allFrets`), notas por casa (`noteAt`), casas de uma nota (`fretsOfNote`), opções de resposta, sorteio de perguntas (`generateQuestions(strings, frets, total, kinds)`), avaliação (`evaluate`, `evaluatePosition`) e resumo (`summarize`); spec em `note-quiz.service.spec.ts` |
 | `features/note-quiz/model/note-quiz-setup.service.ts` | `NoteQuizSetupService`: signals de cordas/casas escolhidas e dos tipos de pergunta (`selectedKinds`), lógica de seleção (`toggle*`, `canStart`) e persistência em `localStorage` (`note-quiz-setup`) |
 | `features/note-quiz/ui/note-quiz-settings-modal/*` | `NoteQuizSettingsModalComponent`: modal da engrenagem com os tipos de pergunta, as cordas e as casas (RN-QZ-14, RN-QZ-15) |
 | `features/note-quiz/ui/note-quiz.component.*` | Estado da sessão em andamento (signals, cronômetro) e interface das 3 fases: configuração, perguntas, resultado |
@@ -60,4 +60,4 @@ Ideias já discutidas, ainda não implementadas, em ordem sugerida de prioridade
 5. **Acessibilidade e mobile.** Revisar o foco após cada resposta (levar o foco ao botão "Continuar")
    e o tamanho dos botões de nota em telas pequenas.
 6. **Testes.** `generateQuestions` e `evaluatePosition` já têm spec; falta cobrir
-   `stringsFor` (numeração das cordas) e o cálculo de acertos.
+   `allStrings` (numeração das cordas) e o cálculo de acertos.

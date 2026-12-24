@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { HelpModalComponent } from 'shared/ui/help-modal/help-modal.component';
 import { QuizQuestionKind } from '../../model/note-quiz.model';
 import { NoteQuizSetupService } from '../../model/note-quiz-setup.service';
@@ -19,7 +19,7 @@ export class NoteQuizSettingsModalComponent {
   protected readonly allFrets = inject(NoteQuizService).allFrets;
 
   /** Botões na ordem da 6ª (mais grave) à 1ª, a mesma da dica de prática. */
-  protected readonly stringsLowToHigh = computed(() => [...this.setup.availableStrings()].reverse());
+  protected readonly stringsLowToHigh = [...inject(NoteQuizService).allStrings].reverse();
   protected readonly chosenStrings = this.setup.chosenStrings;
   protected readonly chosenFrets = this.setup.chosenFrets;
   protected readonly chosenKinds = this.setup.chosenKinds;

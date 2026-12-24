@@ -30,7 +30,7 @@
 
   <!-- Desktop: responde no próprio braço. Mobile: as casas viram botões (o CSS mostra só um dos dois). -->
   <div class="pick-neck">
-    <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
+    <app-fretboard-position [strings]="strings" [stringIndex]="currentStringIndex()"
       [pickable]="chosen() === null" [marks]="marks()" (fretPick)="pickFret($event)" />
     <p class="pick-hint">Toque na casa onde essa nota soa.</p>
   </div>
@@ -56,7 +56,7 @@
   @if (hideNeck()) {
   <img class="quiz__mascot" src="assets/images/plick/plick-thinking.svg" width="630" height="654" alt="">
   } @else {
-  <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
+  <app-fretboard-position [strings]="strings" [stringIndex]="currentStringIndex()"
     [fret]="session.current().fret" [note]="chosen() ? session.current().answer : null" />
   }
 

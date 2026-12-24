@@ -19,13 +19,11 @@ export class NoteQuizSetupService {
   /** Casas selecionadas (0–12); inicialmente todas. */
   readonly selectedFrets = signal<ReadonlySet<number>>(new Set(this.quiz.allFrets));
 
-  /** As seis cordas, da mais aguda à mais grave. */
-  readonly availableStrings = computed(() => this.quiz.allStrings);
   readonly chosenStrings = computed(() =>
-    this.availableStrings().filter(s => this.selectedStringIds().has(s.id))
+    this.quiz.allStrings.filter(s => this.selectedStringIds().has(s.id))
   );
   readonly chosenFrets = computed(() => this.quiz.allFrets.filter(fret => this.selectedFrets().has(fret)));
-  readonly allStringsSelected = computed(() => this.chosenStrings().length === this.availableStrings().length);
+  readonly allStringsSelected = computed(() => this.chosenStrings().length === this.quiz.allStrings.length);
   readonly allFretsSelected = computed(() => this.chosenFrets().length === this.quiz.allFrets.length);
   readonly chosenKinds = computed(() => this.quiz.questionKinds.map(k => k.kind).filter(kind => this.selectedKinds().has(kind)));
   readonly allKindsSelected = computed(() => this.chosenKinds().length === this.quiz.questionKinds.length);
@@ -94,18 +92,9 @@ export class NoteQuizSetupService {
     });
   }
 
-  /** Seleciona todas as cordas em uso; se já estão todas marcadas, limpa a seleção. */
+  /** Seleciona todas as cordas; se já estão todas marcadas, limpa a seleção. */
   toggleAllStrings(): void {
-    const visible = this.availableStrings().map(s => s.id);
-    const select = !this.allStringsSelected();
-    this.selectedStringIds.update(current => {
-      const next = new Set(current);
-      for (const id of visible) {
-        if (select) next.add(id);
-        else next.delete(id);
-      }
-      return next;
-    });
+    this.selectedStringIds.set(new Set(this.allStringsSelected() ? [] : this.quiz.allStrings.map(s => s.id)));
   }
 
   toggleFret(fret: number): void {

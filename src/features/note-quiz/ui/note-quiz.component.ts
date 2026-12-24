@@ -38,7 +38,7 @@ export class NoteQuizComponent {
   }
 
   // ── Configuração (escolhida no modal da engrenagem; ver NoteQuizSetupService) ──
-  protected readonly availableStrings = this.setup.availableStrings;
+  protected readonly strings = this.quiz.allStrings;
   protected readonly chosenStrings = this.setup.chosenStrings;
   protected readonly chosenFrets = this.setup.chosenFrets;
   protected readonly chosenKinds = this.setup.chosenKinds;
@@ -50,9 +50,9 @@ export class NoteQuizComponent {
   /** Nota escolhida na pergunta atual; enquanto nula, o feedback não é exibido. */
   protected readonly chosen = computed<Note | null>(() => this.session.lastAnswer()?.chosen ?? null);
 
-  /** Posição da corda da pergunta entre as cordas exibidas no braço de apoio. */
+  /** Posição da corda da pergunta no braço de apoio. */
   protected readonly currentStringIndex = computed(() =>
-    this.availableStrings().findIndex(s => s.id === this.session.current().string.id)
+    this.strings.findIndex(s => s.id === this.session.current().string.id)
   );
   /** Perguntas "onde fica a nota?": a resposta é tocar numa casa do braço, não escolher uma nota (RN-QZ-15). */
   protected readonly isPosition = computed(() => this.session.current().kind === 'position');

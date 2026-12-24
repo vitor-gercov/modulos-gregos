@@ -2,8 +2,8 @@ import type { SessionSummary } from 'shared/lib/quiz-draw';
 import { Note } from 'entities/theory/model/fretboard.const';
 
 /**
- * Corda do quiz. `number` é a numeração exibida (1ª = mais aguda entre as cordas em uso);
- * `id` é a identidade fixa da corda, independente da quantidade de cordas escolhida.
+ * Corda do quiz. `number` é a numeração exibida (1ª = mais aguda);
+ * `id` é a identidade fixa da corda, usada para salvar a seleção.
  */
 export interface QuizString {
   id: string;

@@ -43,18 +43,13 @@ export class NoteQuizService {
     { kind: 'position', label: 'Descobrir a posição', hint: 'Dizemos a nota e a corda e você toca no braço onde ela fica.' }
   ];
 
-  /** Todas as cordas disponíveis (6), da mais aguda à mais grave. */
-  readonly allStrings: readonly QuizString[] = this.stringsFor(GUITAR_STRINGS.length);
-
-  /** Cordas em uso para a quantidade escolhida, renumeradas da mais aguda (1ª) à mais grave. */
-  stringsFor(count: number): QuizString[] {
-    return GUITAR_STRINGS.slice(-count).map((s, i) => ({
-      id: s.number,
-      number: `${i + 1}ª`,
-      label: s.label,
-      startNote: s.startNote
-    }));
-  }
+  /** As seis cordas, da mais aguda (1ª) à mais grave (6ª). */
+  readonly allStrings: readonly QuizString[] = GUITAR_STRINGS.map((s, i) => ({
+    id: s.number,
+    number: `${i + 1}ª`,
+    label: s.label,
+    startNote: s.startNote
+  }));
 
   noteAt(string: QuizString, fret: number): Note {
     return ALL_NOTES[(string.startNote + fret) % 12];
