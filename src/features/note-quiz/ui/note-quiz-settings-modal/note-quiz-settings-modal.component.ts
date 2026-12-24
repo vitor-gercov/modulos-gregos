@@ -13,7 +13,7 @@ import { NoteQuizService } from '../../model/note-quiz.service';
   selector: 'app-note-quiz-settings-modal',
   imports: [HelpModalComponent, RecordsEggComponent],
   templateUrl: './note-quiz-settings-modal.component.html',
-  styleUrl: './note-quiz-settings-modal.component.css'
+  styleUrls: ['../../../../shared/ui/quiz/quiz-settings.css']
 })
 export class NoteQuizSettingsModalComponent {
   protected readonly setup = inject(NoteQuizSetupService);

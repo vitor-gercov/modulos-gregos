@@ -1,0 +1,78 @@
+<app-help-modal
+  label="Configurações"
+  triggerIcon="settings"
+  [iconOnly]="true"
+  ariaLabel="Configurar o exercício"
+  title="Configurações"
+  subtitle="Escolha os acordes, os graus e as formas que quer praticar">
+  <section class="settings">
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Tipo de acorde</h3>
+    </div>
+    <div class="settings__modes" role="group" aria-label="Tipo de acorde">
+      @for (option of qualities; track option.id) {
+      <button type="button" class="pill pill--wide" [class.pill--active]="setup.quality() === option.id"
+        [attr.aria-pressed]="setup.quality() === option.id" (click)="setup.quality.set(option.id)">
+        {{ option.label }}
+      </button>
+      }
+    </div>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Acordes</h3>
+      <button type="button" class="link-btn" (click)="setup.toggleAllPitches()">
+        {{ setup.allPitchesSelected() ? 'Limpar' : 'Selecionar todos' }}
+      </button>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Acordes">
+      @for (chord of chords(); track chord.pitch) {
+      <button type="button" class="pill pill--chord" [class.pill--active]="setup.selectedPitches().has(chord.pitch)"
+        [attr.aria-pressed]="setup.selectedPitches().has(chord.pitch)" (click)="setup.togglePitch(chord.pitch)">
+        {{ chord.label }}
+      </button>
+      }
+    </div>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Graus perguntados</h3>
+    </div>
+    <div class="settings__modes" role="group" aria-label="Graus perguntados">
+      @for (degree of degrees; track degree.id) {
+      <button type="button" class="pill pill--wide" [class.pill--active]="setup.selectedDegrees().has(degree.id)"
+        [attr.aria-pressed]="setup.selectedDegrees().has(degree.id)" (click)="setup.toggleDegree(degree.id)">
+        {{ degree.label }}
+      </button>
+      }
+    </div>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Formas CAGED</h3>
+    </div>
+    <div class="settings__grid" role="group" aria-label="Formas CAGED">
+      @for (letter of shapes; track letter) {
+      <button type="button" class="pill" [class.pill--active]="setup.selectedShapes().has(letter)"
+        [attr.aria-pressed]="setup.selectedShapes().has(letter)" [attr.aria-label]="'Forma de ' + letter"
+        (click)="setup.toggleShape(letter)">
+        {{ letter }}
+      </button>
+      }
+    </div>
+
+    <div class="settings__group-head">
+      <h3 class="settings__subheading">Braço</h3>
+    </div>
+    <div class="settings__modes" role="group" aria-label="Braço">
+      <button type="button" class="pill pill--wide" [class.pill--active]="setup.showFretNumbers()"
+        [attr.aria-pressed]="setup.showFretNumbers()" (click)="setup.showFretNumbers.set(!setup.showFretNumbers())">
+        Mostrar o número das casas
+      </button>
+    </div>
+    <p class="settings__note">
+      A sessão tem sempre 10 perguntas, e as escolhas ficam salvas para a próxima prática.
+    </p>
+
+    @if (!setup.canStart()) {
+    <p class="settings__warn" role="status">Selecione ao menos um acorde, um grau e uma forma.</p>
+    }
+  </section>
+</app-help-modal>

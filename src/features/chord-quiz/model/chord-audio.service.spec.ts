@@ -20,6 +20,12 @@ describe('ChordAudioService', () => {
     expect(strumNotes(form('E', 7)).map(n => n.midi)).toEqual([43, 50, 55, 59, 62, 67]);
   });
 
+  it('pode adiar a batida', () => {
+    const play = spyOn(TestBed.inject(GuitarPlayerService), 'play');
+    TestBed.inject(ChordAudioService).play(form('C'), 1.5);
+    expect(play.calls.mostRecent().args[0][0].at).toBeCloseTo(1.5, 5);
+  });
+
   it('manda as notas ao player com volume reduzido por nota, e para quando pedido', () => {
     const player = TestBed.inject(GuitarPlayerService);
     const play = spyOn(player, 'play');

@@ -101,7 +101,7 @@ Detalhes de UX e roteiro em [notas-no-braco.md](notas-no-braco.md). Regras em `N
 
 ## Quiz "Intervalos nos acordes" (RN-ACD)
 
-Em construção ([plano](plano-intervalos-nos-acordes.md)): as regras já existem em `features/chord-quiz/model`, ainda sem tela.
+Em construção ([plano](plano-intervalos-nos-acordes.md)): regras, som e tela já existem em `features/chord-quiz`, ainda sem página nem rota.
 
 - **RN-ACD-01** — Acordes: os 12 maiores (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B) e os 12 menores (Cm, C#m, Dm, Ebm, Em, Fm, F#m, Gm, G#m, Am, Bbm, Bm), tocados nas cinco formas CAGED (RN-LES-15). Graus perguntados: tônica, terça (`3M` no maior, `3m` no menor) e quinta.
 - **RN-ACD-02** — Sessão de **10 perguntas**, sorteadas entre as combinações de acorde, forma e grau escolhidos. Uma combinação só se repete depois que todas já saíram.
@@ -109,6 +109,8 @@ Em construção ([plano](plano-intervalos-nos-acordes.md)): as regras já existe
 - **RN-ACD-04** — Escolhas salvas em `localStorage`, chave `chord-quiz-setup`, JSON `{ quality: 'major' | 'minor' | 'both', pitches: number[], degrees: string[], shapes: string[], showFretNumbers: boolean }`. Padrão: maiores; C, D, E, G e A; só tônica; formas A e E; casas numeradas. Sem ao menos um acorde, um grau e uma forma, não dá para começar.
 - **RN-ACD-05** — Som do acorde (`ChordAudioService`): batida para baixo, da corda mais grave à mais aguda, só com as cordas da forma, 35 ms entre elas, com o timbre do treino de ouvido e o volume das preferências. Cada nota toca a 35% do volume de uma nota sozinha, para as seis juntas não estourarem a saída.
 - **RN-ACD-06** — Diagrama (`app-chord-shape-board`, `entities/theory/ui`): só as casas da forma (no mínimo 4), seis cordas numeradas da 1ª à 6ª, pestana quando há corda solta, números de casa opcionais, espelhado para canhotos. Cada nota é um botão cuja área de toque é a casa inteira. Três visões: **marcar** (bolinhas sem rótulo), **correção** (verde ✓ acertou, vermelho ✕ marcada errada, amarelo tracejado ! faltou) e **graus** (nome e cor de cada grau, tokens `--degree-*`). Fora da visão de marcar os botões ficam desativados.
+- **RN-ACD-07** — Tela (`app-chord-quiz`): mostra a cifra, o tipo e a forma e pergunta "Onde está a tônica/terça maior/terça menor/quinta?". "Conferir" só libera com ao menos uma nota marcada. Depois de responder aparecem a correção, o jingle (RN-FBK) e, 1,3 s depois, o som do acorde; "Ouvir" repete e "Ver os graus" alterna entre correção e graus. O resultado mostra acertos, tempo médio e o que revisar; **não há recorde**.
+- **RN-ACD-08** — Configuração em modal (`app-chord-quiz-settings-modal`): tipo de acorde, os 12 acordes com "Selecionar todos"/"Limpar" (com "Todos", o botão mostra as duas tônicas quando diferem, como `Db/C#`), graus, formas e número das casas. As cifras não são postas em caixa-alta.
 
 ## Treino de ouvido (RN-EAR)
 

@@ -14,4 +14,8 @@ export class QuizAnswerBarComponent {
   readonly correct = input.required<boolean | null | undefined>();
   readonly isLast = input.required<boolean>();
   readonly next = output<void>();
+  /** Para quizzes em que a pessoa monta a resposta e confirma: enquanto não há resposta, o botão é este. */
+  readonly checkLabel = input<string>();
+  readonly canCheck = input(false);
+  readonly check = output<void>();
 }

@@ -26,8 +26,12 @@ export class ChordAudioService {
   /** Verdadeiro enquanto o acorde soa. */
   readonly isPlaying = this.player.isPlaying;
 
-  play(form: CagedForm): void {
-    const notes = strumNotes(form);
+  /**
+   * `delaySeconds` adia a batida (para não encavalar com o jingle de acerto ou erro). O atraso é agendado no
+   * próprio Web Audio, então o `play` continua acontecendo dentro do clique.
+   */
+  play(form: CagedForm, delaySeconds = 0): void {
+    const notes = strumNotes(form).map(note => ({ ...note, at: note.at + delaySeconds }));
     this.player.play(notes, notes[notes.length - 1].at + SUSTAIN_SECONDS, NOTE_LEVEL);
   }
 

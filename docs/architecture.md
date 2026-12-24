@@ -72,7 +72,7 @@ src/
 │   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
 │   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalQuizRecordService (recorde) + IntervalAudioService (monta o intervalo; toca pelo `GuitarPlayerService` de `shared/lib`) + componente do quiz (usa `QuizSession`) + `interval-quiz-settings-modal`
-│   ├── chord-quiz/model/                  # "Intervalos nos acordes" (em construção, ainda sem tela): ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + ChordAudioService (batida do acorde pelo `GuitarPlayerService`) + specs
+│   ├── chord-quiz/{model,ui}/             # "Intervalos nos acordes" (em construção, ainda sem página): componente do quiz + `chord-quiz-settings-modal`; ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + ChordAudioService (batida do acorde pelo `GuitarPlayerService`) + specs
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
 │   └── beginner-lessons/                  # model/lessons.service.ts (catálogo e categorias), model/lesson.model.ts, ui/lesson-categories (cards de categoria), ui/lesson-trail (aulas de uma categoria), ui/sections/
 ├── entities/
@@ -98,7 +98,7 @@ src/
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,nav-card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble,record-badge,records-egg}
-    ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result e quiz.css (base comum)
+    ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result, quiz.css (base comum) e quiz-settings.css (base dos modais de configuração)
     ├── ui/neck/{neck-grid,neck-grid-labeled,neck-notes,neck-svg}.css   # CSS compartilhado do braço (carregado via `styleUrls`, ver conventions)
     ├── config/lessons.const.ts
     ├── config/sections.const.ts          # SECTIONS: seções do site (header, barra inferior, Home) e títulos de rota

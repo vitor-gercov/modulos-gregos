@@ -12,7 +12,7 @@ import { IntervalQuizService } from '../../model/interval-quiz.service';
   selector: 'app-interval-quiz-settings-modal',
   imports: [HelpModalComponent, RecordsEggComponent],
   templateUrl: './interval-quiz-settings-modal.component.html',
-  styleUrl: './interval-quiz-settings-modal.component.css'
+  styleUrls: ['../../../../shared/ui/quiz/quiz-settings.css', './interval-quiz-settings-modal.component.css']
 })
 export class IntervalQuizSettingsModalComponent {
   protected readonly setup = inject(IntervalQuizSetupService);
