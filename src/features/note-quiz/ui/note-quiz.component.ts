@@ -3,8 +3,10 @@ import { Note } from 'entities/theory/model/fretboard.const';
 import { FretboardPositionComponent, FretboardPositionMark } from 'entities/theory/ui';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { QuizSession } from 'shared/lib/quiz-session';
+import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
+import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
+import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
 import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
-import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
 import { NoteQuizRecordService, QuizRecordOutcome } from '../model/note-quiz-record.service';
 import { NoteQuizSetupService } from '../model/note-quiz-setup.service';
@@ -14,9 +16,9 @@ export type QuizPhase = 'setup' | 'playing' | 'result';
 
 @Component({
   selector: 'app-note-quiz',
-  imports: [FretboardPositionComponent, RecordBadgeComponent, SectionTitleDirective],
+  imports: [FretboardPositionComponent, RecordBadgeComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
   templateUrl: './note-quiz.component.html',
-  styleUrl: './note-quiz.component.css'
+  styleUrls: ['../../../shared/ui/quiz/quiz.css', './note-quiz.component.css']
 })
 export class NoteQuizComponent {
   private readonly quiz = inject(NoteQuizService);

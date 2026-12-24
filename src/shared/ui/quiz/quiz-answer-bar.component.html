@@ -1,0 +1,13 @@
+<div class="answer-bar" [class.answer-bar--correct]="correct() === true" [class.answer-bar--wrong]="correct() === false">
+  <p class="answer-bar__text" aria-live="polite">
+    @if (correct() === true) {
+    <strong>Correto!</strong>
+    } @else if (correct() === false) {
+    <strong>Incorreto.</strong>
+    <ng-content />
+    }
+  </p>
+  <button type="button" class="btn btn--primary" [disabled]="correct() === undefined || correct() === null" (click)="next.emit()">
+    {{ isLast() ? 'Ver resultado' : 'Continuar' }}
+  </button>
+</div>

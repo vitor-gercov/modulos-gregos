@@ -1,0 +1,13 @@
+<div class="quiz__top">
+  <button type="button" class="close-btn" aria-label="Encerrar exercício e voltar ao início" (click)="quit.emit()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+      aria-hidden="true">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </button>
+  <div class="progress" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100"
+    [attr.aria-valuenow]="progress()">
+    <div class="progress__bar" [style.width.%]="progress()"></div>
+  </div>
+</div>
+<p class="quiz__counter">Pergunta {{ index() + 1 }} de {{ total() }}</p>

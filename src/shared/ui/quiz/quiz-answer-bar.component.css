@@ -1,0 +1,58 @@
+:host {
+  display: contents;
+}
+
+.answer-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-border);
+  background: var(--bg-base);
+}
+
+.answer-bar__text {
+  min-height: 1.4rem;
+  /* reserva a linha para o botão não pular quando o texto aparece */
+  margin: 0;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+.answer-bar .btn {
+  width: 100%;
+  padding: 0.85rem 1.4rem;
+}
+
+.answer-bar--correct {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 14%, var(--bg-base));
+}
+
+.answer-bar--wrong {
+  border-color: var(--color-danger);
+  background: color-mix(in srgb, var(--color-danger) 14%, var(--bg-base));
+}
+
+.answer-bar--correct .answer-bar__text {
+  color: var(--color-success);
+}
+
+.answer-bar--wrong .answer-bar__text {
+  color: var(--color-danger);
+}
+
+/* Mobile: "Continuar" fixo na base da tela. */
+@media screen and (max-width: 699px) {
+  .answer-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+    border-width: 1px 0 0;
+  }
+}

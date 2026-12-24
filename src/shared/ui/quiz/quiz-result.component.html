@@ -1,0 +1,37 @@
+<section class="quiz quiz--result" [attr.aria-labelledby]="titleId()">
+  <h3 [id]="titleId()" class="quiz__heading" appSectionTitle>Sessão concluída!</h3>
+  @if (isRecord()) {
+  <img class="quiz__mascot" src="assets/images/plick/plick-cool-trophy.svg" width="711" height="589" alt="">
+  } @else {
+  <img class="quiz__mascot" src="assets/images/plick/plick-celebrating.svg" width="776" height="538" alt="">
+  }
+
+  <ng-content select="[quizResultBadge]" />
+
+  <div class="stats">
+    <div class="stat" [class.stat--gold]="perfect()">
+      <span class="stat__value">{{ correctCount() }}<span class="stat__total">/{{ total() }}</span></span>
+      <span class="stat__label">acertos</span>
+    </div>
+    <div class="stat" [class.stat--gold]="isRecord()">
+      <span class="stat__value">{{ formatSeconds(averageSeconds()) }}<span class="stat__total"> s</span></span>
+      <span class="stat__label">tempo médio de resposta</span>
+    </div>
+  </div>
+
+  <ng-content select="[quizResultNote]" />
+
+  @if (mistakeCount()) {
+  <h4 class="quiz__subheading">Para revisar</h4>
+  <ul class="mistakes">
+    <ng-content select="[quizMistake]" />
+  </ul>
+  } @else {
+  <p class="quiz__hint quiz__hint--success">Nenhum erro. Ótimo trabalho!</p>
+  }
+
+  <div class="actions">
+    <button type="button" class="btn btn--primary" (click)="restart.emit()">Treinar de novo</button>
+    <button type="button" class="btn" (click)="quit.emit()">Voltar ao início</button>
+  </div>
+</section>

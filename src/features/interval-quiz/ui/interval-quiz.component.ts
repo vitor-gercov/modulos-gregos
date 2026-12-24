@@ -2,8 +2,10 @@ import { Component, OnDestroy, computed, effect, inject, output, signal } from '
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { QuizSession } from 'shared/lib/quiz-session';
 import { IconComponent } from 'shared/ui/icon/icon.component';
+import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
+import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
+import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
 import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
-import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { IntervalAnswer, IntervalOption, IntervalQuestion } from '../model/interval-quiz.model';
 import { IntervalAudioService } from '../model/interval-audio.service';
 import { IntervalQuizRecordService, IntervalRecordOutcome } from '../model/interval-quiz-record.service';
@@ -14,9 +16,9 @@ export type IntervalQuizPhase = 'setup' | 'playing' | 'result';
 
 @Component({
   selector: 'app-interval-quiz',
-  imports: [IconComponent, RecordBadgeComponent, SectionTitleDirective],
+  imports: [IconComponent, RecordBadgeComponent, QuizTopComponent, QuizAnswerBarComponent, QuizResultComponent],
   templateUrl: './interval-quiz.component.html',
-  styleUrl: './interval-quiz.component.css'
+  styleUrls: ['../../../shared/ui/quiz/quiz.css', './interval-quiz.component.css']
 })
 export class IntervalQuizComponent implements OnDestroy {
   private readonly quiz = inject(IntervalQuizService);
