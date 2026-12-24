@@ -94,7 +94,7 @@ src/
 │   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 20–24 e saltos de quarta/quinta das aulas 18–19)
 │   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)
 │   │   ├── ui/chord-notes/                #   fileira de notas de um acorde/escala com o grau em cima (`notes`, `labels`, `accent`); usada nas aulas 16–17
-│   │   ├── ui/caged-triads-section/       #   cheat sheet: tônica, terça e quinta dos acordes do CAGED (aula "Como se monta um acorde" e material de apoio de "Intervalos nos acordes")
+│   │   ├── ui/caged-triads-section/       #   cheat sheet: tônica, terça e quinta dos acordes maiores e menores de C a B, sem tônicas com acidente (aula "Como se monta um acorde" e material de apoio de "Intervalos nos acordes")
 │   │   ├── ui/open-chord-shapes-section/   #   seletor dos oito shapes abertos com notas e graus no braço (aula "Sistema CAGED" e cheat sheet de "Intervalos nos acordes")
 │   │   ├── ui/chord-degrees-practice-section/ # roteiro para achar tônica, quinta e terça (aula "Sistema CAGED" e "Como treinar" de "Intervalos nos acordes")
 │   │   ├── ui/chord-shape-board/          #   shape de acorde com notas clicáveis (marcar, correção, graus); usado pelo quiz "Intervalos nos acordes"
