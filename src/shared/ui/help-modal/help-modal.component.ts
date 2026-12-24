@@ -15,8 +15,8 @@ export class HelpModalComponent {
   subtitle = input<string>('');
   /** Mantém o texto do botão visível também no mobile (útil quando há mais de um botão de ajuda lado a lado). */
   alwaysShowLabel = input(false);
-  /** Ícone do botão: "?" (ajuda, padrão) ou engrenagem (configurações). */
-  triggerIcon = input<'help' | 'settings'>('help');
+  /** Ícone do botão: "?" (ajuda, padrão), engrenagem (configurações) ou nenhum (botões de "Material de apoio"). */
+  triggerIcon = input<'help' | 'settings' | 'none'>('help');
   /** Botão circular só com o ícone; o texto de `label` vira apenas o rótulo acessível (use `ariaLabel`). */
   iconOnly = input(false);
   /** Rota da aula relacionada: mostra o link "Ver aula completa" no rodapé (e fecha o modal ao seguir). */
