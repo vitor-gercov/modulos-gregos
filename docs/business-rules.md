@@ -26,7 +26,9 @@ sources:
   - src/features/beginner-lessons/model/lessons.service.ts
   - src/entities/theory/lib/fretboard-shortcuts.service.ts
   - src/app/app.routes.ts
-last_verified: 2026-12-21
+  - src/features/chord-quiz/model/chord-quiz.service.ts
+  - src/features/chord-quiz/model/chord-quiz-setup.service.ts
+last_verified: 2026-12-24
 ---
 
 # Regras de negócio
@@ -96,6 +98,15 @@ Detalhes de UX e roteiro em [notas-no-braco.md](notas-no-braco.md). Regras em `N
 - **RN-QZ-14** — **Configuração do quiz em modal.** As cordas e as casas (RN-QZ-02, RN-QZ-04, RN-QZ-10) são escolhidas no `NoteQuizSettingsModalComponent` (`features/note-quiz/ui/note-quiz-settings-modal`), aberto por um botão circular só com ícone de **engrenagem** (aria-label "Configurar o exercício") no **canto superior direito do cabeçalho** (os botões das cordas aparecem na ordem 6ª → 1ª) da página, visível só na fase `setup` (RN-QZ-11). A tela inicial do quiz só tem o botão "Começar" (sem resumo nem texto explicando a engrenagem); sem ao menos uma corda e uma casa, "Começar" fica desabilitado com aviso (no modal e na tela). **Easter egg:** quando o usuário deixa todas as cordas em uso e todas as casas marcadas (com os dois tipos de pergunta marcados, RN-QZ-15), o modal exibe, no fim, o cartão dourado "Easter egg encontrado!" (recordes desbloqueados), com animação (desligada em `prefers-reduced-motion`); não há dica prévia de que isso existe. O modal usa `HelpModalComponent` com `triggerIcon="settings"` e `[iconOnly]="true"` (mesmo scroll lock e fechamento dos demais modais).
 - **RN-QZ-15** — **Tipos de pergunta** (`QuizQuestionKind`, `NoteQuizService.questionKinds`), selecionáveis no modal de configurações (RN-QZ-14) como cordas e casas: botões "Descobrir a nota" (`note`, padrão) e "Descobrir a posição" (`position`), com "Selecionar todas"/"Limpar" (RN-QZ-10) e sem poder começar com nenhum marcado (`canStart`, aviso "Selecione ao menos um tipo de pergunta."). A escolha persiste em `kinds` (RN-QZ-09). Com os dois marcados, o tipo de cada pergunta é sorteado. Cada `QuizQuestion` tem `kind`. `note`: mostra corda + casa e pede a nota (RN-QZ-05/12). `position`: o enunciado é "Onde fica a nota X na corda N?" (X como nas opções, ex.: `C#/Db`) e a resposta é **escolher uma casa da corda** (0–12; não há os 12 botões de nota). A partir de 700 px, toca-se no `FretboardPositionComponent` (`pickable`, só a corda da pergunta tem casas tocáveis). **Abaixo de 700 px** (as casas do braço ficavam estreitas demais), o braço dá lugar ao Plick com a interrogação (`plick-thinking.svg`) e a 13 botões em 5 colunas (casas 0 a 12, a 0 marcada como "solta", sempre nessa ordem, também para canhotos), que ficam verdes/vermelho/esmaecidos após a resposta. **Qualquer casa em que a nota soe acerta** (a corda solta e a casa 12 são a mesma nota; `NoteQuizService.fretsOfNote`). As casas escolhidas na configuração definem **quais notas são perguntadas** (a nota de cada casa escolhida, por corda); o toque pode cair em qualquer casa. Não repete a mesma corda + nota na sessão (em `note`, continua a mesma corda + casa, RN-QZ-04); o total é limitado pelas combinações possíveis. Ao responder, o braço (ou os botões, no mobile) revela as casas certas em verde e, se errou, a casa escolhida em vermelho; o feedback diz "A nota X fica na casa N" (ou "casas 0 e 12") e o resultado lista o erro como "Nota X na corda N: casa …". Tempo e acerto seguem RN-QZ-06. **Recordes (RN-QZ-13) só valem com os dois tipos marcados** ("tudo habilitado": todas as cordas, todas as casas e os dois tipos); com só um tipo não há registro nem selo.
 - **RN-QZ-16** — **Esconder o braço** (`NoteQuizSetupService.hideNeck`, padrão desligado): botão no grupo "Braço" do modal de configurações (RN-QZ-14), persistido em `hideNeck` (RN-QZ-09). Ligado, as perguntas do tipo `note` mostram só o enunciado e o Plick pensando (`plick-thinking.svg`) no lugar do `FretboardPositionComponent`, também depois de responder. Perguntas do tipo `position` não mudam com essa opção (no desktop o braço é onde se responde; no mobile já são botões, RN-QZ-15). Não interfere nos recordes (RN-QZ-13).
+
+## Quiz "Intervalos nos acordes" (RN-ACD)
+
+Em construção ([plano](plano-intervalos-nos-acordes.md)): as regras já existem em `features/chord-quiz/model`, ainda sem tela.
+
+- **RN-ACD-01** — Acordes: os 12 maiores (C, Db, D, Eb, E, F, F#, G, Ab, A, Bb, B) e os 12 menores (Cm, C#m, Dm, Ebm, Em, Fm, F#m, Gm, G#m, Am, Bbm, Bm), tocados nas cinco formas CAGED (RN-LES-15). Graus perguntados: tônica, terça (`3M` no maior, `3m` no menor) e quinta.
+- **RN-ACD-02** — Sessão de **10 perguntas**, sorteadas entre as combinações de acorde, forma e grau escolhidos. Uma combinação só se repete depois que todas já saíram.
+- **RN-ACD-03** — A resposta é o conjunto de cordas marcadas. Só é certa com **todas** as notas do grau marcadas e nenhuma outra; a correção separa acertos, erros e as que faltaram.
+- **RN-ACD-04** — Escolhas salvas em `localStorage`, chave `chord-quiz-setup`, JSON `{ quality: 'major' | 'minor' | 'both', pitches: number[], degrees: string[], shapes: string[], showFretNumbers: boolean }`. Padrão: maiores; C, D, E, G e A; só tônica; formas A e E; casas numeradas. Sem ao menos um acorde, um grau e uma forma, não dá para começar.
 
 ## Treino de ouvido (RN-EAR)
 

@@ -25,7 +25,7 @@ app  →  pages  →  widgets  →  features  →  entities  →  shared
 | app | `src/app/` | Bootstrap, rotas, config, layout raiz | `app.routes.ts`, `app.config.ts`, `page-title.strategy.ts`, `layouts/tools-layout.component.ts` |
 | pages | `src/pages/` | Uma página por rota; só compõe | `home`, `shapes`, `metronome`, `fretboard-notes`, `beginners` (Leituras), `lesson`, `not-found` (404) |
 | widgets | `src/widgets/` | Blocos de UI grandes presentes em várias páginas | `header`, `footer-nav`, `update-banner` |
-| features | `src/features/` | Uma capacidade de usuário (UI + lógica) | `tone-and-scale`, `scale-notes`, `preferences`, `note-quiz`, `interval-quiz`, `metronome`, `beginner-lessons` |
+| features | `src/features/` | Uma capacidade de usuário (UI + lógica) | `tone-and-scale`, `scale-notes`, `preferences`, `note-quiz`, `interval-quiz`, `chord-quiz`, `metronome`, `beginner-lessons` |
 | entities | `src/entities/` | Conceitos de domínio (modelo + serviços + UI da entidade) | `scale`, `theory`, `instrument` |
 | shared | `src/shared/` | Reutilizável, sem conhecimento de negócio | `ui/`, `config/`, `types/`, `lib/` |
 
@@ -72,6 +72,7 @@ src/
 │   ├── preferences/ui/preferences-sidebar # <dialog> lateral: mão dominante, nº de cordas, tema e volume
 │   ├── note-quiz/{model,ui}/              # NoteQuizService (regras) + NoteQuizSetupService (cordas/casas salvas e lógica de seleção) + componente do quiz + `note-quiz-settings-modal` (engrenagem)
 │   ├── interval-quiz/{model,ui}/          # IntervalQuizService (sorteio e avaliação) + IntervalQuizSetupService (intervalos escolhidos, salvos) + IntervalQuizRecordService (recorde) + IntervalAudioService (monta o intervalo; toca pelo `GuitarPlayerService` de `shared/lib`) + componente do quiz (usa `QuizSession`) + `interval-quiz-settings-modal`
+│   ├── chord-quiz/model/                  # "Intervalos nos acordes" (em construção, ainda sem tela): ChordQuizService (acordes, sorteio e correção) + ChordQuizSetupService (escolhas salvas) + spec
 │   ├── metronome/{model,ui}/              # MetronomeService (Web Audio) + componente
 │   └── beginner-lessons/                  # model/lessons.service.ts (catálogo e categorias), model/lesson.model.ts, ui/lesson-categories (cards de categoria), ui/lesson-trail (aulas de uma categoria), ui/sections/
 ├── entities/

@@ -26,7 +26,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 | # | Passo | Arquivos principais | Situação |
 |---|---|---|---|
 | 1 | Formas CAGED em qualquer tom, maiores e menores | `entities/theory/{lib/caged.service,model/caged.model}.ts` | ✅ aprovado |
-| 2 | Regras do quiz (sorteio, correção, escolhas salvas) | `features/chord-quiz/model/` | ⬜ |
+| 2 | Regras do quiz (sorteio, correção, escolhas salvas) | `features/chord-quiz/model/` | ✅ aprovado |
 | 3 | Som do acorde | `shared/lib` (player do P5) | ⬜ |
 | 4 | Diagrama clicável | `entities/theory/ui/chord-shape-board/`, `shared/ui/neck/neck-notes.css`, `tokens.css` | ⬜ |
 | 5 | Tela do quiz e modal de configurações | `features/chord-quiz/ui/` | ⬜ |
