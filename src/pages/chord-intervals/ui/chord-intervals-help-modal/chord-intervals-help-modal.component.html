@@ -1,0 +1,22 @@
+<app-help-modal
+    label="Como treinar"
+    [alwaysShowLabel]="true"
+    ariaLabel="Como treinar os intervalos nos acordes"
+    title="Intervalos nos acordes"
+    subtitle="Ache a tônica, a terça e a quinta em cada shape"
+    [lessonPath]="lessonPath">
+    <section class="modal-intro-section">
+        <p class="modal-intro">
+            Cada pergunta mostra o desenho de um acorde e pede um grau. Toque em
+            <strong class="text--accent">todas</strong> as bolinhas desse grau e em
+            <strong class="text--accent">Conferir</strong>. Depois da resposta você pode ouvir o acorde e ver o grau de
+            cada nota. São 10 perguntas.
+        </p>
+        <p class="modal-intro">
+            Na <strong class="text--accent">engrenagem</strong> você escolhe os acordes, os graus e as formas; as
+            escolhas ficam salvas. Vale deixar o <strong class="text--accent">número das casas</strong> ligado no começo.
+        </p>
+    </section>
+    <app-chord-degrees-practice-section />
+    <app-major-minor-section />
+</app-help-modal>

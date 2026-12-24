@@ -6,6 +6,7 @@ import {
   ChordBuildingSectionComponent,
   ChordProgressionsSectionComponent,
   CagedTriadsSectionComponent,
+  ChordDegreesPracticeSectionComponent,
   OpenChordShapesSectionComponent,
   ChordTypesSectionComponent,
   CycleFretboardSectionComponent,
@@ -368,7 +369,10 @@ export class LessonsService {
       intro:
         'Com os atalhos você acha qualquer nota. O CAGED vai além: organiza o braço em cinco posições encadeadas, ' +
         'nascidas dos acordes C, A, G, E e D. Veja como funciona e por que vale a pena estudá-lo.',
-      sections: [CagedSystemSectionComponent, OpenChordShapesSectionComponent, CagedBenefitsSectionComponent]
+      sections: [
+        CagedSystemSectionComponent, OpenChordShapesSectionComponent, ChordDegreesPracticeSectionComponent,
+        CagedBenefitsSectionComponent
+      ]
     }
   ];
 
