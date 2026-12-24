@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { INTERVALS_LIST } from 'entities/theory/model/intervals.const';
+import { drawInRounds, summarizeAnswers } from 'shared/lib/quiz-draw';
 import { IntervalAnswer, IntervalOption, IntervalQuestion, IntervalSummary } from './interval-quiz.model';
 
 /**
@@ -39,19 +40,9 @@ export class IntervalQuizService {
     random: () => number = Math.random,
     varyRoot = true
   ): IntervalQuestion[] {
-    if (!intervals.length) return [];
-    const picked: IntervalOption[] = [];
-    while (picked.length < total) {
-      const round = this.shuffled(intervals, random);
-      const last = picked.at(-1);
-      if (round.length > 1 && round[0] === last) {
-        const swap = 1 + Math.floor(random() * (round.length - 1));
-        [round[0], round[swap]] = [round[swap], round[0]];
-      }
-      picked.push(...round);
-    }
+    const picked = drawInRounds(intervals, total, random);
     const span = this.highestRootMidi - this.lowestRootMidi + 1;
-    return picked.slice(0, total).map(interval => ({
+    return picked.map(interval => ({
       interval,
       rootMidi: varyRoot ? this.lowestRootMidi + Math.floor(random() * span) : this.fixedRootMidi
     }));
@@ -62,25 +53,11 @@ export class IntervalQuizService {
   }
 
   summarize(answers: readonly IntervalAnswer[]): IntervalSummary {
-    const totalSeconds = answers.reduce((sum, answer) => sum + answer.seconds, 0);
-    return {
-      correctCount: answers.filter(answer => answer.correct).length,
-      averageSeconds: answers.length ? totalSeconds / answers.length : 0,
-      mistakes: answers.filter(answer => !answer.correct)
-    };
+    return summarizeAnswers(answers);
   }
 
   /** "Terça maior (3M)". */
   label(interval: IntervalOption): string {
     return `${interval.name} (${interval.symbol})`;
-  }
-
-  private shuffled<T>(list: readonly T[], random: () => number): T[] {
-    const copy = [...list];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
   }
 }

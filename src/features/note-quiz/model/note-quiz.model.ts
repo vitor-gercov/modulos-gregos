@@ -1,3 +1,4 @@
+import type { SessionSummary } from 'shared/lib/quiz-draw';
 import { Note } from 'entities/theory/model/fretboard.const';
 
 /**
@@ -41,9 +42,4 @@ export interface NoteOption {
   abc: string;
 }
 
-export interface QuizSummary {
-  correctCount: number;
-  /** Tempo médio de resposta, em segundos; 0 quando não há respostas. */
-  averageSeconds: number;
-  mistakes: QuizAnswer[];
-}
+export type QuizSummary = SessionSummary<QuizAnswer>;

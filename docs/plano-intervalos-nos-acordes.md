@@ -16,7 +16,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 | # | Passo | Situação |
 |---|---|---|
 | P1 | Testes do comportamento atual dos quizzes de notas e intervalos | ✅ aguardando revisão |
-| P2 | Sorteio e resumo de sessão em `shared/lib` | ⬜ |
+| P2 | Sorteio e resumo de sessão em `shared/lib` | ✅ aguardando revisão |
 | P3 | Estado da sessão (`QuizSession`) em `shared/lib` | ⬜ |
 | P4 | Progresso, barra de resposta e resultado em `shared/ui/quiz` | ⬜ |
 | P5 | Player de guitarra em `shared/lib`, usado pelo treino de ouvido | ⬜ |

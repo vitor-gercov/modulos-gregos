@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { ALL_NOTES, GUITAR_STRINGS, Note } from 'entities/theory/model/fretboard.const';
+import { shuffled, summarizeAnswers } from 'shared/lib/quiz-draw';
 import { NoteOption, QuizAnswer, QuizQuestion, QuizQuestionKind, QuizString, QuizSummary } from './note-quiz.model';
 
 /**
@@ -89,11 +90,7 @@ export class NoteQuizService {
         if (!pool.has(key)) pool.set(key, { kind, string, fret, answer });
       }
     }
-    const candidates = [...pool.values()];
-    for (let i = candidates.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-    }
+    const candidates = shuffled([...pool.values()]);
     return candidates.slice(0, Math.min(total, candidates.length));
   }
 
@@ -108,11 +105,6 @@ export class NoteQuizService {
   }
 
   summarize(answers: readonly QuizAnswer[]): QuizSummary {
-    const totalSeconds = answers.reduce((sum, answer) => sum + answer.seconds, 0);
-    return {
-      correctCount: answers.filter(answer => answer.correct).length,
-      averageSeconds: answers.length ? totalSeconds / answers.length : 0,
-      mistakes: answers.filter(answer => !answer.correct)
-    };
+    return summarizeAnswers(answers);
   }
 }
