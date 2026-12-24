@@ -7,41 +7,18 @@ last_verified: 2026-12-24
 
 # Ideias de exercícios novos
 
-Status: só "Intervalos nos acordes" tem desenho aprovado e está **em implementação** ([plano](plano-intervalos-nos-acordes.md)); confirmar prioridade com o dono antes de implementar o resto.
+Status: "Intervalos nos acordes" está **implementado** ([plano](plano-intervalos-nos-acordes.md), regras em RN-ACD). Os demais são só ideias; confirmar prioridade com o dono antes de implementar o resto.
 
 ## Ponto de partida
 
 - O site já tem o quiz "Notas no braço", o mini-quiz das aulas, o Treino de ouvido (intervalos ascendentes) e aulas de acordes, ciclos e CAGED.
 - Possível reaproveitamento: `NoteQuizService`, `FretboardPositionComponent` (modo `pickable`, hoje com as casas de uma corda), `app-shape`, `CycleService`, `cycle-diagram`, `ChordService`, `CagedService`, `guitar-synth`, jingles e recordes.
 
-## Intervalos nos acordes (desenho aprovado em 2026-12-24)
+## Intervalos nos acordes (implementado)
 
-Descrição sugerida: "Ache a tônica, a terça e a quinta em acordes maiores e menores."
+Rota `/intervalos-nos-acordes`. O comportamento está em [business-rules.md](business-rules.md) (RN-ACD-01 a 08); os passos, no [plano](plano-intervalos-nos-acordes.md).
 
-Aparece um shape CAGED de acorde maior ou menor, com as bolinhas sem rótulo. Pergunta: "Onde estão as tônicas?" (ou terças, ou quintas). A pessoa marca **todas** e toca em "Conferir".
-
-**Decidido pelo dono:** escolher tipo de acorde, acordes e graus perguntados; usar apenas as formas CAGED; depois da resposta, tocar o acorde e mostrar os graus em cores diferentes.
-
-| Opção | Escolhas | Padrão sugerido |
-|---|---|---|
-| Tipo de acorde | Maiores, menores, todos | Maiores |
-| Acordes | Os 12, um a um, com "Selecionar todos" | C |
-| Graus perguntados | Tônica, terça, quinta | Tônica |
-| Formas CAGED | C, A, G, E, D | E e A |
-| Modo | Marcar no shape; inverso ("que grau é este?") | Marcar no shape |
-| Número das casas | Mostrar ou esconder | Mostrar |
-
-Sugestões ainda não confirmadas (além dos padrões acima):
-
-- Mostrar primeiro a correção (verde = acertou, vermelho = errou, amarelo = faltou) e só então as cores dos graus, para não confundir.
-- Seguir o padrão dos quizzes: engrenagem com modal, 10 perguntas, escolhas no `localStorage`. Recorde fica de fora até o dono reformular os recordes.
-- Repetir os erros ao final; cronômetro opcional.
-
-Regras e pendências:
-
-- Acorde maior = T, 3M, 5J; menor = T, 3m, 5J. Só perguntar graus que existem no acorde.
-- Exemplo: G maior na forma de E tem tônicas na 6ª corda casa 3, 4ª casa 5 e 1ª casa 3.
-- `CagedService` (RN-LES-15) tem as cinco formas maiores, escritas em C. `forms(tom, qualidade)` já transpõe e cria as menores; As regras do quiz estão em `features/chord-quiz/model` (RN-ACD); o som do acorde também (RN-ACD-05); o diagrama clicável também (RN-ACD-06); a tela também (RN-ACD-07 e 08); a página e a rota também (`/intervalos-nos-acordes`); falta a revisão final (passo 7).
+Extensões ainda não implementadas: modo inverso ("que grau é este?"), repetir os erros ao final, cronômetro. Recorde fica de fora até o dono reformular os recordes.
 
 ## "Cadê a terça?" (favorita, proposta a validar)
 

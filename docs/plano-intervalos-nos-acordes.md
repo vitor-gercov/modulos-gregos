@@ -15,11 +15,11 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 
 | # | Passo | Situação |
 |---|---|---|
-| P1 | Testes do comportamento atual dos quizzes de notas e intervalos | ✅ aguardando revisão |
-| P2 | Sorteio e resumo de sessão em `shared/lib` | ✅ aguardando revisão |
-| P3 | Estado da sessão (`QuizSession`) em `shared/lib` | ✅ aguardando revisão |
-| P4 | Progresso, barra de resposta e resultado em `shared/ui/quiz` | ✅ aguardando revisão |
-| P5 | Player de guitarra em `shared/lib`, usado pelo treino de ouvido | ✅ aguardando revisão |
+| P1 | Testes do comportamento atual dos quizzes de notas e intervalos | ✅ commitado |
+| P2 | Sorteio e resumo de sessão em `shared/lib` | ✅ commitado |
+| P3 | Estado da sessão (`QuizSession`) em `shared/lib` | ✅ commitado |
+| P4 | Progresso, barra de resposta e resultado em `shared/ui/quiz` | ✅ commitado |
+| P5 | Player de guitarra em `shared/lib`, usado pelo treino de ouvido | ✅ commitado |
 
 ## Exercício
 
@@ -31,7 +31,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 | 4 | Diagrama clicável | `entities/theory/ui/chord-shape-board/`, `shared/ui/neck/neck-notes.css`, `tokens.css` | ✅ aprovado |
 | 5 | Tela do quiz e modal de configurações | `features/chord-quiz/ui/`, `shared/ui/quiz/` | ✅ aprovado |
 | 6 | Página, rota e navegação | `pages/chord-intervals/`, `app.routes.ts`, `sections.const.ts` | ✅ aprovado |
-| 7 | Revisão final da documentação e conferência em celular e desktop | `docs/`, `AGENTS.md`, `README.md` | ⬜ |
+| 7 | Revisão final da documentação e conferência em celular e desktop | `docs/`, `AGENTS.md`, `README.md` | ✅ aprovado |
 
 ## Depois
 
@@ -39,7 +39,7 @@ Situação: ✅ feito, aguardando revisão ou aprovado · ⬜ não começado.
 - Repetir os erros, modo inverso e cronômetro.
 - **Recordes:** fora deste plano. O dono vai reformular os recordes depois; não unificar os atuais nem criar recorde no exercício novo.
 
-## A confirmar nos passos 2 a 6
+## Decisões adotadas nos passos 2 a 6
 
 - Padrão de acordes C, G, D, A e E (só C gera 2 perguntas diferentes com as formas E e A).
 - Sempre 6 cordas neste exercício; só o modo canhoto é respeitado.

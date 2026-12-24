@@ -94,7 +94,7 @@ src/
 │   │   ├── ui/fretboard-highlight/        #   diagrama estático do braço com posições destacadas e linhas tracejadas entre elas (aulas 20–24 e saltos de quarta/quinta das aulas 18–19)
 │   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)
 │   │   ├── ui/chord-notes/                #   fileira de notas de um acorde/escala com o grau em cima (`notes`, `labels`, `accent`); usada nas aulas 16–17
-│   │   ├── ui/chord-shape-board/          #   shape de acorde com notas clicáveis (marcar, correção, graus); será usado pelo quiz "Intervalos nos acordes"
+│   │   ├── ui/chord-shape-board/          #   shape de acorde com notas clicáveis (marcar, correção, graus); usado pelo quiz "Intervalos nos acordes"
 │   │   └── ui/*-section/                  #   28 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
