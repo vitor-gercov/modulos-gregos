@@ -102,7 +102,7 @@ src/
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)
 └── shared/
     ├── ui/{card,nav-card,accordion,help-modal,help-modal-link,section-title,hand-toggle,icon,speech-bubble}
-    ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result, quiz.css (base comum), quiz-page.css (layout das três páginas de quiz) e quiz-settings.css (base dos modais de configuração)
+    ├── ui/quiz/                          # peças das telas de quiz: quiz-top (encerrar + progresso), quiz-answer-bar, quiz-result, xp-progress (nível e XP no resultado), quiz.css (base comum), quiz-page.css (layout das três páginas de quiz) e quiz-settings.css (base dos modais de configuração)
     ├── ui/neck/{neck-grid,neck-grid-labeled,neck-notes,neck-svg}.css   # CSS compartilhado do braço (carregado via `styleUrls`, ver conventions)
     ├── config/lessons.const.ts
     ├── config/sections.const.ts          # SECTIONS: seções do site (header, barra inferior, Home) e títulos de rota

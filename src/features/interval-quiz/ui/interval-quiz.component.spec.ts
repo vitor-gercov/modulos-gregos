@@ -55,6 +55,8 @@ describe('IntervalQuizComponent', () => {
     const right = feedback.playCorrect.calls.count();
     expect(right + feedback.playWrong.calls.count()).toBe(10);
     expect(text('.stat__value')).toBe(`${right}/10`);
+    expect(text('.xp__gained')).toBe(`+${right} XP`);
+    expect(text('.xp__count')).toBe(`${right} / 100 XP`);
     expect(element.querySelectorAll('.mistakes__item').length).toBe(10 - right);
   });
 

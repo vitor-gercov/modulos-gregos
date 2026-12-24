@@ -68,6 +68,8 @@ describe('ChordQuizComponent', () => {
       click(barButton());
     }
     expect(text()).toContain('9/10');
+    expect(text()).toContain('+9 XP');
+    expect(text()).toContain('9 / 100 XP');
     expect(text()).toContain('Tônicas de C, forma de E Faltaram 2.');
     click(all('.actions .btn')[1]);
     expect(el('.quiz--setup')).not.toBeNull();

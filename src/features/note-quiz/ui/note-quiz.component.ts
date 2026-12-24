@@ -3,6 +3,7 @@ import { Note } from 'entities/theory/model/fretboard.const';
 import { FretboardPositionComponent, FretboardPositionMark } from 'entities/theory/ui';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { QuizSession } from 'shared/lib/quiz-session';
+import { XpService } from 'shared/lib/xp.service';
 import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
 import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
 import { QuizTopComponent } from 'shared/ui/quiz/quiz-top.component';
@@ -21,6 +22,7 @@ export type QuizPhase = 'setup' | 'playing' | 'result';
 export class NoteQuizComponent {
   private readonly quiz = inject(NoteQuizService);
   private readonly feedback = inject(FeedbackSoundService);
+  private readonly xp = inject(XpService);
   private readonly setup = inject(NoteQuizSetupService);
 
   protected readonly options = this.quiz.noteOptions;
@@ -86,7 +88,7 @@ export class NoteQuizComponent {
     if (this.session.answered()) return;
     const result = this.quiz.evaluate(this.session.current(), note);
     this.session.answer(result);
-    this.playFeedback(result.correct);
+    this.reward(result.correct);
   }
 
   /** Toque numa casa da corda da pergunta (tipo `position`). */
@@ -94,13 +96,17 @@ export class NoteQuizComponent {
     if (this.session.answered() || !this.isPosition()) return;
     const result = this.quiz.evaluatePosition(this.session.current(), fret);
     this.session.answer(result);
-    this.playFeedback(result.correct);
+    this.reward(result.correct);
   }
 
-  /** Jingle de guitarra do acerto ou do erro (vem de um clique, então o navegador libera o áudio). */
-  private playFeedback(correct: boolean): void {
-    if (correct) this.feedback.playCorrect();
-    else this.feedback.playWrong();
+  /** Soma o XP do acerto e toca o jingle (vem de um clique, então o navegador libera o áudio). */
+  private reward(correct: boolean): void {
+    if (correct) {
+      this.xp.addCorrectAnswer();
+      this.feedback.playCorrect();
+    } else {
+      this.feedback.playWrong();
+    }
   }
 
   protected next(): void {

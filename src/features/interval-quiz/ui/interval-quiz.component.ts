@@ -1,6 +1,7 @@
 import { Component, OnDestroy, computed, effect, inject, output, signal } from '@angular/core';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { QuizSession } from 'shared/lib/quiz-session';
+import { XpService } from 'shared/lib/xp.service';
 import { IconComponent } from 'shared/ui/icon/icon.component';
 import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
 import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
@@ -22,6 +23,7 @@ export class IntervalQuizComponent implements OnDestroy {
   private readonly quiz = inject(IntervalQuizService);
   private readonly audio = inject(IntervalAudioService);
   private readonly feedback = inject(FeedbackSoundService);
+  private readonly xp = inject(XpService);
   private readonly setup = inject(IntervalQuizSetupService);
 
   protected readonly isPlayingSound = this.audio.isPlaying;
@@ -65,8 +67,12 @@ export class IntervalQuizComponent implements OnDestroy {
     const result = this.quiz.evaluate(this.session.current(), option);
     this.session.answer(result);
     this.audio.stop();
-    if (result.correct) this.feedback.playCorrect();
-    else this.feedback.playWrong();
+    if (result.correct) {
+      this.xp.addCorrectAnswer();
+      this.feedback.playCorrect();
+    } else {
+      this.feedback.playWrong();
+    }
   }
 
   protected next(): void {

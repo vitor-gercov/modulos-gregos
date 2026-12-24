@@ -2,6 +2,7 @@ import { Component, OnDestroy, computed, effect, inject, output, signal } from '
 import { ChordShapeBoardComponent } from 'entities/theory/ui/chord-shape-board/chord-shape-board.component';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
 import { QuizSession } from 'shared/lib/quiz-session';
+import { XpService } from 'shared/lib/xp.service';
 import { IconComponent } from 'shared/ui/icon/icon.component';
 import { QuizAnswerBarComponent } from 'shared/ui/quiz/quiz-answer-bar.component';
 import { QuizResultComponent } from 'shared/ui/quiz/quiz-result.component';
@@ -34,6 +35,7 @@ export class ChordQuizComponent implements OnDestroy {
   private readonly quiz = inject(ChordQuizService);
   private readonly audio = inject(ChordAudioService);
   private readonly feedback = inject(FeedbackSoundService);
+  private readonly xp = inject(XpService);
   private readonly setup = inject(ChordQuizSetupService);
 
   protected readonly isPlayingSound = this.audio.isPlaying;
@@ -76,8 +78,12 @@ export class ChordQuizComponent implements OnDestroy {
     const question = this.session.current();
     const result = this.quiz.evaluate(question, this.selected());
     this.session.answer(result);
-    if (result.correct) this.feedback.playCorrect();
-    else this.feedback.playWrong();
+    if (result.correct) {
+      this.xp.addCorrectAnswer();
+      this.feedback.playCorrect();
+    } else {
+      this.feedback.playWrong();
+    }
     this.audio.play(question.form, CHORD_DELAY_SECONDS);
   }
 

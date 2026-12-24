@@ -139,11 +139,12 @@ Regras em `FeedbackSoundService` (`shared/lib/feedback-sound.service.ts`), que t
 
 ## Níveis e XP (RN-XP)
 
-Regras em `shared/lib/xp.ts` e `XpService` (`shared/lib/xp.service.ts`). Os quizzes ainda não somam XP nem mostram o nível (passos em [plano-niveis-xp.md](plano-niveis-xp.md)).
+Regras em `shared/lib/xp.ts` e `XpService` (`shared/lib/xp.service.ts`). O aviso de subida de nível ainda não existe (ver [plano-niveis-xp.md](plano-niveis-xp.md)).
 
 - **RN-XP-01** — Cada acerto em quiz vale 1 XP. O XP só mostra progresso: não desbloqueia nada.
 - **RN-XP-02** — A pessoa começa no nível 1, com 0 XP. Os níveis 1 a 10 pedem 100 XP cada para passar, e o custo sobe 10 XP a cada 10 níveis (11 a 20: 110; 21 a 30: 120). Não há nível máximo.
 - **RN-XP-03** — Só o total de XP é salvo, em `localStorage`, chave `xp` (número inteiro ≥ 0; valor inválido é ignorado). O nível e o progresso são calculados.
+- **RN-XP-04** — Somam XP "Notas no braço", "Treino de ouvido" e "Intervalos nos acordes" (1 por pergunta certa); o mini-quiz das aulas não soma. O XP entra no momento da resposta, então sair no meio da sessão não o perde. O resultado mostra o nível atual, o XP ganho na sessão e a barra de progresso até o próximo nível (`app-xp-progress`, `shared/ui/quiz`).
 
 ## Metrônomo (RN-MET)
 
