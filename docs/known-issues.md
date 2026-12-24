@@ -26,7 +26,8 @@ Ao resolver um item, **remova-o daqui**. Ao descobrir um novo, adicione com o ar
 
 ## Testes
 
-- Só existem specs "should create" (boilerplate do CLI) e alguns `describe` estão desatualizados (`ModuloComponent` em `shape.component.spec.ts`, `ModulosGregosComponent` em `shapes.component.spec.ts`); `app.component.spec.ts` verifica título/"render title" do template original. Não há testes de transposição, CAGED nem metrônomo; do quiz só há o spec de `NoteQuizService` (sorteio de perguntas e avaliação por posição, escrito mas ainda não rodado no Karma).
+- **6 testes falham desde antes de dez/2026:** 5 specs "should create" do CLI (`app.component`, `header.component` e `shapes.component`: faltam providers de `ActivatedRoute`/`SwUpdate`, e os `describe` estão desatualizados) e, em `interval-quiz.service.spec.ts`, a contagem de cruzamentos por zero de `synthesizePluck` (o som foi mudado para guitarra elétrica e o teste não acompanhou).
+- Sem testes de transposição nem de metrônomo.
 
 ## Armadilhas de implementação
 
