@@ -2,6 +2,7 @@ import { Component, computed, effect, inject, output, signal } from '@angular/co
 import { Note } from 'entities/theory/model/fretboard.const';
 import { FretboardPositionComponent, FretboardPositionMark } from 'entities/theory/ui';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
+import { QuizSession } from 'shared/lib/quiz-session';
 import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { QuizAnswer, QuizQuestion } from '../model/note-quiz.model';
@@ -44,31 +45,26 @@ export class NoteQuizComponent {
   protected readonly hideNeck = this.setup.hideNeck;
 
   // ── Sessão ────────────────────────────────────────────────────
-  protected readonly questions = signal<QuizQuestion[]>([]);
-  protected readonly index = signal(0);
-  protected readonly answers = signal<QuizAnswer[]>([]);
-  /** Nota escolhida na pergunta atual; enquanto não nula, o feedback é exibido. */
-  protected readonly chosen = signal<Note | null>(null);
-  private shownAt = 0;
+  protected readonly session = new QuizSession<QuizQuestion, QuizAnswer>();
+  /** Nota escolhida na pergunta atual; enquanto nula, o feedback não é exibido. */
+  protected readonly chosen = computed<Note | null>(() => this.session.lastAnswer()?.chosen ?? null);
   /** Valor de `recordsEnabled` quando a sessão começou: só então o recorde conta e aparece. */
   private recordsOnSession = false;
 
-  protected readonly current = computed(() => this.questions()[this.index()]);
-  protected readonly lastAnswer = computed(() => (this.chosen() ? this.answers().at(-1) : undefined));
   /** Posição da corda da pergunta entre as cordas exibidas no braço de apoio. */
   protected readonly currentStringIndex = computed(() =>
-    this.availableStrings().findIndex(s => s.id === this.current().string.id)
+    this.availableStrings().findIndex(s => s.id === this.session.current().string.id)
   );
   /** Perguntas "onde fica a nota?": a resposta é tocar numa casa do braço, não escolher uma nota (RN-QZ-15). */
-  protected readonly isPosition = computed(() => this.current().kind === 'position');
+  protected readonly isPosition = computed(() => this.session.current().kind === 'position');
   /** Casas da corda onde soa a nota pedida (só em `position`; 0 e 12 são a mesma nota). */
   protected readonly correctFrets = computed(() => {
-    const question = this.current();
+    const question = this.session.current();
     return question.kind === 'position' ? this.quiz.fretsOfNote(question.string, question.answer) : [];
   });
   /** Depois de responder, o braço revela as casas certas e, se errou, a casa tocada. */
   protected readonly marks = computed<FretboardPositionMark[]>(() => {
-    const last = this.lastAnswer();
+    const last = this.session.lastAnswer();
     if (!last || last.question.kind !== 'position') return [];
     const marks: FretboardPositionMark[] = this.correctFrets().map(fret => ({
       fret,
@@ -80,54 +76,33 @@ export class NoteQuizComponent {
     }
     return marks;
   });
-  protected readonly isLast = computed(() => this.index() === this.questions().length - 1);
-  protected readonly progress = computed(() => {
-    const total = this.questions().length;
-    if (!total) return 0;
-    return ((this.index() + (this.chosen() ? 1 : 0)) / total) * 100;
-  });
 
   // ── Resultado ─────────────────────────────────────────────────
   /** Como a sessão concluída se saiu frente ao recorde salvo; `null` fora da tela de resultado. */
   protected readonly record = signal<QuizRecordOutcome | null>(null);
-  private readonly summary = computed(() => this.quiz.summarize(this.answers()));
-  protected readonly correctCount = computed(() => this.summary().correctCount);
-  /** Gabaritou: todas as perguntas certas (a contagem de acertos ganha o estilo dourado). */
-  protected readonly perfect = computed(() => this.answers().length > 0 && this.correctCount() === this.answers().length);
-  protected readonly averageSeconds = computed(() => this.summary().averageSeconds);
-  protected readonly mistakes = computed(() => this.summary().mistakes);
 
   protected start(): void {
     if (!this.canStart()) return;
-    this.questions.set(
+    this.session.start(
       this.quiz.generateQuestions(this.chosenStrings(), this.chosenFrets(), this.quiz.questionsPerSession, this.setup.chosenKinds())
     );
-    this.index.set(0);
-    this.answers.set([]);
-    this.chosen.set(null);
     this.record.set(null);
     this.recordsOnSession = this.setup.recordsEnabled();
     this.phase.set('playing');
-    this.shownAt = performance.now();
   }
 
   protected answer(note: Note): void {
-    if (this.chosen()) return;
-    const seconds = (performance.now() - this.shownAt) / 1000;
-    const question = this.current();
-    const result = this.quiz.evaluate(question, note, seconds);
-    this.answers.update(list => [...list, result]);
-    this.chosen.set(note);
+    if (this.session.answered()) return;
+    const result = this.quiz.evaluate(this.session.current(), note, this.session.elapsedSeconds());
+    this.session.answer(result);
     this.playFeedback(result.correct);
   }
 
   /** Toque numa casa da corda da pergunta (tipo `position`). */
   protected pickFret(fret: number): void {
-    if (this.chosen() || !this.isPosition()) return;
-    const seconds = (performance.now() - this.shownAt) / 1000;
-    const result = this.quiz.evaluatePosition(this.current(), fret, seconds);
-    this.answers.update(list => [...list, result]);
-    this.chosen.set(result.chosen);
+    if (this.session.answered() || !this.isPosition()) return;
+    const result = this.quiz.evaluatePosition(this.session.current(), fret, this.session.elapsedSeconds());
+    this.session.answer(result);
     this.playFeedback(result.correct);
   }
 
@@ -138,16 +113,12 @@ export class NoteQuizComponent {
   }
 
   protected next(): void {
-    if (!this.chosen()) return;
-    if (this.isLast()) {
-      this.record.set(this.recordsOnSession ? this.records.submit(this.summary(), this.answers().length) : null);
-      this.phase.set('result');
-      this.feedback.playResult();
-      return;
-    }
-    this.index.update(i => i + 1);
-    this.chosen.set(null);
-    this.shownAt = performance.now();
+    if (!this.session.answered()) return;
+    if (this.session.advance()) return;
+    const session = this.session;
+    this.record.set(this.recordsOnSession ? this.records.submit(session.summary(), session.answers().length) : null);
+    this.phase.set('result');
+    this.feedback.playResult();
   }
 
   protected backToSetup(): void {
@@ -157,7 +128,7 @@ export class NoteQuizComponent {
   protected optionState(note: Note): 'correct' | 'wrong' | 'dimmed' | null {
     const chosen = this.chosen();
     if (!chosen) return null;
-    if (note === this.current().answer) return 'correct';
+    if (note === this.session.current().answer) return 'correct';
     return note === chosen ? 'wrong' : 'dimmed';
   }
 
@@ -165,7 +136,7 @@ export class NoteQuizComponent {
   protected fretState(fret: number): 'correct' | 'wrong' | 'dimmed' | null {
     if (!this.chosen()) return null;
     if (this.correctFrets().includes(fret)) return 'correct';
-    return fret === this.lastAnswer()?.chosenFret ? 'wrong' : 'dimmed';
+    return fret === this.session.lastAnswer()?.chosenFret ? 'wrong' : 'dimmed';
   }
 
   /** Converte 4ª em 4. */

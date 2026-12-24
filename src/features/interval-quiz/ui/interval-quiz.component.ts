@@ -1,5 +1,6 @@
 import { Component, OnDestroy, computed, effect, inject, output, signal } from '@angular/core';
 import { FeedbackSoundService } from 'shared/lib/feedback-sound.service';
+import { QuizSession } from 'shared/lib/quiz-session';
 import { IconComponent } from 'shared/ui/icon/icon.component';
 import { RecordBadgeComponent } from 'shared/ui/record-badge/record-badge.component';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
@@ -42,78 +43,53 @@ export class IntervalQuizComponent implements OnDestroy {
   // ── Sessão ────────────────────────────────────────────────────
   /** Intervalos oferecidos como resposta: os escolhidos quando a sessão começou. */
   protected readonly options = signal<IntervalOption[]>([]);
-  private shownAt = 0;
   /** Valor de `recordsEnabled` quando a sessão começou: só então o recorde conta e aparece. */
   private recordsOnSession = false;
-  protected readonly questions = signal<IntervalQuestion[]>([]);
-  protected readonly index = signal(0);
-  protected readonly answers = signal<IntervalAnswer[]>([]);
-  /** Intervalo escolhido na pergunta atual; enquanto não nulo, o feedback é exibido. */
-  protected readonly chosen = signal<IntervalOption | null>(null);
-
-  protected readonly current = computed(() => this.questions()[this.index()]);
-  protected readonly lastAnswer = computed(() => (this.chosen() ? this.answers().at(-1) : undefined));
-  protected readonly isLast = computed(() => this.index() === this.questions().length - 1);
-  protected readonly progress = computed(() => {
-    const count = this.questions().length;
-    if (!count) return 0;
-    return ((this.index() + (this.chosen() ? 1 : 0)) / count) * 100;
-  });
+  protected readonly session = new QuizSession<IntervalQuestion, IntervalAnswer>();
+  /** Intervalo escolhido na pergunta atual; enquanto nulo, o feedback não é exibido. */
+  protected readonly chosen = computed<IntervalOption | null>(() => this.session.lastAnswer()?.chosen ?? null);
 
   // ── Resultado ─────────────────────────────────────────────────
   /** Como a sessão concluída se saiu frente ao recorde salvo; `null` fora da tela de resultado. */
   protected readonly record = signal<IntervalRecordOutcome | null>(null);
-  private readonly summary = computed(() => this.quiz.summarize(this.answers()));
-  protected readonly correctCount = computed(() => this.summary().correctCount);
-  protected readonly perfect = computed(() => this.answers().length > 0 && this.correctCount() === this.answers().length);
-  protected readonly averageSeconds = computed(() => this.summary().averageSeconds);
-  protected readonly mistakes = computed(() => this.summary().mistakes);
 
   /** Começar e "Treinar de novo" vêm de um clique, então o navegador libera o áudio já na primeira pergunta. */
   protected start(): void {
     if (!this.canStart()) return;
     const intervals = this.chosenIntervals();
     this.options.set(intervals);
-    this.questions.set(this.quiz.generateQuestions(intervals, this.quiz.questionsPerSession, Math.random, this.setup.varyRoot()));
+    this.session.start(this.quiz.generateQuestions(intervals, this.quiz.questionsPerSession, Math.random, this.setup.varyRoot()));
     this.record.set(null);
     this.recordsOnSession = this.setup.recordsEnabled();
-    this.shownAt = performance.now();
-    this.index.set(0);
-    this.answers.set([]);
-    this.chosen.set(null);
     this.phase.set('playing');
     this.listen();
   }
 
   protected listen(): void {
-    const question = this.current();
+    const question = this.session.current();
     if (question) this.audio.play(question.rootMidi, question.interval.semitones);
   }
 
   protected answer(option: IntervalOption): void {
-    if (this.chosen()) return;
-    const seconds = (performance.now() - this.shownAt) / 1000;
-    const result = this.quiz.evaluate(this.current(), option, seconds);
-    this.answers.update(list => [...list, result]);
-    this.chosen.set(option);
+    if (this.session.answered()) return;
+    const result = this.quiz.evaluate(this.session.current(), option, this.session.elapsedSeconds());
+    this.session.answer(result);
     this.audio.stop();
     if (result.correct) this.feedback.playCorrect();
     else this.feedback.playWrong();
   }
 
   protected next(): void {
-    if (!this.chosen()) return;
+    if (!this.session.answered()) return;
     this.audio.stop();
-    if (this.isLast()) {
-      this.record.set(this.recordsOnSession ? this.records.submit(this.summary(), this.answers().length) : null);
-      this.phase.set('result');
-      this.feedback.playResult();
+    if (this.session.advance()) {
+      this.listen();
       return;
     }
-    this.index.update(i => i + 1);
-    this.chosen.set(null);
-    this.shownAt = performance.now();
-    this.listen();
+    const session = this.session;
+    this.record.set(this.recordsOnSession ? this.records.submit(session.summary(), session.answers().length) : null);
+    this.phase.set('result');
+    this.feedback.playResult();
   }
 
   protected backToSetup(): void {
@@ -124,7 +100,7 @@ export class IntervalQuizComponent implements OnDestroy {
   protected optionState(option: IntervalOption): 'correct' | 'wrong' | 'dimmed' | null {
     const chosen = this.chosen();
     if (!chosen) return null;
-    if (option.semitones === this.current().interval.semitones) return 'correct';
+    if (option.semitones === this.session.current().interval.semitones) return 'correct';
     return option.semitones === chosen.semitones ? 'wrong' : 'dimmed';
   }
 

@@ -18,7 +18,7 @@
 }
 
 @case ('playing') {
-<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (index() + 1) + ' de ' + questions().length">
+<section class="quiz quiz--playing" [attr.aria-label]="'Pergunta ' + (session.index() + 1) + ' de ' + session.questions().length">
   <div class="quiz__top">
     <button type="button" class="close-btn" aria-label="Encerrar exercício e voltar ao início" (click)="backToSetup()">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -27,16 +27,16 @@
       </svg>
     </button>
     <div class="progress" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100"
-      [attr.aria-valuenow]="progress()">
-      <div class="progress__bar" [style.width.%]="progress()"></div>
+      [attr.aria-valuenow]="session.progress()">
+      <div class="progress__bar" [style.width.%]="session.progress()"></div>
     </div>
   </div>
-  <p class="quiz__counter">Pergunta {{ index() + 1 }} de {{ questions().length }}</p>
+  <p class="quiz__counter">Pergunta {{ session.index() + 1 }} de {{ session.questions().length }}</p>
 
   @if (isPosition()) {
   <h3 class="question">
-    Onde fica a nota <span class="text--accent">{{ label(current().answer) }}</span>
-    na corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>?
+    Onde fica a nota <span class="text--accent">{{ label(session.current().answer) }}</span>
+    na corda <span class="text--accent">{{ stringNumber(session.current().string.number) }}</span>?
   </h3>
 
   <!-- Desktop: responde no próprio braço. Mobile: as casas viram botões (o CSS mostra só um dos dois). -->
@@ -60,15 +60,15 @@
   </div>
   } @else {
   <h3 class="question">
-    Corda <span class="text--accent">{{ stringNumber(current().string.number) }}</span>,
-    casa <span class="text--accent">{{ current().fret }}</span>
+    Corda <span class="text--accent">{{ stringNumber(session.current().string.number) }}</span>,
+    casa <span class="text--accent">{{ session.current().fret }}</span>
   </h3>
 
   @if (hideNeck()) {
   <img class="quiz__mascot" src="assets/images/plick/plick-thinking.svg" width="630" height="654" alt="">
   } @else {
   <app-fretboard-position [strings]="availableStrings()" [stringIndex]="currentStringIndex()"
-    [fret]="current().fret" [note]="chosen() ? current().answer : null" />
+    [fret]="session.current().fret" [note]="chosen() ? session.current().answer : null" />
   }
 
   <div class="options">
@@ -81,10 +81,10 @@
   </div>
   }
 
-  <div class="answer-bar" [class.answer-bar--correct]="lastAnswer()?.correct === true"
-    [class.answer-bar--wrong]="lastAnswer()?.correct === false">
+  <div class="answer-bar" [class.answer-bar--correct]="session.lastAnswer()?.correct === true"
+    [class.answer-bar--wrong]="session.lastAnswer()?.correct === false">
     <p class="answer-bar__text" aria-live="polite">
-      @if (lastAnswer(); as result) {
+      @if (session.lastAnswer(); as result) {
       @if (result.correct) {
       <strong>Correto!</strong>
       } @else {
@@ -98,7 +98,7 @@
       }
     </p>
     <button type="button" class="btn btn--primary" [disabled]="chosen() === null" (click)="next()">
-      {{ isLast() ? 'Ver resultado' : 'Continuar' }}
+      {{ session.isLast() ? 'Ver resultado' : 'Continuar' }}
     </button>
   </div>
 </section>
@@ -120,12 +120,12 @@
   }
 
   <div class="stats">
-    <div class="stat" [class.stat--gold]="perfect()">
-      <span class="stat__value">{{ correctCount() }}<span class="stat__total">/{{ answers().length }}</span></span>
+    <div class="stat" [class.stat--gold]="session.perfect()">
+      <span class="stat__value">{{ session.correctCount() }}<span class="stat__total">/{{ session.answers().length }}</span></span>
       <span class="stat__label">acertos</span>
     </div>
     <div class="stat" [class.stat--gold]="record()?.isRecord === true">
-      <span class="stat__value">{{ formatSeconds(averageSeconds()) }}<span class="stat__total"> s</span></span>
+      <span class="stat__value">{{ formatSeconds(session.summary().averageSeconds) }}<span class="stat__total"> s</span></span>
       <span class="stat__label">tempo médio de resposta</span>
     </div>
   </div>
@@ -145,10 +145,10 @@
   }
   }
 
-  @if (mistakes().length) {
+  @if (session.summary().mistakes.length) {
   <h4 class="quiz__subheading">Para revisar</h4>
   <ul class="mistakes">
-    @for (item of mistakes(); track $index) {
+    @for (item of session.summary().mistakes; track $index) {
     <li class="mistakes__item">
       @if (item.question.kind === 'position') {
       Nota {{ label(item.question.answer) }} na corda {{ stringNumber(item.question.string.number) }}:
