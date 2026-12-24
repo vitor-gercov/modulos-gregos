@@ -100,7 +100,7 @@
 }
 
 .neck__dot--missed {
-    border: 2px dashed var(--on-warning);
+    border-color: var(--color-warning);
     background: var(--color-warning);
     color: var(--on-warning);
 }
