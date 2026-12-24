@@ -3,6 +3,7 @@ import { ChordQuizSettingsModalComponent } from 'features/chord-quiz/ui/chord-qu
 import { ChordQuizComponent } from 'features/chord-quiz/ui/chord-quiz.component';
 import { SectionTitleDirective } from 'shared/ui/section-title/section-title.directive';
 import { SpeechBubbleComponent } from 'shared/ui/speech-bubble/speech-bubble.component';
+import { ChordIntervalsCheatSheetModalComponent } from './chord-intervals-cheat-sheet-modal/chord-intervals-cheat-sheet-modal.component';
 import { ChordIntervalsNotesModalComponent } from './chord-intervals-notes-modal/chord-intervals-notes-modal.component';
 
 @Component({
@@ -11,6 +12,7 @@ import { ChordIntervalsNotesModalComponent } from './chord-intervals-notes-modal
     ChordQuizComponent,
     ChordQuizSettingsModalComponent,
     ChordIntervalsNotesModalComponent,
+    ChordIntervalsCheatSheetModalComponent,
     SectionTitleDirective,
     SpeechBubbleComponent
   ],

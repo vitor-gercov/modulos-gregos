@@ -60,7 +60,7 @@ src/
 │   ├── shapes/ui/                         # página Shapes + shapes-help-modal
 │   ├── fretboard-notes/ui/                # hospeda o quiz "Notas no braço" + help-modal, find-notes-modal (atalhos da categoria "Se achando no braço") e cheat-sheet-modal e a engrenagem de configurações no canto do cabeçalho; Plick tocando guitarra com o metrônomo (`plick-metronome.svg`) abaixo do título, com o subtítulo como balão de fala (`appSpeechBubble`)
 │   ├── not-found/ui/                      # página 404 (rota curinga `**`): Plick confuso com o mapa (`plick-map.svg`), balão de fala e botão "Voltar ao início"
-│   ├── chord-intervals/ui/                # Intervalos nos acordes: hospeda o quiz e a engrenagem; Plick pensando (`plick-thinking.svg`) com balão de fala, ambos ocultos durante a sessão; "Material de apoio" com o modal `chord-intervals-notes-modal`
+│   ├── chord-intervals/ui/                # Intervalos nos acordes: hospeda o quiz e a engrenagem; Plick pensando (`plick-thinking.svg`) com balão de fala, ambos ocultos durante a sessão; "Material de apoio" com os modais `chord-intervals-notes-modal` e `chord-intervals-cheat-sheet-modal`
 │   ├── ear-training/ui/                   # Treino de ouvido: hospeda o quiz de intervalos e a engrenagem de configurações no canto do cabeçalho; Plick ouvindo (`plick-listening.svg`) abaixo do título, com o subtítulo como balão de fala (`appSpeechBubble`); título e balão somem durante as perguntas e o resultado; bloco "Material de apoio" com 3 modais (`ear-training-help-modal` "Como treinar", `ear-training-intervals-modal` "Os intervalos", `ear-training-songs-modal` "Músicas de referência") que reaproveitam seções de `entities/theory/ui` (incl. `interval-songs-section`, nova)
 │   └── metronome/ui/                      # hospeda o metrônomo
 ├── widgets/
@@ -95,6 +95,7 @@ src/
 │   │   ├── ui/cycle-diagram/              #   diagrama circular estático do ciclo (`direction`: quintas ou quartas; aulas 18–19)
 │   │   ├── ui/chord-notes/                #   fileira de notas de um acorde/escala com o grau em cima (`notes`, `labels`, `accent`); usada nas aulas 16–17
 │   │   ├── ui/caged-triads-section/       #   cheat sheet: tônica, terça e quinta dos acordes do CAGED (aula "Como se monta um acorde" e material de apoio de "Intervalos nos acordes")
+│   │   ├── ui/open-chord-shapes-section/   #   seletor dos oito shapes abertos com notas e graus no braço (aula "Sistema CAGED" e cheat sheet de "Intervalos nos acordes")
 │   │   ├── ui/chord-shape-board/          #   shape de acorde com notas clicáveis (marcar, correção, graus); usado pelo quiz "Intervalos nos acordes"
 │   │   └── ui/*-section/                  #   28 seções reutilizáveis + index.ts
 │   └── instrument/ui/*-section/           # 16 seções sobre o instrumento + index.ts (SVG inline)

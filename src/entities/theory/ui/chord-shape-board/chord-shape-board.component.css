@@ -124,3 +124,8 @@
     border-color: var(--degree-fifth);
     background: var(--degree-fifth);
 }
+
+/* O botão global é em caixa-alta, o que faria o "3m" (terça menor) virar "3M" (maior). */
+.neck__pick {
+    text-transform: none;
+}
