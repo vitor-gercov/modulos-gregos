@@ -1,27 +1,27 @@
 import type { SessionSummary } from 'shared/lib/quiz-draw';
 import { CagedDegree, CagedForm, CagedQuality } from 'entities/theory/model/caged.model';
 
-/** Acorde que pode ser perguntado: tônica (semitons acima de C), tipo e cifra (`Db`, `C#m`). */
-export interface QuizChord {
-  pitch: number;
-  quality: CagedQuality;
-  name: string;
-}
-
-/** Filtro da configuração "Tipo de acorde". */
-export type ChordQualityFilter = CagedQuality | 'both';
-
-/** Grau perguntado, sem distinguir maior de menor: `third` é a `3M` ou a `3m`, conforme o acorde. */
-export type AskedDegree = 'root' | 'third' | 'fifth';
-
 export type CagedLetter = CagedForm['letter'];
 
+/** Shape aberto que pode ser perguntado. O que se decora é o desenho, então ele não muda de tom. */
+export interface QuizShape {
+  /** `C`, `Am`… */
+  name: string;
+  letter: CagedLetter;
+  quality: CagedQuality;
+  /** Altura da tônica do acorde aberto, em semitons acima de C. */
+  pitch: number;
+}
+
+/** Grau perguntado, sem distinguir maior de menor: `third` é a `3M` ou a `3m`, conforme o shape. */
+export type AskedDegree = 'root' | 'third' | 'fifth';
+
 export interface ChordQuizQuestion {
-  chord: QuizChord;
-  /** A forma CAGED já movida para o acorde. */
+  shape: QuizShape;
+  /** O desenho do shape na posição aberta. */
   form: CagedForm;
   asked: AskedDegree;
-  /** O grau perguntado como existe neste acorde (`T`, `3M`, `3m` ou `5J`). */
+  /** O grau perguntado como existe neste shape (`T`, `3M`, `3m` ou `5J`). */
   degree: CagedDegree;
   /** Cordas (1 = mais aguda) cuja nota tem o grau perguntado. Cada corda tem no máximo uma nota na forma. */
   targets: readonly number[];

@@ -15,44 +15,41 @@ describe('ChordQuizService', () => {
     service = TestBed.inject(ChordQuizService);
   });
 
-  const chord = (name: string) => service.chords.find(c => c.name === name)!;
+  const shape = (name: string) => service.shapes.find(s => s.name === name)!;
+  const byDegree = (name: string, asked: string) =>
+    service.generateQuestions([shape(name)], 3).find(q => q.asked === asked)!;
 
-  it('oferece os 12 acordes maiores e os 12 menores', () => {
-    expect(service.chords.length).toBe(24);
-    expect(service.chords.filter(c => c.quality === 'minor').length).toBe(12);
-    expect(chord('Bb').pitch).toBe(10);
-    expect(chord('C#m').pitch).toBe(1);
+  it('oferece os oito shapes abertos', () => {
+    expect(service.shapes.map(s => s.name)).toEqual(['C', 'A', 'Am', 'G', 'E', 'Em', 'D', 'Dm']);
   });
 
-  it('em todos os acordes, formas e graus, os alvos soam o grau perguntado', () => {
-    const questions = service.generateQuestions(service.chords, service.shapeLetters, ['root', 'third', 'fifth'], 360);
-    expect(questions.length).toBe(360);
+  it('em todos os shapes e graus, o desenho é aberto e os alvos soam o grau perguntado', () => {
+    const questions = service.generateQuestions(service.shapes, 24);
+    expect(new Set(questions.map(q => `${q.shape.name}-${q.asked}`)).size).toBe(24);
     for (const q of questions) {
+      expect(q.form.fromFret).toBe(0);
       expect(q.targets.length).toBeGreaterThan(0);
       for (const string of q.targets) {
         const midi = OPEN_MIDI[string - 1] + q.form.strings[string - 1]!.fret;
-        expect((midi - q.chord.pitch) % 12).toBe(SEMITONES[q.degree]);
+        expect((midi - q.shape.pitch) % 12).toBe(SEMITONES[q.degree]);
       }
     }
   });
 
-  it('pergunta a terça menor nos acordes menores', () => {
-    const [question] = service.generateQuestions([chord('Am')], ['E'], ['third'], 1);
-    expect(question.degree).toBe('3m');
+  it('pergunta a terça menor nos shapes menores', () => {
+    expect(byDegree('Am', 'third').degree).toBe('3m');
   });
 
-  it('sorteia 10 perguntas só com o que foi escolhido, sem repetir quando há combinações de sobra', () => {
-    const chords = [chord('C'), chord('G'), chord('D'), chord('A'), chord('E')];
-    const questions = service.generateQuestions(chords, ['A', 'E'], ['root']);
+  it('sorteia 10 perguntas só com os shapes escolhidos', () => {
+    const questions = service.generateQuestions([shape('A'), shape('E')]);
     expect(questions.length).toBe(10);
-    expect(new Set(questions.map(q => `${q.chord.name}-${q.form.letter}`)).size).toBe(10);
-    expect(questions.every(q => q.asked === 'root')).toBeTrue();
-    expect(service.generateQuestions(chords, [], ['root'])).toEqual([]);
+    expect(questions.every(q => q.shape.name === 'A' || q.shape.name === 'E')).toBeTrue();
+    expect(service.generateQuestions([])).toEqual([]);
   });
 
   it('só acerta marcando todas as notas do grau e nenhuma outra', () => {
-    // G maior na forma de E: tônicas nas cordas 1, 4 e 6.
-    const [question] = service.generateQuestions([chord('G')], ['E'], ['root'], 1);
+    // Shape de E: tônicas nas cordas 1, 4 e 6.
+    const question = byDegree('E', 'root');
     expect(question.targets).toEqual([1, 4, 6]);
     expect(service.evaluate(question, [6, 1, 4]).correct).toBeTrue();
     const answer = service.evaluate(question, [6, 2]);
@@ -77,44 +74,22 @@ describe('ChordQuizSetupService', () => {
   beforeEach(() => localStorage.removeItem(KEY));
   afterEach(() => localStorage.removeItem(KEY));
 
-  it('começa com C, D, E, G e A maiores, só tônica, formas A e E e casas numeradas', () => {
+  it('começa com todos os shapes marcados', () => {
     const setup = create();
-    expect(setup.chosenChords().map(c => c.name)).toEqual(['C', 'D', 'E', 'G', 'A']);
-    expect(setup.chosenDegrees()).toEqual(['root']);
-    expect(setup.chosenShapes()).toEqual(['A', 'E']);
-    expect(setup.showFretNumbers()).toBeTrue();
+    expect(setup.chosenShapes().length).toBe(8);
     expect(setup.canStart()).toBeTrue();
   });
 
-  it('o tipo de acorde filtra as tônicas marcadas', () => {
+  it('sem nenhum shape não começa', () => {
     const setup = create();
-    setup.quality.set('minor');
-    expect(setup.chosenChords().map(c => c.name)).toEqual(['Cm', 'Dm', 'Em', 'Gm', 'Am']);
-    setup.quality.set('both');
-    expect(setup.chosenChords().length).toBe(10);
+    for (const shape of setup.chosenShapes()) setup.toggleShape(shape.name);
+    expect(setup.canStart()).toBeFalse();
+    setup.toggleShape('Dm');
+    expect(setup.chosenShapes().map(s => s.name)).toEqual(['Dm']);
   });
 
-  it('"Selecionar todos" vira "Limpar" e sem acorde, grau ou forma não começa', () => {
-    const setup = create();
-    setup.toggleAllPitches();
-    expect(setup.allPitchesSelected()).toBeTrue();
-    setup.toggleAllPitches();
-    expect(setup.canStart()).toBeFalse();
-    setup.togglePitch(0);
-    expect(setup.canStart()).toBeTrue();
-    setup.toggleDegree('root');
-    expect(setup.canStart()).toBeFalse();
-  });
-
-  it('restaura o que foi salvo e descarta valores inválidos', () => {
-    localStorage.setItem(KEY, JSON.stringify({
-      quality: 'dim', pitches: [7, 99], degrees: ['fifth'], shapes: 'E', showFretNumbers: false
-    }));
-    const setup = create();
-    expect(setup.quality()).toBe('major');
-    expect(setup.chosenChords().map(c => c.name)).toEqual(['G']);
-    expect(setup.chosenDegrees()).toEqual(['fifth']);
-    expect(setup.chosenShapes()).toEqual(['A', 'E']);
-    expect(setup.showFretNumbers()).toBeFalse();
+  it('restaura os shapes salvos, descartando o que não existe', () => {
+    localStorage.setItem(KEY, JSON.stringify({ quality: 'major', shapes: ['Em', 'Cm', 'C'] }));
+    expect(create().chosenShapes().map(s => s.name)).toEqual(['C', 'Em']);
   });
 });

@@ -40,7 +40,6 @@ export class ChordQuizComponent implements OnDestroy {
 
   protected readonly isPlayingSound = this.audio.isPlaying;
   protected readonly canStart = this.setup.canStart;
-  protected readonly showFretNumbers = this.setup.showFretNumbers;
   protected readonly phase = signal<ChordQuizPhase>('setup');
 
   /** Avisa a página em que fase a sessão está (ela esconde o título durante as perguntas). */
@@ -62,7 +61,7 @@ export class ChordQuizComponent implements OnDestroy {
   protected start(): void {
     if (!this.canStart()) return;
     this.session.start(
-      this.quiz.generateQuestions(this.setup.chosenChords(), this.setup.chosenShapes(), this.setup.chosenDegrees())
+      this.quiz.generateQuestions(this.setup.chosenShapes())
     );
     this.resetQuestion();
     this.phase.set('playing');
@@ -111,8 +110,8 @@ export class ChordQuizComponent implements OnDestroy {
     return DEGREE_TEXT[question.degree];
   }
 
-  protected chordQuality(question: ChordQuizQuestion): string {
-    return question.chord.quality === 'major' ? 'maior' : 'menor';
+  protected shapeQuality(question: ChordQuizQuestion): string {
+    return question.shape.quality === 'major' ? 'maior' : 'menor';
   }
 
   /** "Faltaram 2 e 1 marcada errada." */

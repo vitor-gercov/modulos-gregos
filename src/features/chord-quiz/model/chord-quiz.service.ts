@@ -3,17 +3,23 @@ import { CagedService } from 'entities/theory/lib/caged.service';
 import { CagedDegree, CagedQuality } from 'entities/theory/model/caged.model';
 import { drawInRounds, summarizeAnswers } from 'shared/lib/quiz-draw';
 import {
-  AskedDegree, CagedLetter, ChordQuizAnswer, ChordQuizQuestion, ChordQuizSummary, QuizChord
+  AskedDegree, ChordQuizAnswer, ChordQuizQuestion, ChordQuizSummary, QuizShape
 } from './chord-quiz.model';
 
-/** Cifras por altura da tônica (0 = C), na grafia mais usada em cada tipo de acorde. */
-const NAMES: Record<CagedQuality, readonly string[]> = {
-  major: ['C', 'Db', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'],
-  minor: ['Cm', 'C#m', 'Dm', 'Ebm', 'Em', 'Fm', 'F#m', 'Gm', 'G#m', 'Am', 'Bbm', 'Bm']
-};
+/** Os shapes abertos principais, na ordem das configurações. */
+const SHAPES: readonly QuizShape[] = [
+  { name: 'C', letter: 'C', quality: 'major', pitch: 0 },
+  { name: 'A', letter: 'A', quality: 'major', pitch: 9 },
+  { name: 'Am', letter: 'A', quality: 'minor', pitch: 9 },
+  { name: 'G', letter: 'G', quality: 'major', pitch: 7 },
+  { name: 'E', letter: 'E', quality: 'major', pitch: 4 },
+  { name: 'Em', letter: 'E', quality: 'minor', pitch: 4 },
+  { name: 'D', letter: 'D', quality: 'major', pitch: 2 },
+  { name: 'Dm', letter: 'D', quality: 'minor', pitch: 2 }
+];
 
 /**
- * Regras do quiz "Intervalos nos acordes": quais acordes e graus existem, como sortear as perguntas e como
+ * Regras do quiz "Intervalos nos acordes": quais shapes e graus existem, como sortear as perguntas e como
  * corrigir. Não guarda estado de sessão nem toca áudio.
  */
 @Injectable({ providedIn: 'root' })
@@ -22,37 +28,20 @@ export class ChordQuizService {
 
   readonly questionsPerSession = 10;
 
-  /** Os 24 acordes: os 12 maiores e depois os 12 menores, de C a B. */
-  readonly chords: readonly QuizChord[] = (['major', 'minor'] as const).flatMap(quality =>
-    NAMES[quality].map((name, pitch) => ({ pitch, quality, name }))
-  );
+  readonly shapes = SHAPES;
 
-  readonly degrees: readonly { id: AskedDegree; label: string }[] = [
-    { id: 'root', label: 'Tônica' },
-    { id: 'third', label: 'Terça' },
-    { id: 'fifth', label: 'Quinta' }
-  ];
-
-  /** As formas na ordem do CAGED. */
-  readonly shapeLetters: readonly CagedLetter[] = this.caged.all().map(form => form.letter);
+  readonly degrees: readonly AskedDegree[] = ['root', 'third', 'fifth'];
 
   /**
-   * Sorteia `total` perguntas entre todas as combinações de acorde, forma e grau escolhidos. Nenhuma combinação
-   * se repete enquanto houver outra ainda não perguntada (ver `drawInRounds`).
+   * Sorteia `total` perguntas entre os três graus dos shapes escolhidos. Nenhuma combinação se repete enquanto
+   * houver outra ainda não perguntada (ver `drawInRounds`).
    */
   generateQuestions(
-    chords: readonly QuizChord[],
-    shapes: readonly CagedLetter[],
-    degrees: readonly AskedDegree[],
+    shapes: readonly QuizShape[],
     total = this.questionsPerSession,
     random: () => number = Math.random
   ): ChordQuizQuestion[] {
-    const combinations = chords.flatMap(chord =>
-      this.caged
-        .forms(chord.pitch, chord.quality)
-        .filter(form => shapes.includes(form.letter))
-        .flatMap(form => degrees.map(asked => this.question(chord, form, asked)))
-    );
+    const combinations = shapes.flatMap(shape => this.degrees.map(asked => this.question(shape, asked)));
     return drawInRounds(combinations, total, random);
   }
 
@@ -68,10 +57,11 @@ export class ChordQuizService {
     return summarizeAnswers(answers);
   }
 
-  private question(chord: QuizChord, form: ChordQuizQuestion['form'], asked: AskedDegree): ChordQuizQuestion {
+  private question(shape: QuizShape, asked: AskedDegree): ChordQuizQuestion {
+    const form = this.caged.forms(shape.pitch, shape.quality).find(candidate => candidate.letter === shape.letter)!;
     const degree: CagedDegree =
-      asked === 'root' ? 'T' : asked === 'fifth' ? '5J' : chord.quality === 'minor' ? '3m' : '3M';
+      asked === 'root' ? 'T' : asked === 'fifth' ? '5J' : shape.quality === 'minor' ? '3m' : '3M';
     const targets = form.strings.flatMap((note, index) => (note?.degree === degree ? [index + 1] : []));
-    return { chord, form, asked, degree, targets };
+    return { shape, form, asked, degree, targets };
   }
 }

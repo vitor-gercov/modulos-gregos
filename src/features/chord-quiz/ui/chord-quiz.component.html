@@ -4,7 +4,7 @@
 <section class="quiz quiz--setup" aria-label="Exercício de intervalos nos acordes">
   <div class="setup-actions">
     @if (!canStart()) {
-    <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um acorde, um grau e uma forma.</p>
+    <p class="quiz__hint quiz__hint--warn" role="status">Selecione ao menos um shape.</p>
     }
     <button type="button" class="btn btn--primary" [disabled]="!canStart()" (click)="start()">Começar</button>
   </div>
@@ -19,7 +19,7 @@
 
   <div class="prompt">
     <p class="prompt__chord">
-      <strong>{{ question.chord.name }}</strong> ({{ chordQuality(question) }}) · forma de {{ question.form.letter }}
+      Shape de <strong>{{ question.shape.name }}</strong> ({{ shapeQuality(question) }})
     </p>
     <h3 class="question">Onde está {{ degreeText(question).one }}?</h3>
     @if (session.answered()) {
@@ -38,7 +38,7 @@
   </div>
 
   <app-chord-shape-board [form]="question.form" [selected]="selected()" [targets]="question.targets" [view]="boardView()"
-    [showFretNumbers]="showFretNumbers()" (noteToggle)="toggle($event)" />
+    [showFretNumbers]="false" (noteToggle)="toggle($event)" />
 
   <app-quiz-answer-bar checkLabel="Conferir" [canCheck]="selected().length > 0" (check)="check()"
     [correct]="session.lastAnswer()?.correct" [isLast]="session.isLast()" (next)="next()">
@@ -56,8 +56,7 @@
   <ng-container ngProjectAs="[quizMistake]">
     @for (item of session.summary().mistakes; track $index) {
     <li class="mistakes__item">
-      <strong>{{ degreeText(item.question).many }} de {{ item.question.chord.name }}</strong>,
-      forma de {{ item.question.form.letter }}
+      <strong>{{ degreeText(item.question).many }} do shape de {{ item.question.shape.name }}</strong>
       <span class="mistakes__chosen mistakes__detail">{{ explain(item) }}</span>
     </li>
     }

@@ -27,16 +27,16 @@ describe('ChordQuizComponent', () => {
     spyOn(feedback, 'playWrong');
     spyOn(feedback, 'playResult');
     const setup = TestBed.inject(ChordQuizSetupService);
-    // Uma só combinação: C maior, forma de E (tônicas nas cordas 1, 4 e 6).
-    setup.selectedPitches.set(new Set([0]));
+    // Um só shape, E (tônicas nas cordas 1, 4 e 6), e sorteio previsível: a primeira pergunta é a tônica.
     setup.selectedShapes.set(new Set(['E']));
+    spyOn(Math, 'random').and.returnValue(0.999);
     fixture = TestBed.createComponent(ChordQuizComponent);
     fixture.detectChanges();
     click(el('.setup-actions .btn'));
   });
 
   it('pergunta o grau e só libera "Conferir" com algo marcado', () => {
-    expect(text()).toContain('C (maior) · forma de E');
+    expect(text()).toContain('Shape de E (maior)');
     expect(text()).toContain('Onde está a tônica?');
     expect(barButton().textContent!.trim()).toBe('Conferir');
     expect(barButton().disabled).toBeTrue();
@@ -63,14 +63,15 @@ describe('ChordQuizComponent', () => {
 
   it('ao fim das 10 perguntas mostra acertos e erros para revisar', () => {
     for (let i = 0; i < 10; i++) {
-      for (const n of i === 0 ? [6] : [1, 4, 6]) click(string(n));
+      const targets = [[1, 4, 6], [3], [2, 5]][i % 3]; // tônica, terça e quinta, nesta ordem
+      for (const n of i === 0 ? [6] : targets) click(string(n));
       click(barButton());
       click(barButton());
     }
     expect(text()).toContain('9/10');
     expect(text()).toContain('+9 XP');
     expect(text()).toContain('9 / 100 XP');
-    expect(text()).toContain('Tônicas de C, forma de E Faltaram 2.');
+    expect(text()).toMatch(/Tônicas do shape de E\s*Faltaram 2\./);
     click(all('.actions .btn')[1]);
     expect(el('.quiz--setup')).not.toBeNull();
   });

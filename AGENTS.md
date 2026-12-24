@@ -46,6 +46,7 @@ Budgets de produção: bundle inicial warn 500 kB / erro 1 MB; CSS de componente
 | Criar o material de apoio desse exercício | [docs/plano-material-apoio-acordes.md](docs/plano-material-apoio-acordes.md) |
 | Remover recordes e tempo médio de resposta | [docs/plano-remover-recordes.md](docs/plano-remover-recordes.md) |
 | Níveis e XP | [docs/plano-niveis-xp.md](docs/plano-niveis-xp.md) |
+| Configurações só com shapes em "Intervalos nos acordes" | [docs/plano-configuracao-shapes.md](docs/plano-configuracao-shapes.md) |
 | Quiz "Notas no braço" em detalhe | [docs/notas-no-braco.md](docs/notas-no-braco.md) |
 | Índice completo, formato dos docs | [docs/README.md](docs/README.md) |
 
